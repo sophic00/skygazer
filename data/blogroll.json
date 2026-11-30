@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-29 05:38 UTC",
+  "updated_at": "2026-11-30 06:12 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b0b7323-1ca48\"",
-      "last_modified": "Sun, 29 Nov 2026 00:34:43 GMT"
+      "etag": "W/\"6b0cc4bb-1ca48\"",
+      "last_modified": "Mon, 30 Nov 2026 00:35:07 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-pjzqFHsHu632w1KlKokwdSFKHRo\"",
+      "etag": "W/\"814f4-VR5ab2bNU1Ia8kK0jHy0/pr4XIk\"",
       "last_modified": null
     },
     {
@@ -106,15 +106,15 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"199b8-pm4WKpfDE8IXKuR5o3AWI1jpoaE\"",
+      "etag": "W/\"199b8-9Aao2f5FnJmZr+iZsXG0HWfJZHA\"",
       "last_modified": null
     },
     {
       "title": "Peter Norvig",
       "feed_url": "https://norvig.com/rss-feed.xml",
       "site_url": "http://www.norvig.com",
-      "status": "error",
-      "error": "415 Client Error: Unsupported Media Type for url: https://norvig.com/rss-feed.xml",
+      "status": "ok",
+      "error": null,
       "etag": null,
       "last_modified": "Mon, 22 Apr 2019 19:52:03 GMT"
     },
@@ -140,8 +140,8 @@
       "title": "journal.stuffwithstuff.com",
       "feed_url": "https://www.journal.stuffwithstuff.com/rss.xml",
       "site_url": "http://journal.stuffwithstuff.com/",
-      "status": "error",
-      "error": "415 Client Error: Unsupported Media Type for url: https://www.journal.stuffwithstuff.com/rss.xml",
+      "status": "ok",
+      "error": null,
       "etag": null,
       "last_modified": "Sat, 14 Feb 2026 20:03:19 GMT"
     },
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b065e25-1781\"",
-      "last_modified": "Wed, 25 Nov 2026 04:03:49 GMT"
+      "etag": "W/\"6b0c4695-1781\"",
+      "last_modified": "Sun, 29 Nov 2026 15:36:53 GMT"
     },
     {
       "title": "lisyarus blog",
