@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 06:12 UTC",
+  "updated_at": "2026-12-01 14:17 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b0cc4bb-1ca48\"",
-      "last_modified": "Mon, 30 Nov 2026 00:35:07 GMT"
+      "etag": "W/\"6b0e18a2-1ca48\"",
+      "last_modified": "Tue, 01 Dec 2026 00:45:22 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-VR5ab2bNU1Ia8kK0jHy0/pr4XIk\"",
+      "etag": "W/\"814f4-0Pue7j1a1usH8FdyRRh1XiZKqO8\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"199b8-9Aao2f5FnJmZr+iZsXG0HWfJZHA\"",
+      "etag": "W/\"199b8-QLkvKm5oiQ6azXhnPG61Qr5eVDo\"",
       "last_modified": null
     },
     {
@@ -268,8 +268,8 @@
       "site_url": "https://danluu.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b074959-659f7d\"",
-      "last_modified": "Wed, 25 Nov 2026 20:47:21 GMT"
+      "etag": "W/\"6afab2ce-659bd7\"",
+      "last_modified": "Mon, 16 Nov 2026 07:37:50 GMT"
     },
     {
       "title": "Andrej Karpathy blog",
@@ -286,8 +286,8 @@
       "site_url": "https://writings.stephenwolfram.com",
       "status": "ok",
       "error": null,
-      "etag": "\"57083ceceecb81b68a689b7aa887fd7b\"",
-      "last_modified": "Mon, 23 Nov 2026 14:52:27 GMT"
+      "etag": "\"a664961d1f150dbff66999e0ad85e3b8\"",
+      "last_modified": "Mon, 30 Nov 2026 22:29:26 GMT"
     },
     {
       "title": "Cliffle",
@@ -304,8 +304,8 @@
       "site_url": "https://evanhahn.com/blog/",
       "status": "ok",
       "error": null,
-      "etag": "\"6b046aa4-6b1b\"",
-      "last_modified": "Mon, 23 Nov 2026 16:32:36 GMT"
+      "etag": "W/\"6b0d6f1a-844f\"",
+      "last_modified": "Mon, 30 Nov 2026 12:42:02 GMT"
     },
     {
       "title": "jakelazaroff.com",
@@ -318,6 +318,14 @@
     }
   ],
   "posts": [
+    {
+      "title": "Notes from November 2026",
+      "url": "https://evanhahn.com/notes-from-november-2026/",
+      "published": "2026-11-30",
+      "feed_url": "https://evanhahn.com/blog/index.xml",
+      "feed_title": "Evan Hahn (dot com)",
+      "site_url": "https://evanhahn.com/blog/"
+    },
     {
       "title": "SIMD Transpose vs. “Compiler’s Choice”",
       "url": "https://www.computerenhance.com/p/simd-transpose-vs-compilers-choice",
@@ -549,14 +557,6 @@
       "feed_url": "https://feeds.feedburner.com/martinkl",
       "feed_title": "Martin Kleppmann's blog",
       "site_url": "http://martin.kleppmann.com/"
-    },
-    {
-      "title": "Benchmark In Milliseconds",
-      "url": "https://matklad.github.io/2026/10/05/benchmark-milliseconds.html",
-      "published": "2026-10-05",
-      "feed_url": "https://matklad.github.io/feed.xml",
-      "feed_title": "matklad",
-      "site_url": "https://matklad.github.io"
     }
   ]
 }
