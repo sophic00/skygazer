@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-02 20:06 UTC",
+  "updated_at": "2026-12-03 23:47 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b0f68e0-1ca48\"",
-      "last_modified": "Wed, 02 Dec 2026 00:40:00 GMT"
+      "etag": "W/\"6b10bad7-1ca48\"",
+      "last_modified": "Thu, 03 Dec 2026 00:41:59 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-JtT4E30/fg76n3cwQqbUOqCLemo\"",
+      "etag": "W/\"814f4-k4rwbXEa0mORfnKyvoW2BMIofIw\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"199b8-dV0mrzHtkWDVhBtRL8G6EABrNcI\"",
+      "etag": "W/\"1ae59-IqtEhPBF61GxXw8AigwiyfkCxsc\"",
       "last_modified": null
     },
     {
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b0c4695-1781\"",
-      "last_modified": "Sun, 29 Nov 2026 15:36:53 GMT"
+      "etag": "W/\"6b10e76c-1899\"",
+      "last_modified": "Thu, 03 Dec 2026 03:52:12 GMT"
     },
     {
       "title": "lisyarus blog",
@@ -268,8 +268,8 @@
       "site_url": "https://danluu.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b074959-659f7d\"",
-      "last_modified": "Wed, 25 Nov 2026 20:47:21 GMT"
+      "etag": "W/\"6b0141b8-659bd7\"",
+      "last_modified": "Sat, 21 Nov 2026 07:01:12 GMT"
     },
     {
       "title": "Andrej Karpathy blog",
@@ -304,8 +304,8 @@
       "site_url": "https://evanhahn.com/blog/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b100d09-c689\"",
-      "last_modified": "Wed, 02 Dec 2026 12:20:25 GMT"
+      "etag": "W/\"6b118096-c6e3\"",
+      "last_modified": "Thu, 03 Dec 2026 14:45:42 GMT"
     },
     {
       "title": "jakelazaroff.com",
@@ -318,6 +318,22 @@
     }
   ],
   "posts": [
+    {
+      "title": "Video Posts Can Now Be Downloaded Before Viewing",
+      "url": "https://www.computerenhance.com/p/video-posts-can-now-be-downloaded",
+      "published": "2026-12-03",
+      "feed_url": "https://www.computerenhance.com/feed",
+      "feed_title": "Computer, Enhance!",
+      "site_url": "https://www.computerenhance.com"
+    },
+    {
+      "title": "\"Confessiones\" на Русском Языке, Книга Седьмая",
+      "url": "https://hirrolot.github.io/posts/confessiones-in-russian-7.html",
+      "published": "2026-12-03",
+      "feed_url": "https://hirrolot.github.io/rss.xml",
+      "feed_title": "hirrolot",
+      "site_url": "https://hirrolot.github.io/"
+    },
     {
       "title": "Launching S3 Wormhole",
       "url": "https://www.daemonology.net/blog/2026-12-02-Launching-S3-Wormhole.html",
@@ -541,22 +557,6 @@
       "feed_url": "https://www.computerenhance.com/feed",
       "feed_title": "Computer, Enhance!",
       "site_url": "https://www.computerenhance.com"
-    },
-    {
-      "title": "SIMD Unpacks",
-      "url": "https://www.computerenhance.com/p/simd-unpacks",
-      "published": "2026-10-14",
-      "feed_url": "https://www.computerenhance.com/feed",
-      "feed_title": "Computer, Enhance!",
-      "site_url": "https://www.computerenhance.com"
-    },
-    {
-      "title": "On Git Refs",
-      "url": "https://matklad.github.io/2026/10/07/git-ref.html",
-      "published": "2026-10-07",
-      "feed_url": "https://matklad.github.io/feed.xml",
-      "feed_title": "matklad",
-      "site_url": "https://matklad.github.io"
     }
   ]
 }
