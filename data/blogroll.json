@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 12:57 UTC",
+  "updated_at": "2026-12-05 06:01 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b120dda-1ca48\"",
-      "last_modified": "Fri, 04 Dec 2026 00:48:26 GMT"
+      "etag": "W/\"6b135b33-1ca48\"",
+      "last_modified": "Sat, 05 Dec 2026 00:30:43 GMT"
     },
     {
       "title": "research!rsc",
@@ -61,8 +61,8 @@
       "site_url": "https://www.openmymind.net/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6a853086-2dd96\"",
-      "last_modified": "Wed, 19 Aug 2026 04:26:46 GMT"
+      "etag": "W/\"6b1378c4-2dd96\"",
+      "last_modified": "Sat, 05 Dec 2026 02:36:52 GMT"
     },
     {
       "title": "@typesanitizer's blog",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-BDM1i2SzSeSDdZVy3aDASi/jIZo\"",
+      "etag": "W/\"814f4-iaYc/FnxC3oAQer+ouoEWHM9xKw\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"1ae59-SC7SHzbwVTb2QD0o287I/hUo6ag\"",
+      "etag": "W/\"1ae59-A5eWXuJOpJGrFenFkIOMC8s05Io\"",
       "last_modified": null
     },
     {
@@ -268,8 +268,8 @@
       "site_url": "https://danluu.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6afab2ce-659bd7\"",
-      "last_modified": "Mon, 16 Nov 2026 07:37:50 GMT"
+      "etag": "W/\"6b074959-659f7d\"",
+      "last_modified": "Wed, 25 Nov 2026 20:47:21 GMT"
     },
     {
       "title": "Andrej Karpathy blog",
