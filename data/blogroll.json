@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 06:01 UTC",
+  "updated_at": "2026-12-06 05:50 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-iaYc/FnxC3oAQer+ouoEWHM9xKw\"",
+      "etag": "W/\"814f4-w77+1l0tIyAJSnn12FY65bZIg9Q\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"1ae59-A5eWXuJOpJGrFenFkIOMC8s05Io\"",
+      "etag": "W/\"1ae59-vOoowWK75Yy0d4bvWHZ3fROgURk\"",
       "last_modified": null
     },
     {
@@ -124,8 +124,8 @@
       "site_url": "https://www.gingerbill.org/article/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6ae5fc42-961e\"",
-      "last_modified": "Sat, 31 Oct 2026 14:33:38 GMT"
+      "etag": "W/\"6b14cf46-9781\"",
+      "last_modified": "Sun, 06 Dec 2026 02:58:14 GMT"
     },
     {
       "title": "Isaac Clayton",
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b129376-1899\"",
-      "last_modified": "Fri, 04 Dec 2026 10:18:30 GMT"
+      "etag": "W/\"6b129375-1899\"",
+      "last_modified": "Fri, 04 Dec 2026 10:18:29 GMT"
     },
     {
       "title": "lisyarus blog",
@@ -254,13 +254,13 @@
       "last_modified": "Mon, 28 Sep 2026 01:59:30 GMT"
     },
     {
-      "title": "Dave Cheney",
+      "title": "The acme of foolishness",
       "feed_url": "https://dave.cheney.net/feed/atom",
-      "site_url": "https://dave.cheney.net",
+      "site_url": "https://dave.cheney.net/index.html",
       "status": "ok",
       "error": null,
-      "etag": "W/\"d8bf8e7b6d5432f7765ad1a6cd6cc07f\"",
-      "last_modified": null
+      "etag": "W/\"6b14b9b3-2416d\"",
+      "last_modified": "Sun, 06 Dec 2026 01:26:11 GMT"
     },
     {
       "title": "danluu.com",
@@ -268,8 +268,8 @@
       "site_url": "https://danluu.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b074959-659f7d\"",
-      "last_modified": "Wed, 25 Nov 2026 20:47:21 GMT"
+      "etag": "W/\"6b111a59-659f7d\"",
+      "last_modified": "Thu, 03 Dec 2026 07:29:29 GMT"
     },
     {
       "title": "Andrej Karpathy blog",
@@ -318,6 +318,22 @@
     }
   ],
   "posts": [
+    {
+      "title": "Why Is a Mile 5,280 Feet?",
+      "url": "https://www.gingerbill.org/article/2026/12/06/why-is-a-mile-5280-feet/",
+      "published": "2026-12-06",
+      "feed_url": "https://www.gingerbill.org/article/index.xml",
+      "feed_title": "gingerBill - Articles",
+      "site_url": "https://www.gingerbill.org/article/"
+    },
+    {
+      "title": "Please excuse our mess",
+      "url": "https://dave.cheney.net/2026/12/06/please-excuse-our-mess",
+      "published": "2026-12-06",
+      "feed_url": "https://dave.cheney.net/feed/atom",
+      "feed_title": "The acme of foolishness",
+      "site_url": "https://dave.cheney.net/index.html"
+    },
     {
       "title": "Video Posts Can Now Be Downloaded Before Viewing",
       "url": "https://www.computerenhance.com/p/video-posts-can-now-be-downloaded",
@@ -541,22 +557,6 @@
       "feed_url": "https://evanhahn.com/blog/index.xml",
       "feed_title": "Evan Hahn (dot com)",
       "site_url": "https://evanhahn.com/blog/"
-    },
-    {
-      "title": "“Endless Forms Most Beautiful and Most Wonderful”: Ruliobiology and the Theoretical Foundations of Biological Form",
-      "url": "https://writings.stephenwolfram.com/2026/10/endless-forms-most-beautiful-and-most-wonderful-ruliobiology-and-the-theoretical-foundations-of-biological-form/",
-      "published": "2026-10-23",
-      "feed_url": "https://writings.stephenwolfram.com/feed",
-      "feed_title": "Stephen Wolfram Writings",
-      "site_url": "https://writings.stephenwolfram.com"
-    },
-    {
-      "title": "Horizontal Operations",
-      "url": "https://www.computerenhance.com/p/horizontal-operations",
-      "published": "2026-10-21",
-      "feed_url": "https://www.computerenhance.com/feed",
-      "feed_title": "Computer, Enhance!",
-      "site_url": "https://www.computerenhance.com"
     }
   ]
 }
