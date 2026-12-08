@@ -8,7 +8,7 @@
     {%- if page.date and not page.extra.menu %}
       <p>
         <i>
-          <time datetime="{{ page.date | date(format='%+') }}">
+          <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">
             {{- page.date | date(format=config.extra.date_format) -}}
           </time>
         </i>

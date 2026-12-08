@@ -1,21 +1,21 @@
 {%- set has_footnotes = false %}
-{%- if page is defined and page.content is containing("footnote-reference") %}
+{%- if page is defined and page.content is containing(pat="footnote-reference") %}
   {%- set has_footnotes = true %}
 {%- endif %}
-{%- if section is defined and section.content is containing("footnote-reference") %}
+{%- if section is defined and section.content is containing(pat="footnote-reference") %}
   {%- set has_footnotes = true %}
 {%- endif %}
 <!DOCTYPE html>
 <html lang="{{ config.default_language | default(value="en") }}">
 <head>
   {%- if not config.extra.webserver_sends_csp_headers %}
-  {%- include "security_tags.html" ignore missing %}
+  {%- include "security_tags.html" %}
   {%- endif %}
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  {% include "favicon.html" ignore missing -%}
+  {% include "favicon.html" -%}
   <title>{%- block title %}{{ config.title }}{%- endblock %}</title>
-  {% include "seo_tags.html" ignore missing -%}
+  {% include "seo_tags.html" -%}
   {%- if page is defined %}
   <link rel="canonical" href="{{ page.permalink }}">
   {%- elif section is defined %}
@@ -34,24 +34,24 @@
   {%- endblock -%}
   {%- endif %}
   <style>
-  {% include "style.css.html" ignore missing %}
+  {% include "style.css.html" %}
   </style>
-  {%- if (page is defined and page.content is containing("giallo")) or (section is defined and section.content is containing("giallo")) %}
+  {%- if (page is defined and page.content is containing(pat="giallo")) or (section is defined and section.content is containing(pat="giallo")) %}
   <link rel="stylesheet" href="/giallo-light.css" media="(prefers-color-scheme: light)">
   <link rel="stylesheet" href="/giallo-dark.css" media="(prefers-color-scheme: dark)">
   {%- endif %}
   {%- if has_footnotes %}
   <style>
-  {% include "styles/sidenotes.css.html" ignore missing %}
+  {% include "styles/sidenotes.css.html" %}
   </style>
   {%- endif %}
 </head>
 <body>
-  {% include "header.html" ignore missing %}
+  {% include "header.html" %}
   {%- block main -%}{%- endblock -%}
-  {%- include "footer.html" ignore missing -%}
+  {%- include "footer.html" -%}
   {%- if has_footnotes %}
-  {%- include "custom_body.html" ignore missing -%}
+  {%- include "custom_body.html" -%}
   {%- endif %}
 </body>
 </html>

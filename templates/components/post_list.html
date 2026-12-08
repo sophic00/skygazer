@@ -1,11 +1,11 @@
-{%- macro post_list(pages) %}
+{% component post_list(pages, @config) %}
 {%- if pages %}
   <ul class="blog-posts">
     {%- for page in pages %}
       <li>
         <span>
           <i>
-            <time datetime="{{ page.date | date(format='%+') }}">
+            <time datetime="{{ page.date | date(format='%Y-%m-%d') }}">
               {{ page.date | date(format=config.extra.date_format) }}
             </time>
           </i>
@@ -17,4 +17,4 @@
 {%- else %}
 <p style="color: var(--muted-color);">No posts yet.</p>
 {%- endif %}
-{%- endmacro %}
+{% endcomponent post_list %}

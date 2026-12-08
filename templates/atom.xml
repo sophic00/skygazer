@@ -18,7 +18,7 @@
             <link href="{{ page.permalink | safe }}" rel="alternate" type="text/html"/>
             <id>{{ page.permalink | safe }}</id>
             <published>{{ page.date | date(format="%Y-%m-%dT%H:%M:%S+00:00") }}</published>
-            <updated>{{ page.updated | default(value=page.date) | date(format="%Y-%m-%dT%H:%M:%S+00:00") }}</updated>
+            <updated>{% if page.updated %}{{ page.updated | date(format="%Y-%m-%dT%H:%M:%S+00:00") }}{% else %}{{ page.date | date(format="%Y-%m-%dT%H:%M:%S+00:00") }}{% endif %}</updated>
             {%- if page.summary %}
             <summary type="html">{{ page.summary }}</summary>
             {%- endif %}
