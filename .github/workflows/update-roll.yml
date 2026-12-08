@@ -10,7 +10,7 @@ permissions:
 
 concurrency:
   group: update-blogroll
-  cancel-in-progress: true  # Never let a manual run race the nightly cron on git push
+  cancel-in-progress: false # Queue runs instead of killing one mid-push
 
 jobs:
   update-blogroll:
@@ -19,15 +19,15 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Set up uv
-        uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5.4.2
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           enable-cache: true
 
       - name: Run RSS updater script
-        run: uv run update_blogroll.py
+        run: uv run --locked update_blogroll.py
 
       - name: Commit and push if changed
         run: |
@@ -38,5 +38,6 @@ jobs:
             echo "No changes in blogroll data."
           else
             git commit -m "chore: update blogroll feeds [skip actions]"
+            git pull --rebase origin main
             git push
           fi
