@@ -34,12 +34,14 @@ RETRY_BACKOFF = 3  # seconds; doubles after each retry
 FETCH_TIMEOUT = 15  # seconds
 
 # Retry only transient failures; 4xx responses like 404 are permanent and
-# retrying them just wastes time.
+# retrying them just wastes time. Ignore Retry-After so a single large header
+# (e.g. 3600s) cannot stall the entire job until timeout.
 RETRY = Retry(
     total=MAX_RETRIES,
     backoff_factor=RETRY_BACKOFF,
     status_forcelist=frozenset({429, 500, 502, 503, 504}),
     allowed_methods=frozenset({'GET'}),
+    respect_retry_after_header=False,
 )
 
 # Shared session so worker threads reuse pooled TCP/TLS connections instead of

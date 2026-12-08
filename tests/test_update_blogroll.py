@@ -213,3 +213,7 @@ def test_process_feed_rejects_non_feed_xml_and_preserves_cache(monkeypatch):
 
     assert posts is None
     assert feed_result["status"] == "error"
+
+
+def test_retry_ignores_unbounded_retry_after_header():
+    assert blogroll.RETRY.respect_retry_after_header is False
