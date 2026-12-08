@@ -4,8 +4,8 @@
 {% block title %}{{ section.title }} | {{ super() }}{% endblock %}
 
 {%- block main -%}
-  <h1>{{ section.title }}</h1>
   <main>
+    <h1>{{ section.title }}</h1>
     {{ macros::post_list(pages=section.pages) }}
   </main>
 {% endblock %}
