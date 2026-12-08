@@ -44,6 +44,7 @@ dark_theme = "catppuccin-mocha"
 
 [extra]
 blogroll_max_posts = 30
+blogroll_max_posts_per_feed = 3
 date_format = "%d %b, %Y"
 favicon = "/favicon.svg"
 webserver_sends_csp_headers = true

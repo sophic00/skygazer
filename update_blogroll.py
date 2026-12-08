@@ -188,14 +188,29 @@ def resolve_site_url(feed_parsed, feed_url):
     return fallback_url
 
 
-def load_max_posts_config(default_val=100):
-    """Loads the max post limit from zola.toml [extra] block, falling back to default."""
+def clean_title(title):
+    """Collapses internal whitespace in a title, falling back to 'Untitled'."""
+    return " ".join((title or "").split()) or "Untitled"
+
+
+def _load_extra_config(key, default_val):
+    """Loads a setting from zola.toml [extra] block, falling back to default."""
     try:
         with open(CONFIG_FILE, 'rb') as f:
-            return tomllib.load(f).get('extra', {}).get('blogroll_max_posts', default_val)
+            return tomllib.load(f).get('extra', {}).get(key, default_val)
     except (OSError, ValueError) as e:
-        print(f"Warning: Error reading blogroll_max_posts from {CONFIG_FILE}: {e}")
+        print(f"Warning: Error reading {key} from {CONFIG_FILE}: {e}")
         return default_val
+
+
+def load_max_posts_config(default_val=100):
+    """Loads the max post limit from zola.toml [extra] block, falling back to default."""
+    return _load_extra_config('blogroll_max_posts', default_val)
+
+
+def load_max_posts_per_feed_config(default_val=3):
+    """Loads the per-feed post limit from zola.toml [extra] block, falling back to default."""
+    return _load_extra_config('blogroll_max_posts_per_feed', default_val)
 
 
 def _parse_date_string(date_str):
@@ -293,7 +308,7 @@ def process_feed(url, cached_feed):
                 continue
 
             posts.append({
-                'title': entry.get('title', 'Untitled'),
+                'title': clean_title(entry.get('title')),
                 'url': post_url,
                 'published': parse_entry_date(entry),
                 'feed_url': url,
@@ -399,6 +414,19 @@ def main():
 
     # Sort posts by date (descending)
     filtered_posts = sorted(posts_by_url.values(), key=lambda x: x['published'], reverse=True)
+
+    # Cap posts per feed so one prolific blog cannot crowd out the rest
+    max_per_feed = load_max_posts_per_feed_config()
+    if max_per_feed and max_per_feed > 0:
+        feed_counts = {}
+        capped_posts = []
+        for post in filtered_posts:
+            feed_key = post.get('feed_url') or post.get('feed_title') or ''
+            count = feed_counts.get(feed_key, 0)
+            if count < max_per_feed:
+                capped_posts.append(post)
+                feed_counts[feed_key] = count + 1
+        filtered_posts = capped_posts
 
     # Cap list to top N posts configured in zola.toml
     max_posts = load_max_posts_config()

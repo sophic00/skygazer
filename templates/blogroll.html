@@ -15,7 +15,11 @@
       <ul class="blog-posts blogroll-posts">
         {% for post in blogroll.posts %}
           <li>
-            <span>{{ post.published }}</span>
+            <span>
+              {%- if post.published %}
+                <time datetime="{{ post.published }}">{{ post.published | date(format=config.extra.date_format) }}</time>
+              {%- endif %}
+            </span>
             <div class="post-details">
               <a href="{{ post.url }}" target="_blank" rel="noopener noreferrer" class="post-title">{{ post.title }}</a>
               <span class="feed-source">
@@ -36,7 +40,7 @@
             <span class="feed-meta">
               (<a href="{{ feed.feed_url }}" target="_blank" rel="noopener noreferrer">feed</a>)
               {% if feed.status == "error" %}
-                <span class="feed-status error" title="Fetch error: {{ feed.error }}">⚠️ down</span>
+                <span class="feed-status error" title="Feed temporarily unreachable">⚠️ down</span>
               {% endif %}
             </span>
           </li>
@@ -44,7 +48,7 @@
       </ul>
 
       <p class="blogroll-footer">
-        Last updated: {{ blogroll.updated_at }}
+        Last changed: {{ blogroll.updated_at }}
       </p>
     {% else %}
       <p>Feed data is loading. It will appear here once the updater runs.</p>

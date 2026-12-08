@@ -395,3 +395,56 @@ def test_main_returns_1_when_all_feeds_fail(tmp_path, monkeypatch):
 
     assert blogroll.main() == 1
     assert "keep" in json_file.read_text(encoding="utf-8")
+
+
+def test_clean_title_normalizes_whitespace_and_blank_fallback():
+    assert blogroll.clean_title("  Hello\n\t World  ") == "Hello World"
+    assert blogroll.clean_title("   ") == "Untitled"
+    assert blogroll.clean_title(None) == "Untitled"
+
+
+def test_main_caps_posts_per_feed(tmp_path, monkeypatch):
+    feeds_file = tmp_path / "feeds.txt"
+    data_dir = tmp_path / "data"
+    json_file = data_dir / "blogroll.json"
+    config_file = tmp_path / "zola.toml"
+    data_dir.mkdir()
+    feeds_file.write_text("https://a.dev/feed.xml\nhttps://b.dev/feed.xml\n", encoding="utf-8")
+    config_file.write_text(
+        "[extra]\nblogroll_max_posts = 10\nblogroll_max_posts_per_feed = 2\n",
+        encoding="utf-8",
+    )
+
+    monkeypatch.setattr(blogroll, "FEEDS_FILE", str(feeds_file))
+    monkeypatch.setattr(blogroll, "DATA_DIR", str(data_dir))
+    monkeypatch.setattr(blogroll, "JSON_FILE", str(json_file))
+    monkeypatch.setattr(blogroll, "CONFIG_FILE", str(config_file))
+
+    def fake_process(url, cached):
+        posts = [
+            {
+                "title": f"Post {i}",
+                "url": f"{url}/{i}",
+                "published": f"2026-05-0{5 - i}",
+                "feed_url": url,
+                "feed_title": url,
+                "site_url": url,
+            }
+            for i in range(4)
+        ]
+        return {
+            "title": url,
+            "feed_url": url,
+            "site_url": url,
+            "status": "ok",
+            "error": None,
+            "etag": None,
+            "last_modified": None,
+        }, posts
+
+    monkeypatch.setattr(blogroll, "process_feed", fake_process)
+    assert blogroll.main() == 0
+    written = json.loads(json_file.read_text(encoding="utf-8"))
+    assert len(written["posts"]) == 4
+    assert sum(1 for p in written["posts"] if p["feed_url"] == "https://a.dev/feed.xml") == 2
+    assert sum(1 for p in written["posts"] if p["feed_url"] == "https://b.dev/feed.xml") == 2
