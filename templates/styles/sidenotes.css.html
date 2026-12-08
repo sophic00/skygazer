@@ -104,12 +104,12 @@
 
     /* Subtler footnote reference numbers since sidenotes are visible */
     .footnote-reference a {
-      opacity: 0.5;
-      transition: opacity 0.15s ease;
+      color: var(--muted-color);
+      transition: color 0.15s ease;
     }
 
     .footnote-reference a:hover {
-      opacity: 1;
+      color: var(--link-color);
     }
 
     /* Style floated sidenote blocks in the right margin */
@@ -125,8 +125,7 @@
       margin-right: calc(-1 * (var(--sidenote-width) + var(--sidenote-gap)));
       font-size: 0.82rem;
       line-height: 1.5;
-      color: var(--text-color);
-      opacity: 0.7; /* Slightly more muted by default for better focus */
+      color: var(--muted-color);
       background-color: var(--code-background-color, rgba(128, 128, 128, 0.05));
       border: 2px solid transparent;
       padding: 0.5rem 0.75rem;
@@ -143,12 +142,12 @@
       margin-bottom: 0.5rem;
 
       /* Smooth highlight transition */
-      transition: opacity 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+      transition: color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
     }
 
     /* Flash highlight when footnote reference is clicked */
     .sidenote--highlight {
-      opacity: 1;
+      color: var(--text-color);
       border-color: var(--link-color);
       box-shadow: 0 0 0 2px var(--link-color);
     }
@@ -156,7 +155,7 @@
     /* Hover highlight via reference hovering or hover on sidenote itself */
     .sidenote:hover,
     .sidenote--hover {
-      opacity: 1;
+      color: var(--text-color);
       border-color: var(--link-color);
       background-color: var(--code-background-color, rgba(128, 128, 128, 0.08));
     }
