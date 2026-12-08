@@ -1,5 +1,6 @@
 +++
 title = "Privacy"
+description = "Privacy policy for sophic.dev: no analytics, cookies, or tracking."
 
 [extra]
 menu = true

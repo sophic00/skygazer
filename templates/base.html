@@ -16,7 +16,13 @@
   {% include "favicon.html" ignore missing -%}
   <title>{%- block title %}{{ config.title }}{%- endblock %}</title>
   {% include "seo_tags.html" ignore missing -%}
-  <link rel="canonical" href="{% if page is defined %}{{ page.permalink }}{% elif section is defined %}{{ section.permalink }}{% else %}{{ config.base_url }}{% endif %}">
+  {%- if page is defined %}
+  <link rel="canonical" href="{{ page.permalink }}">
+  {%- elif section is defined %}
+  <link rel="canonical" href="{{ section.permalink }}">
+  {%- else %}
+  <meta name="robots" content="noindex">
+  {%- endif %}
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="preload" href="/fonts/jetbrains-mono-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/jetbrains-mono-bold.woff2" as="font" type="font/woff2" crossorigin>

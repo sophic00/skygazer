@@ -1,13 +1,19 @@
 {%- set meta_title = config.title %}
 {%- set meta_description = config.description %}
-{%- set meta_url = config.base_url %}
+{%- set meta_url = "" %}
 {%- set meta_type = "website" %}
-{%- if page is defined and page.title %}
-  {%- set meta_title = page.title %}
-  {%- set meta_type = "article" %}
+{%- if page is defined %}
+  {%- if page.title %}
+    {%- set meta_title = page.title %}
+  {%- endif %}
+  {%- if page.date and not page.extra.menu %}
+    {%- set meta_type = "article" %}
+  {%- endif %}
   {%- set meta_url = page.permalink %}
-{%- elif section is defined and section.title %}
-  {%- set meta_title = section.title %}
+{%- elif section is defined %}
+  {%- if section.title %}
+    {%- set meta_title = section.title %}
+  {%- endif %}
   {%- set meta_url = section.permalink %}
 {%- endif %}
 {%- if page is defined and page.description %}
@@ -21,7 +27,9 @@
 <meta property="og:title" content="{{ meta_title }}">
 <meta property="og:description" content="{{ meta_description }}">
 <meta property="og:type" content="{{ meta_type }}">
+{%- if meta_url %}
 <meta property="og:url" content="{{ meta_url }}">
+{%- endif %}
 <meta property="og:site_name" content="{{ config.title }}">
 <meta property="og:image" content="{{ get_url(path="og-image.png") }}">
 <meta property="og:image:width" content="1200">

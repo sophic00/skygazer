@@ -1,5 +1,6 @@
 +++
 title = "Learning optimizations in Golang via standard library"
+description = "Comparing manual big-endian byte encoding against Go's binary.BigEndian.PutUint32, bounds check elimination, and generated assembly."
 date = 2026-07-14
 +++
 
