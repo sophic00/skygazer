@@ -157,3 +157,50 @@ def test_load_max_posts_config_falls_back_to_default(tmp_path, monkeypatch):
 def test_load_max_posts_config_missing_file(tmp_path, monkeypatch):
     monkeypatch.setattr(blogroll, "CONFIG_FILE", str(tmp_path / "absent.toml"))
     assert blogroll.load_max_posts_config() == 100
+
+
+class FakeResponse:
+    """Minimal stand-in for a requests.Response."""
+
+    def __init__(self, status_code=200, content=b"", headers=None):
+        self.status_code = status_code
+        self.content = content
+        self.headers = headers or {}
+
+
+def test_process_feed_rejects_html_challenge_and_preserves_cache(monkeypatch):
+    cached = {
+        "title": "Example Blog",
+        "feed_url": "https://example.com/feed.xml",
+        "site_url": "https://example.com/",
+        "etag": '"good-etag"',
+        "last_modified": "Mon, 01 Jan 2026 00:00:00 GMT",
+    }
+    resp = FakeResponse(
+        status_code=200,
+        content=b"<html><body>Just a moment...</body></html>",
+        headers={"Content-Type": "text/html; charset=utf-8", "ETag": '"bad-etag"'},
+    )
+    monkeypatch.setattr(blogroll, "fetch_feed", lambda url, headers: resp)
+
+    feed_result, posts = blogroll.process_feed("https://example.com/feed.xml", cached)
+
+    assert posts is None
+    assert feed_result["status"] == "error"
+    assert feed_result["title"] == "Example Blog"
+    assert feed_result["etag"] == '"good-etag"'
+    assert feed_result["last_modified"] == "Mon, 01 Jan 2026 00:00:00 GMT"
+
+
+def test_process_feed_rejects_non_feed_xml_and_preserves_cache(monkeypatch):
+    resp = FakeResponse(
+        status_code=200,
+        content=b"<error>rate limited</error>",
+        headers={"Content-Type": "application/xml"},
+    )
+    monkeypatch.setattr(blogroll, "fetch_feed", lambda url, headers: resp)
+
+    feed_result, posts = blogroll.process_feed("https://example.com/feed.xml", {})
+
+    assert posts is None
+    assert feed_result["status"] == "error"

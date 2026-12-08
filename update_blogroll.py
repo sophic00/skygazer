@@ -223,6 +223,17 @@ def parse_entry_date(entry):
     return ""
 
 
+def _validate_feed_response(response, parsed):
+    """Raises ValueError if an HTTP 200 response does not contain a valid feed."""
+    content_type = (response.headers.get('Content-Type') or '').split(';', 1)[0].strip().lower()
+    if content_type in {'text/html', 'application/xhtml+xml'} and not parsed.entries:
+        raise ValueError(f"Expected feed, got {content_type}")
+    if not parsed.version and not parsed.entries:
+        raise ValueError("Response is not a recognized RSS/Atom feed")
+    if parsed.bozo and not parsed.entries:
+        raise ValueError(f"Feed parse error: {parsed.bozo_exception}")
+
+
 def process_feed(url, cached_feed):
     """Fetch and parse a single feed.
 
@@ -251,6 +262,7 @@ def process_feed(url, cached_feed):
             return feed_result, None
 
         parsed = feedparser.parse(r.content)
+        _validate_feed_response(r, parsed)
 
         site_url = resolve_site_url(parsed, url)
         feed_title = resolve_feed_title(parsed, url, site_url)
