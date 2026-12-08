@@ -67,11 +67,22 @@ def fetch_feed(url, headers):
     return r
 
 
-def clean_url(url):
-    """Ensures absolute URLs and trims whitespace."""
+def clean_url(url, base_url=None):
+    """Resolves relative URLs when base_url is provided and accepts only HTTP(S) URLs."""
     if not url:
         return ""
-    return url.strip()
+    cleaned = url.strip()
+    if not cleaned:
+        return ""
+    if base_url:
+        cleaned = urljoin(base_url, cleaned)
+    try:
+        parsed = urlparse(cleaned)
+    except ValueError:
+        return ""
+    if parsed.scheme.lower() not in {'http', 'https'} or not parsed.netloc:
+        return ""
+    return cleaned
 
 
 def clean_feed_url_to_site(url):
@@ -139,9 +150,10 @@ def resolve_site_url(feed_parsed, feed_url):
         if not href:
             continue
 
-        # Resolve relative URLs
-        if not href.startswith(('http://', 'https://')):
-            href = urljoin(feed_url, href)
+        # Resolve relative URLs and reject non-HTTP(S) schemes
+        href = clean_url(href, base_url=feed_url)
+        if not href:
+            continue
 
         rel = link.get('rel', 'alternate')
         rel = rel.strip().lower() if rel else 'alternate'
@@ -281,7 +293,7 @@ def process_feed(url, cached_feed):
 
         posts = []
         for entry in parsed.entries:
-            post_url = clean_url(entry.get('link'))
+            post_url = clean_url(entry.get('link'), base_url=url)
             if not post_url:
                 continue
 

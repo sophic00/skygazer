@@ -30,6 +30,15 @@ def test_clean_url_strips_whitespace():
     assert blogroll.clean_url("") == ""
 
 
+def test_clean_url_resolves_relative_and_rejects_unsafe_schemes():
+    assert blogroll.clean_url("/posts/hello", base_url="https://a.dev/feed.xml") == "https://a.dev/posts/hello"
+    assert blogroll.clean_url("hello.html", base_url="https://a.dev/blog/feed.xml") == "https://a.dev/blog/hello.html"
+    assert blogroll.clean_url("/posts/hello") == ""
+    assert blogroll.clean_url("javascript:alert(1)", base_url="https://a.dev/feed.xml") == ""
+    assert blogroll.clean_url("data:text/html,hi", base_url="https://a.dev/feed.xml") == ""
+    assert blogroll.clean_url("ftp://a.dev/file") == ""
+
+
 def test_clean_feed_url_to_site_strips_feed_suffixes():
     cases = {
         "https://example.com/feed.xml": "https://example.com/",
