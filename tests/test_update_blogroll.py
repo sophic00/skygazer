@@ -60,6 +60,12 @@ def test_clean_feed_url_to_site_preserves_query_and_fragment():
     )
 
 
+def test_clean_feed_url_to_site_respects_segment_boundaries():
+    assert blogroll.clean_feed_url_to_site("https://example.com/newsfeed") == "https://example.com/newsfeed"
+    assert blogroll.clean_feed_url_to_site("https://example.com/phantom") == "https://example.com/phantom"
+    assert blogroll.clean_feed_url_to_site("https://example.com/blog/rss/feed") == "https://example.com/blog/"
+
+
 def test_hostname_title():
     assert blogroll.hostname_title("https://www.example.com/post") == "example.com"
     assert blogroll.hostname_title("https://example.com") == "example.com"

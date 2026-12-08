@@ -88,29 +88,22 @@ def clean_url(url, base_url=None):
 
 
 def clean_feed_url_to_site(url):
-    """If the URL looks like a feed file, strip the feed-specific parts to get the site URL."""
+    """If the URL looks like a feed path, strip trailing feed segments to get the site URL."""
     if not url:
         return ""
     try:
         parsed = urlparse(url)
-        path = parsed.path
-
-        # Suffixes to strip
-        suffixes = [
+        feed_segments = {
             'feed.xml', 'feed.atom', 'atom.xml', 'index.xml', 'rss.xml',
-            'feed/', 'feed', 'atom/', 'atom', 'rss/', 'rss'
-        ]
+            'feed', 'atom', 'rss',
+        }
+        segments = [seg for seg in parsed.path.split('/') if seg]
+        stripped = False
+        while segments and segments[-1].lower() in feed_segments:
+            segments.pop()
+            stripped = True
 
-        changed = True
-        while changed:
-            changed = False
-            lower_path = path.lower()
-            for suffix in suffixes:
-                if lower_path.endswith(suffix):
-                    path = path[:-len(suffix)]
-                    changed = True
-                    break
-
+        path = ('/' + '/'.join(segments) + ('/' if segments else '')) if stripped else parsed.path
         return urlunparse((parsed.scheme, parsed.netloc, path, parsed.params, parsed.query, parsed.fragment))
     except ValueError:
         return url
