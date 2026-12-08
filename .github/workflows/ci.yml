@@ -27,7 +27,7 @@ jobs:
           enable-cache: true
 
       - name: Lint
-        run: uv run --with ruff ruff check .
+        run: uv run --with ruff==0.17.6 ruff check .
 
       - name: Test
         run: uv run --with pytest --with feedparser --with requests pytest tests -q

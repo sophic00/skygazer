@@ -10,14 +10,14 @@ import json
 import os
 import sys
 import time
+import tomllib
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from urllib.parse import urljoin, urlparse, urlunparse
 
 import feedparser
 import requests
-import tomllib
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
@@ -134,8 +134,8 @@ def resolve_site_url(feed_parsed, feed_url):
     is_feedburner = 'feedburner' in feed_host
 
     candidates = []
-    for l in links:
-        href = l.get('href')
+    for link in links:
+        href = link.get('href')
         if not href:
             continue
 
@@ -143,10 +143,10 @@ def resolve_site_url(feed_parsed, feed_url):
         if not href.startswith(('http://', 'https://')):
             href = urljoin(feed_url, href)
 
-        rel = l.get('rel', 'alternate')
+        rel = link.get('rel', 'alternate')
         rel = rel.strip().lower() if rel else 'alternate'
 
-        type_val = l.get('type', '')
+        type_val = link.get('type', '')
         type_val = type_val.strip().lower() if type_val else ''
 
         # 1. Filter by rel (must be alternate)
@@ -304,7 +304,7 @@ def load_existing_data(json_file):
     if not os.path.exists(json_file):
         return {}
     try:
-        with open(json_file, 'r', encoding='utf-8') as f:
+        with open(json_file, encoding='utf-8') as f:
             data = json.load(f)
         print(f"Loaded existing data with {len(data.get('posts', []))} posts.")
         return data
@@ -345,7 +345,7 @@ def main():
         return 1
 
     # Read feeds from feeds.txt
-    with open(FEEDS_FILE, 'r', encoding='utf-8') as f:
+    with open(FEEDS_FILE, encoding='utf-8') as f:
         feed_urls = [line.strip() for line in f if line.strip() and not line.strip().startswith('#')]
 
     new_feeds = []
@@ -400,7 +400,7 @@ def main():
 
     # Compile the final dictionary
     output_data = {
-        'updated_at': datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC'),
+        'updated_at': datetime.now(UTC).strftime('%Y-%m-%d %H:%M UTC'),
         'feeds': new_feeds,
         'posts': final_posts
     }
