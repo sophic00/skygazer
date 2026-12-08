@@ -44,7 +44,7 @@ theme = "catppuccin-mocha"
 blogroll_max_posts = 30
 date_format = "%d %b, %Y"
 favicon = "/favicon.svg"
-webserver_sends_csp_headers = false
+webserver_sends_csp_headers = true
 
 [[extra.main_menu]]
 name = "/home"
