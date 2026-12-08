@@ -1,5 +1,4 @@
 <footer>
-    {%- if not config.extra.hide_footer_links %}
     <div class="footer-content">
         <span class="copyright"
             >Copyright © {{ now() | date(format="%Y") }} ·
@@ -21,5 +20,4 @@
             {%- endif -%}
         </div>
     </div>
-    {%- endif %}
 </footer>

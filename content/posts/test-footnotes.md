@@ -3,7 +3,6 @@ title = "Testing Modern Footnote Styling"
 description = "A sample post demonstrating the clean, aligned footnotes style inspired by kacaii.dev."
 date = 2026-06-19
 draft = true
-extra = { disabled = true }
 +++
 
 This post serves as a test page for our newly implemented footnote styling. The goal is to verify that in-text references and bottom footnotes render cleanly and behave exactly like the modern layout seen on **kacaii.dev**.
