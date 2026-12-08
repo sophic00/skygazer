@@ -1,6 +1,7 @@
 """Unit tests for the helper functions in update_blogroll.py."""
 
 import importlib.util
+import json
 import time
 from pathlib import Path
 
@@ -223,3 +224,174 @@ def test_process_feed_rejects_non_feed_xml_and_preserves_cache(monkeypatch):
 
 def test_retry_ignores_unbounded_retry_after_header():
     assert blogroll.RETRY.respect_retry_after_header is False
+
+
+def test_process_feed_304_preserves_cache_and_clears_error(monkeypatch):
+    cached = {
+        "title": "Example Blog",
+        "feed_url": "https://example.com/feed.xml",
+        "site_url": "https://example.com/",
+        "status": "error",
+        "error": "previous timeout",
+        "etag": '"abc"',
+        "last_modified": "Mon, 01 Jan 2026 00:00:00 GMT",
+    }
+    monkeypatch.setattr(blogroll, "fetch_feed", lambda url, headers: FakeResponse(status_code=304))
+
+    feed_result, posts = blogroll.process_feed("https://example.com/feed.xml", cached)
+
+    assert posts is None
+    assert feed_result["status"] == "ok"
+    assert feed_result["error"] is None
+    assert feed_result["etag"] == '"abc"'
+
+
+def test_process_feed_parses_valid_atom_feed(monkeypatch):
+    atom_xml = b"""<?xml version="1.0" encoding="utf-8"?>
+    <feed xmlns="http://www.w3.org/2005/Atom">
+      <title>Dot Blog</title>
+      <link href="https://example.com/" rel="alternate" type="text/html"/>
+      <entry>
+        <title>First Post</title>
+        <link href="/posts/first"/>
+        <published>2026-05-01T00:00:00Z</published>
+      </entry>
+    </feed>"""
+    resp = FakeResponse(
+        status_code=200,
+        content=atom_xml,
+        headers={
+            "Content-Type": "application/atom+xml",
+            "ETag": '"v1"',
+            "Last-Modified": "Fri, 01 May 2026 00:00:00 GMT",
+        },
+    )
+    monkeypatch.setattr(blogroll, "fetch_feed", lambda url, headers: resp)
+
+    feed_result, posts = blogroll.process_feed("https://example.com/feed.xml", {})
+
+    assert feed_result["status"] == "ok"
+    assert feed_result["title"] == "Dot Blog"
+    assert feed_result["site_url"] == "https://example.com/"
+    assert feed_result["etag"] == '"v1"'
+    assert len(posts) == 1
+    assert posts[0]["url"] == "https://example.com/posts/first"
+    assert posts[0]["published"] == "2026-05-01"
+
+
+def test_main_merges_cached_posts_drops_removed_feeds_and_skips_noop(tmp_path, monkeypatch):
+    feeds_file = tmp_path / "feeds.txt"
+    data_dir = tmp_path / "data"
+    json_file = data_dir / "blogroll.json"
+    config_file = tmp_path / "zola.toml"
+    data_dir.mkdir()
+    config_file.write_text("[extra]\nblogroll_max_posts = 10\n", encoding="utf-8")
+    feeds_file.write_text("https://a.dev/feed.xml\nhttps://b.dev/feed.xml\n", encoding="utf-8")
+
+    existing = {
+        "updated_at": "2026-05-01 00:00 UTC",
+        "feeds": [
+            {
+                "title": "A",
+                "feed_url": "https://a.dev/feed.xml",
+                "site_url": "https://a.dev/",
+                "status": "ok",
+                "error": None,
+                "etag": '"a1"',
+                "last_modified": None,
+            },
+            {
+                "title": "Removed",
+                "feed_url": "https://old.dev/feed.xml",
+                "site_url": "https://old.dev/",
+                "status": "ok",
+                "error": None,
+                "etag": None,
+                "last_modified": None,
+            },
+        ],
+        "posts": [
+            {
+                "title": "Cached A",
+                "url": "https://a.dev/1",
+                "published": "2026-04-01",
+                "feed_url": "https://a.dev/feed.xml",
+                "feed_title": "A",
+                "site_url": "https://a.dev/",
+            },
+            {
+                "title": "Old Post",
+                "url": "https://old.dev/1",
+                "published": "2026-04-15",
+                "feed_url": "https://old.dev/feed.xml",
+                "feed_title": "Removed",
+                "site_url": "https://old.dev/",
+            },
+        ],
+    }
+    json_file.write_text(json.dumps(existing), encoding="utf-8")
+
+    monkeypatch.setattr(blogroll, "FEEDS_FILE", str(feeds_file))
+    monkeypatch.setattr(blogroll, "DATA_DIR", str(data_dir))
+    monkeypatch.setattr(blogroll, "JSON_FILE", str(json_file))
+    monkeypatch.setattr(blogroll, "CONFIG_FILE", str(config_file))
+
+    def fake_process(url, cached):
+        if url == "https://a.dev/feed.xml":
+            return dict(cached, status="ok", error=None), None
+        feed = {
+            "title": "B",
+            "feed_url": url,
+            "site_url": "https://b.dev/",
+            "status": "ok",
+            "error": None,
+            "etag": '"b1"',
+            "last_modified": None,
+        }
+        posts = [
+            {
+                "title": "Fresh B",
+                "url": "https://b.dev/1",
+                "published": "2026-05-02",
+                "feed_url": url,
+                "feed_title": "B",
+                "site_url": "https://b.dev/",
+            }
+        ]
+        return feed, posts
+
+    monkeypatch.setattr(blogroll, "process_feed", fake_process)
+
+    assert blogroll.main() == 0
+    written = json.loads(json_file.read_text(encoding="utf-8"))
+    assert [p["title"] for p in written["posts"]] == ["Fresh B", "Cached A"]
+    assert [f["feed_url"] for f in written["feeds"]] == ["https://a.dev/feed.xml", "https://b.dev/feed.xml"]
+
+    # Second identical run must preserve updated_at and skip writing
+    written_mtime = json_file.stat().st_mtime_ns
+    assert blogroll.main() == 0
+    assert json_file.stat().st_mtime_ns == written_mtime
+
+
+def test_main_returns_1_when_all_feeds_fail(tmp_path, monkeypatch):
+    feeds_file = tmp_path / "feeds.txt"
+    data_dir = tmp_path / "data"
+    json_file = data_dir / "blogroll.json"
+    config_file = tmp_path / "zola.toml"
+    data_dir.mkdir()
+    feeds_file.write_text("https://a.dev/feed.xml\n", encoding="utf-8")
+    json_file.write_text('{"feeds": [], "posts": [{"url": "https://a.dev/keep"}]}', encoding="utf-8")
+    config_file.write_text("[extra]\nblogroll_max_posts = 10\n", encoding="utf-8")
+
+    monkeypatch.setattr(blogroll, "FEEDS_FILE", str(feeds_file))
+    monkeypatch.setattr(blogroll, "DATA_DIR", str(data_dir))
+    monkeypatch.setattr(blogroll, "JSON_FILE", str(json_file))
+    monkeypatch.setattr(blogroll, "CONFIG_FILE", str(config_file))
+    monkeypatch.setattr(
+        blogroll,
+        "process_feed",
+        lambda url, cached: ({"feed_url": url, "status": "error", "error": "boom"}, None),
+    )
+
+    assert blogroll.main() == 1
+    assert "keep" in json_file.read_text(encoding="utf-8")
