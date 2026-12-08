@@ -38,7 +38,9 @@ github_alerts = true
 bottom_footnotes = true
 [markdown.highlighting]
 error_on_missing_language = true
-theme = "catppuccin-mocha"
+style = "class"
+light_theme = "catppuccin-latte"
+dark_theme = "catppuccin-mocha"
 
 [extra]
 blogroll_max_posts = 30

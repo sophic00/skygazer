@@ -36,6 +36,10 @@
   <style>
   {% include "style.css.html" ignore missing %}
   </style>
+  {%- if (page is defined and page.content is containing("giallo")) or (section is defined and section.content is containing("giallo")) %}
+  <link rel="stylesheet" href="/giallo-light.css" media="(prefers-color-scheme: light)">
+  <link rel="stylesheet" href="/giallo-dark.css" media="(prefers-color-scheme: dark)">
+  {%- endif %}
   {%- if has_footnotes %}
   <style>
   {% include "styles/sidenotes.css.html" ignore missing %}
