@@ -6,18 +6,30 @@ Source for [sophic.dev](https://sophic.dev), a static site built with [Zola](htt
 
 - [Zola](https://www.getzola.org/documentation/getting-started/installation/) (`0.23.6` after the Tera 2 migration; `0.22.1` on Tera 1)
 - [uv](https://docs.astral.sh/uv/) (for Python linting, tests, and the blogroll updater)
+- [Node.js](https://nodejs.org/) (`>= 20`, for pre-rendering Mermaid diagrams with [Pele](https://pele.run/))
 
 ## Common commands
 
 ```sh
-make serve     # Start local dev server
-make build     # Build site into public/
-make check     # Verify internal links and site structure
-make lint      # Run Ruff checks
-make test      # Run blogroll updater unit tests
-make blogroll  # Fetch RSS/Atom feeds in feeds.txt and update data/blogroll.json
-make resume    # Copy resume PDF into static/resume.pdf
+make serve          # Start local dev server
+make build          # Build site into public/
+make check          # Verify internal links and site structure
+make lint           # Run Ruff checks
+make test           # Run blogroll and diagram unit tests
+make blogroll       # Fetch RSS/Atom feeds in feeds.txt and update data/blogroll.json
+make diagrams       # Pre-render .mmd Mermaid diagrams to .svg using Pele
+make diagrams-check # Verify pre-rendered .svg files match .mmd sources
+make resume         # Copy resume PDF into static/resume.pdf
 ```
+
+## Diagrams
+
+Author Mermaid sources as `.mmd` files and pre-render them to `.svg` with `make diagrams`, then commit the generated `.svg` files alongside your post:
+
+- Inside a post bundle (`content/posts/<slug>/diagram.mmd` -> `diagram.svg`), embed with `![Alt text](diagram.svg)`.
+- Shared diagrams (`diagrams/<name>.mmd` -> `static/diagrams/<name>.svg`), embed with `![Alt text](/diagrams/<name>.svg)`.
+
+Raw `.mmd` files under `content/` are excluded from builds via `ignored_content` in `zola.toml`. Generated SVGs embed light/dark CSS variables matching the site's theme.
 
 ## Blogroll
 

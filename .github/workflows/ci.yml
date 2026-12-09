@@ -32,6 +32,15 @@ jobs:
       - name: Test
         run: uv run --with pytest --with feedparser --with requests pytest tests -q
 
+      - name: Install diagram renderer
+        run: npm ci --no-audit --no-fund
+
+      - name: Test diagram renderer
+        run: npm run test:diagrams
+
+      - name: Verify pre-rendered diagrams
+        run: npm run diagrams:check
+
   build-site:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -25,6 +25,9 @@ generate_sitemap = true
 # When set to "false", robots.txt is not generated
 generate_robots_txt = true
 
+# Keep raw Mermaid diagram sources out of the built site
+ignored_content = ["*.mmd"]
+
 [markdown]
 render_emoji = true
 external_links_target_blank = true

@@ -1,0 +1,13 @@
+{
+  "name": "skygazer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "diagrams": "node render_diagrams.mjs",
+    "diagrams:check": "node render_diagrams.mjs --check",
+    "test:diagrams": "node --test tests/test_render_diagrams.mjs"
+  },
+  "dependencies": {
+    "pele": "1.13.0"
+  }
+}
