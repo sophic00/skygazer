@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 09:50 UTC",
+  "updated_at": "2026-12-09 09:40 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b174f8a-1ca44\"",
-      "last_modified": "Tue, 08 Dec 2026 00:30:02 GMT"
+      "etag": "W/\"6b18a10f-1ca44\"",
+      "last_modified": "Wed, 09 Dec 2026 00:30:07 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-8hSWFTUWjslOdi8UOUPrRzrcu+Q\"",
+      "etag": "W/\"814f4-QfgwiLh42QC1S0En9REN/7BJ/tg\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"1ae59-fTRAX3aqeHrEaTMHbE0bku0vwIw\"",
+      "etag": "W/\"1ae59-Pp8NuAe1iIIvkVPMBVpippk3PUk\"",
       "last_modified": null
     },
     {
@@ -124,8 +124,8 @@
       "site_url": "https://www.gingerbill.org/article/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b157749-98e0\"",
-      "last_modified": "Sun, 06 Dec 2026 14:55:05 GMT"
+      "etag": "W/\"6b191366-96e1\"",
+      "last_modified": "Wed, 09 Dec 2026 08:37:58 GMT"
     },
     {
       "title": "Isaac Clayton",
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b129375-1899\"",
-      "last_modified": "Fri, 04 Dec 2026 10:18:29 GMT"
+      "etag": "W/\"6b129376-1899\"",
+      "last_modified": "Fri, 04 Dec 2026 10:18:30 GMT"
     },
     {
       "title": "lisyarus blog",
@@ -187,8 +187,8 @@
       "site_url": "https://lisyarus.github.io/blog",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6aff5964-3c3f\"",
-      "last_modified": "Thu, 19 Nov 2026 20:17:40 GMT"
+      "etag": "W/\"6aff5963-3c3f\"",
+      "last_modified": "Thu, 19 Nov 2026 20:17:39 GMT"
     },
     {
       "title": "Sy Brand",
@@ -286,8 +286,8 @@
       "site_url": "https://writings.stephenwolfram.com",
       "status": "ok",
       "error": null,
-      "etag": "\"a13a074e9544f359051209e27aaa9029\"",
-      "last_modified": "Mon, 07 Dec 2026 22:56:33 GMT"
+      "etag": "\"0901c5d3fb872079f6f8ccda6aa1544d\"",
+      "last_modified": "Tue, 08 Dec 2026 19:45:13 GMT"
     },
     {
       "title": "Cliffle",
@@ -304,8 +304,8 @@
       "site_url": "https://evanhahn.com/blog/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b118096-c6e3\"",
-      "last_modified": "Thu, 03 Dec 2026 14:45:42 GMT"
+      "etag": "W/\"6b18bbc8-cea1\"",
+      "last_modified": "Wed, 09 Dec 2026 02:24:08 GMT"
     },
     {
       "title": "jakelazaroff.com",
@@ -318,6 +318,22 @@
     }
   ],
   "posts": [
+    {
+      "title": "Made to Measure",
+      "url": "https://www.gingerbill.org/article/2026/12/08/made-to-measure/",
+      "published": "2026-12-08",
+      "feed_url": "https://www.gingerbill.org/article/index.xml",
+      "feed_title": "gingerBill - Articles",
+      "site_url": "https://www.gingerbill.org/article/"
+    },
+    {
+      "title": "Announcing Helmet v9",
+      "url": "https://evanhahn.com/helmet-9/",
+      "published": "2026-12-08",
+      "feed_url": "https://evanhahn.com/blog/index.xml",
+      "feed_title": "Evan Hahn (dot com)",
+      "site_url": "https://evanhahn.com/blog/"
+    },
     {
       "title": "A better description of lsm trees",
       "url": "https://www.scattered-thoughts.net/writing/a-better-description-of-lsm-trees/",
@@ -447,14 +463,6 @@
       "site_url": "https://www.rfleury.com"
     },
     {
-      "title": "Static site generators are weird",
-      "url": "https://evanhahn.com/static-site-generators-are-weird/",
-      "published": "2026-11-06",
-      "feed_url": "https://evanhahn.com/blog/index.xml",
-      "feed_title": "Evan Hahn (dot com)",
-      "site_url": "https://evanhahn.com/blog/"
-    },
-    {
       "title": "Revisiting importance sampling",
       "url": "https://lisyarus.github.io/blog/posts/revisiting-importance-sampling.html",
       "published": "2026-11-03",
@@ -493,14 +501,6 @@
       "feed_url": "https://matklad.github.io/feed.xml",
       "feed_title": "matklad",
       "site_url": "https://matklad.github.io"
-    },
-    {
-      "title": "Free Software, Per Accidens",
-      "url": "https://www.gingerbill.org/article/2026/10/28/free-software-per-accidens/",
-      "published": "2026-10-28",
-      "feed_url": "https://www.gingerbill.org/article/index.xml",
-      "feed_title": "gingerBill - Articles",
-      "site_url": "https://www.gingerbill.org/article/"
     },
     {
       "title": "Answers at the back of The Book",
