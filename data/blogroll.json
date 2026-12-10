@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 09:40 UTC",
+  "updated_at": "2026-12-10 13:00 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b18a10f-1ca44\"",
-      "last_modified": "Wed, 09 Dec 2026 00:30:07 GMT"
+      "etag": "W/\"6b19f3a7-1ca44\"",
+      "last_modified": "Thu, 10 Dec 2026 00:34:47 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-QfgwiLh42QC1S0En9REN/7BJ/tg\"",
+      "etag": "W/\"814f4-qFvQvZ2KngK5sfYhW7HY2CuYJws\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"1ae59-Pp8NuAe1iIIvkVPMBVpippk3PUk\"",
+      "etag": "W/\"1ae59-iJj/t2GZ/daynoVppOEHzNuebSk\"",
       "last_modified": null
     },
     {
@@ -124,8 +124,8 @@
       "site_url": "https://www.gingerbill.org/article/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b191366-96e1\"",
-      "last_modified": "Wed, 09 Dec 2026 08:37:58 GMT"
+      "etag": "W/\"6b19bd78-96e1\"",
+      "last_modified": "Wed, 09 Dec 2026 20:43:36 GMT"
     },
     {
       "title": "Isaac Clayton",
@@ -187,8 +187,8 @@
       "site_url": "https://lisyarus.github.io/blog",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6aff5963-3c3f\"",
-      "last_modified": "Thu, 19 Nov 2026 20:17:39 GMT"
+      "etag": "W/\"6aff5964-3c3f\"",
+      "last_modified": "Thu, 19 Nov 2026 20:17:40 GMT"
     },
     {
       "title": "Sy Brand",
