@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 18:20 UTC",
+  "updated_at": "2026-12-16 10:59 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b208b6d-1ca44\"",
-      "last_modified": "Tue, 15 Dec 2026 00:35:57 GMT"
+      "etag": "W/\"6b21db9d-1ca44\"",
+      "last_modified": "Wed, 16 Dec 2026 00:30:21 GMT"
     },
     {
       "title": "research!rsc",
@@ -95,8 +95,8 @@
       "title": "Digital Grove",
       "feed_url": "https://www.rfleury.com/feed",
       "site_url": "https://www.rfleury.com",
-      "status": "ok",
-      "error": null,
+      "status": "error",
+      "error": "HTTPSConnectionPool(host='www.rfleury.com', port=443): Max retries exceeded with url: /feed (Caused by ResponseError('too many 429 error responses'))",
       "etag": "W/\"814f4-RNOT9us02uHUVSuKtHSuYeXBmOg\"",
       "last_modified": null
     },
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"1a701-BszLPhHSo3kZ/t1BUmbiaviePYg\"",
+      "etag": "W/\"1a701-jqv+yl5JVnG8SPT6pdNCGm9duhU\"",
       "last_modified": null
     },
     {
@@ -187,8 +187,8 @@
       "site_url": "https://lisyarus.github.io/blog",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6aff5964-3c3f\"",
-      "last_modified": "Thu, 19 Nov 2026 20:17:40 GMT"
+      "etag": "W/\"6aff5963-3c3f\"",
+      "last_modified": "Thu, 19 Nov 2026 20:17:39 GMT"
     },
     {
       "title": "Sy Brand",
