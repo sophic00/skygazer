@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 10:59 UTC",
+  "updated_at": "2026-12-17 04:40 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b21db9d-1ca44\"",
-      "last_modified": "Wed, 16 Dec 2026 00:30:21 GMT"
+      "etag": "W/\"6b232c40-1ca44\"",
+      "last_modified": "Thu, 17 Dec 2026 00:26:40 GMT"
     },
     {
       "title": "research!rsc",
@@ -95,9 +95,9 @@
       "title": "Digital Grove",
       "feed_url": "https://www.rfleury.com/feed",
       "site_url": "https://www.rfleury.com",
-      "status": "error",
-      "error": "HTTPSConnectionPool(host='www.rfleury.com', port=443): Max retries exceeded with url: /feed (Caused by ResponseError('too many 429 error responses'))",
-      "etag": "W/\"814f4-RNOT9us02uHUVSuKtHSuYeXBmOg\"",
+      "status": "ok",
+      "error": null,
+      "etag": "W/\"814f4-HUBtZ3QT/IK0DKP4PjplRzYd82E\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"1a701-jqv+yl5JVnG8SPT6pdNCGm9duhU\"",
+      "etag": "W/\"1a701-P0JrrOlfZf3IQYf3of7wz/yb6h8\"",
       "last_modified": null
     },
     {
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b129376-1899\"",
-      "last_modified": "Fri, 04 Dec 2026 10:18:30 GMT"
+      "etag": "W/\"6b129375-1899\"",
+      "last_modified": "Fri, 04 Dec 2026 10:18:29 GMT"
     },
     {
       "title": "lisyarus blog",
@@ -286,8 +286,8 @@
       "site_url": "https://writings.stephenwolfram.com",
       "status": "ok",
       "error": null,
-      "etag": "\"0901c5d3fb872079f6f8ccda6aa1544d\"",
-      "last_modified": "Tue, 08 Dec 2026 19:45:13 GMT"
+      "etag": "\"1603a3cb090cf1638c833d3ebd713a17\"",
+      "last_modified": "Wed, 16 Dec 2026 22:03:54 GMT"
     },
     {
       "title": "Cliffle",
