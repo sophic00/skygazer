@@ -1,41 +1,59 @@
 # skygazer
 
-Source for [sophic.dev](https://sophic.dev), a static site built with [Zola](https://www.getzola.org/) and deployed on Cloudflare Pages.
+Source for [sophic.dev](https://sophic.dev), a static site built with [Astro 7](https://astro.build/) and deployed via Cloudflare Workers Static Assets.
+
+## Architecture highlights
+
+- **Zero JavaScript by default:** Pure static HTML with route-scoped inlined CSS, zero-JS CSS mobile navigation, and inline SVG footer icons (no extra icon requests).
+- **Build-time Sätteri Markdown pipeline:** Rust-powered Markdown compilation with Shiki dual themes (`catppuccin-latte` / `catppuccin-mocha`), GitHub alerts, external link hardening, build-time Tufte margin sidenotes (with tiny progressive enhancement JS loaded only on pages containing footnotes), and build-time [Pele](https://pele.run/) Mermaid SVG rendering.
+- **Astro Fonts API:** Self-hosted JetBrains Mono variants with metric-matched fallback generation, selective preloading, and content-hashed immutable URLs.
+- **Single TypeScript toolchain:** Both the site and the daily RSS/Atom/RDF/JSON Feed blogroll updater (`scripts/update-blogroll.ts`) run on Node 24+ and `pnpm` — no Python runtime required.
 
 ## Prerequisites
 
-- [Zola](https://www.getzola.org/documentation/getting-started/installation/) (`0.23.6` after the Tera 2 migration; `0.22.1` on Tera 1)
-- [uv](https://docs.astral.sh/uv/) (for Python linting, tests, and the blogroll updater)
-- [Node.js](https://nodejs.org/) (`>= 20`, for pre-rendering Mermaid diagrams with [Pele](https://pele.run/))
+- [Node.js](https://nodejs.org/) (`>= 24`)
+- [pnpm](https://pnpm.io/) (`12.x`)
 
 ## Common commands
 
 ```sh
-make serve          # Start local dev server
-make build          # Build site into public/
-make check          # Verify internal links and site structure
-make lint           # Run Ruff checks
-make test           # Run blogroll and diagram unit tests
-make blogroll       # Fetch RSS/Atom feeds in feeds.txt and update data/blogroll.json
-make diagrams       # Pre-render .mmd Mermaid diagrams to .svg using Pele
-make diagrams-check # Verify pre-rendered .svg files match .mmd sources
-make resume         # Copy resume PDF into static/resume.pdf
+pnpm install        # Install dependencies
+pnpm dev            # Start local dev server (drafts visible)
+pnpm build          # Build static site into dist/ (drafts excluded)
+pnpm preview        # Preview dist/ locally
+pnpm check          # Run astro check + tsc --noEmit
+pnpm lint           # Run Biome lint & format checks
+pnpm test           # Run unit and dist/ integrity tests
+pnpm verify         # Run check, lint, build, and test
+pnpm blogroll       # Fetch feeds in feeds.txt and update src/data/blogroll.json
+make resume         # Copy resume PDF into public/resume.pdf
 ```
 
-## Diagrams
+## Authoring
 
-Author Mermaid sources as `.mmd` files and pre-render them to `.svg` with `make diagrams`, then commit the generated `.svg` files alongside your post:
+### Posts
 
-- Inside a post bundle (`content/posts/<slug>/diagram.mmd` -> `diagram.svg`), embed with `![Alt text](diagram.svg)`.
-- Shared diagrams (`diagrams/<name>.mmd` -> `static/diagrams/<name>.svg`), embed with `![Alt text](/diagrams/<name>.svg)`.
+Add Markdown files under `src/content/posts/<slug>.md` or folder bundles under `src/content/posts/<slug>/index.md` with YAML frontmatter:
 
-Raw `.mmd` files under `content/` are excluded from builds via `ignored_content` in `zola.toml`. Generated SVGs embed light/dark CSS variables matching the site's theme.
+```yaml
+---
+title: "Post title"
+description: "One-line summary for SEO and Atom feeds."
+date: 2026-07-14
+draft: false # Optional; drafts render in dev but are excluded from builds
+---
+```
 
-## Blogroll
+### Diagrams
 
-Feeds listed in `feeds.txt` are fetched daily by `.github/workflows/update-roll.yml` using `update_blogroll.py`, writing `data/blogroll.json`. Limits (`blogroll_max_posts` and `blogroll_max_posts_per_feed`) are configured under `[extra]` in `zola.toml`.
+Write standard fenced `mermaid` code blocks directly inside Markdown posts. Diagrams are compiled at build time into theme-aware SVGs using Pele (zero client-side JS and no generated SVG files to commit).
 
-## Deployment notes
+### Blogroll
 
-- Response headers (CSP, HSTS, font caching) live in `static/_headers`.
-- Redirecting `www.sophic.dev` to `sophic.dev` is configured via Cloudflare Redirect Rules rather than the repo.
+Feeds listed in `feeds.txt` are fetched daily by `.github/workflows/update-roll.yml` using `pnpm blogroll`, writing `src/data/blogroll.json`. Limits (`maxPosts` and `maxPostsPerFeed`) live in `src/site.config.ts`.
+
+## Deployment
+
+- `wrangler.jsonc` configures Cloudflare Workers Static Assets serving `./dist` with explicit `404.html` handling (`not_found_handling: "404-page"`).
+- Response headers (strict CSP, HSTS, immutable `/_astro/*` caching) live in `public/_headers`.
+- Redirecting `www.sophic.dev` to `sophic.dev` is managed via Cloudflare Redirect Rules.
