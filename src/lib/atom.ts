@@ -1,0 +1,86 @@
+import { markdownToHtml } from 'satteri';
+import { createExternalLinksAndImagesPlugin } from '../markdown/external-links-plugin.ts';
+import { createGithubAlertsPlugin } from '../markdown/github-alerts-plugin.ts';
+import { createMermaidPlugin } from '../markdown/mermaid-plugin.ts';
+import { SITE } from '../site.config.ts';
+import { formatRfc3339 } from './format.ts';
+
+export interface AtomEntryInput {
+  readonly title: string;
+  readonly description: string;
+  readonly url: string;
+  readonly date: Date;
+  readonly updated?: Date;
+  readonly markdownBody: string;
+}
+
+export function escapeXml(value: string): string {
+  return value
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&apos;');
+}
+
+// Omit desktop inline sidenotes and inline Pele's theme CSS because feed readers lack page CSS.
+function renderMarkdownForFeed(markdownBody: string): string {
+  return markdownToHtml(markdownBody, {
+    features: {
+      gfm: { footnotes: { clobberPrefix: '' } },
+      smartPunctuation: true,
+    },
+    mdastPlugins: [createMermaidPlugin({ standalone: true })],
+    hastPlugins: [createGithubAlertsPlugin(), createExternalLinksAndImagesPlugin()],
+  }).html;
+}
+
+export function buildAtomXml(entries: readonly AtomEntryInput[]): string {
+  const feedUrl = new URL('/atom.xml', SITE.url).href;
+  const siteUrl = new URL('/', SITE.url).href;
+
+  const latestTimestamp = entries.reduce<Date | null>((latest, entry) => {
+    const candidate = entry.updated ?? entry.date;
+    if (!latest || candidate.getTime() > latest.getTime()) return candidate;
+    return latest;
+  }, null);
+
+  const updatedStr = latestTimestamp ? formatRfc3339(latestTimestamp) : '1970-01-01T00:00:00+00:00';
+
+  const renderedEntries = entries
+    .map((entry) => {
+      const published = formatRfc3339(entry.date);
+      const updated = formatRfc3339(entry.updated ?? entry.date);
+      const htmlContent = renderMarkdownForFeed(entry.markdownBody);
+      return [
+        `  <entry xml:lang="${escapeXml(SITE.language)}">`,
+        `    <title>${escapeXml(entry.title)}</title>`,
+        `    <link href="${escapeXml(entry.url)}" rel="alternate" type="text/html"/>`,
+        `    <id>${escapeXml(entry.url)}</id>`,
+        `    <published>${published}</published>`,
+        `    <updated>${updated}</updated>`,
+        `    <summary>${escapeXml(entry.description)}</summary>`,
+        `    <content type="html" xml:base="${escapeXml(entry.url)}">${escapeXml(htmlContent)}</content>`,
+        '  </entry>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  const lines = [
+    '<?xml version="1.0" encoding="utf-8"?>',
+    `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${escapeXml(SITE.language)}">`,
+    `  <title>${escapeXml(SITE.title)}</title>`,
+    `  <subtitle>${escapeXml(SITE.description)}</subtitle>`,
+    `  <link href="${escapeXml(feedUrl)}" rel="self" type="application/atom+xml"/>`,
+    `  <link href="${escapeXml(siteUrl)}" rel="alternate" type="text/html"/>`,
+    '  <generator uri="https://astro.build/">Astro</generator>',
+    `  <author><name>${escapeXml(SITE.author)}</name></author>`,
+    `  <updated>${updatedStr}</updated>`,
+    `  <id>${escapeXml(feedUrl)}</id>`,
+  ];
+  if (renderedEntries) {
+    lines.push(renderedEntries);
+  }
+  lines.push('</feed>', '');
+  return lines.join('\n');
+}
