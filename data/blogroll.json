@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21 03:58 UTC",
+  "updated_at": "2026-12-22 05:34 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b2873cb-1ca44\"",
-      "last_modified": "Mon, 21 Dec 2026 00:33:15 GMT"
+      "etag": "W/\"6b29c3f5-1ca44\"",
+      "last_modified": "Tue, 22 Dec 2026 00:27:33 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-h8N3lu/cJ60gOsrMpXbrmDyQWvk\"",
+      "etag": "W/\"814f4-evZ8KuhlFVOML6h+bwvsVitmTuo\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"166c6-X1h9YDuEWtefNvTLXeWeMjgUxsA\"",
+      "etag": "W/\"15874-2e0CtLIIAQVQ0pQJRtDMqa1/J3w\"",
       "last_modified": null
     },
     {
@@ -124,8 +124,8 @@
       "site_url": "https://www.gingerbill.org/article/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b23f1dc-9e0c\"",
-      "last_modified": "Thu, 17 Dec 2026 14:29:48 GMT"
+      "etag": "W/\"6b23f1dd-9e0c\"",
+      "last_modified": "Thu, 17 Dec 2026 14:29:49 GMT"
     },
     {
       "title": "Isaac Clayton",
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b129376-1899\"",
-      "last_modified": "Fri, 04 Dec 2026 10:18:30 GMT"
+      "etag": "W/\"6b129375-1899\"",
+      "last_modified": "Fri, 04 Dec 2026 10:18:29 GMT"
     },
     {
       "title": "lisyarus blog",
@@ -187,8 +187,8 @@
       "site_url": "https://lisyarus.github.io/blog",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6aff5963-3c3f\"",
-      "last_modified": "Thu, 19 Nov 2026 20:17:39 GMT"
+      "etag": "W/\"6aff5964-3c3f\"",
+      "last_modified": "Thu, 19 Nov 2026 20:17:40 GMT"
     },
     {
       "title": "Sy Brand",
@@ -319,6 +319,14 @@
   ],
   "posts": [
     {
+      "title": "How AI Watermarking Works",
+      "url": "https://www.computerenhance.com/p/how-ai-watermarking-works",
+      "published": "2026-12-21",
+      "feed_url": "https://www.computerenhance.com/feed",
+      "feed_title": "Computer, Enhance!",
+      "site_url": "https://www.computerenhance.com"
+    },
+    {
       "title": "What Would You Like to See in 2027?",
       "url": "https://www.computerenhance.com/p/what-would-you-like-to-see-in-2027",
       "published": "2026-12-17",
@@ -413,14 +421,6 @@
       "feed_url": "https://dave.cheney.net/feed/atom",
       "feed_title": "The acme of foolishness",
       "site_url": "https://dave.cheney.net/"
-    },
-    {
-      "title": "Video Posts Can Now Be Downloaded Before Viewing",
-      "url": "https://www.computerenhance.com/p/video-posts-can-now-be-downloaded",
-      "published": "2026-12-03",
-      "feed_url": "https://www.computerenhance.com/feed",
-      "feed_title": "Computer, Enhance!",
-      "site_url": "https://www.computerenhance.com"
     },
     {
       "title": "\"Confessiones\" на Русском Языке, Книга Седьмая",
