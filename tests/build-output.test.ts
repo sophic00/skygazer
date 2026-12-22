@@ -1,0 +1,127 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, it } from 'node:test';
+import { parseAtomFeed } from 'feedsmith';
+
+const DIST_DIR = path.resolve(process.cwd(), 'dist');
+
+function walkHtmlFiles(dir: string, acc: string[] = []): string[] {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const fullPath = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkHtmlFiles(fullPath, acc);
+    } else if (entry.isFile() && entry.name.endsWith('.html')) {
+      acc.push(fullPath);
+    }
+  }
+  return acc;
+}
+
+function resolveDistTarget(urlPath: string): boolean {
+  const clean = urlPath.split(/[?#]/, 1)[0] ?? '';
+  if (!clean || clean === '/') {
+    return fs.existsSync(path.join(DIST_DIR, 'index.html'));
+  }
+  const rel = clean.replace(/^\/+/, '');
+  const exact = path.join(DIST_DIR, rel);
+  if (fs.existsSync(exact) && fs.statSync(exact).isFile()) return true;
+  const dirIndex = path.join(DIST_DIR, rel, 'index.html');
+  return fs.existsSync(dirIndex);
+}
+
+describe('Built site output (dist/)', () => {
+  it('contains all required routes, feeds, headers, and static assets', () => {
+    assert.ok(fs.existsSync(DIST_DIR), 'dist/ directory missing — run `pnpm build` first');
+
+    const expectedFiles = [
+      'index.html',
+      'posts/index.html',
+      'posts/learning-go-optimizations/index.html',
+      'roll/index.html',
+      'privacy/index.html',
+      '404.html',
+      'atom.xml',
+      'sitemap.xml',
+      'robots.txt',
+      '_headers',
+      'favicon.svg',
+      'og-image.png',
+      'public.asc',
+      'resume.pdf',
+    ];
+    for (const rel of expectedFiles) {
+      assert.ok(fs.existsSync(path.join(DIST_DIR, rel)), `Missing built file: ${rel}`);
+    }
+  });
+
+  it('excludes draft posts from production routes, feeds, and sitemap', () => {
+    assert.equal(fs.existsSync(path.join(DIST_DIR, 'posts/test-footnotes/index.html')), false);
+    assert.doesNotMatch(
+      fs.readFileSync(path.join(DIST_DIR, 'posts/index.html'), 'utf8'),
+      /test-footnotes/,
+    );
+    assert.doesNotMatch(fs.readFileSync(path.join(DIST_DIR, 'atom.xml'), 'utf8'), /test-footnotes/);
+    assert.doesNotMatch(
+      fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8'),
+      /test-footnotes/,
+    );
+  });
+
+  it('ships zero JavaScript on pages without interactive features and zero broken internal links', () => {
+    const htmlFiles = walkHtmlFiles(DIST_DIR);
+    assert.ok(htmlFiles.length >= 6);
+
+    const attrRe = /\b(?:href|src)="(\/[^"]*)"/g;
+    for (const file of htmlFiles) {
+      const html = fs.readFileSync(file, 'utf8');
+      const rel = path.relative(DIST_DIR, file);
+
+      if (!html.includes('has-sidenotes')) {
+        assert.doesNotMatch(html, /<script\b/i, `Unexpected <script> tag on zero-JS page: ${rel}`);
+      }
+
+      for (const match of html.matchAll(attrRe)) {
+        const target = match[1];
+        if (!target || target.startsWith('//')) continue;
+        assert.ok(resolveDistTarget(target), `Broken internal reference "${target}" in ${rel}`);
+      }
+    }
+  });
+
+  it('emits valid Atom feed, sitemap, robots.txt, and strict security headers', () => {
+    const atomXml = fs.readFileSync(path.join(DIST_DIR, 'atom.xml'), 'utf8');
+    const feed = parseAtomFeed(atomXml);
+    assert.equal(feed.title?.value, 'sophic00');
+    assert.ok((feed.entries?.length ?? 0) >= 1);
+
+    const sitemapXml = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+    assert.match(
+      sitemapXml,
+      /<loc>https:\/\/sophic\.dev\/posts\/learning-go-optimizations\/<\/loc>/,
+    );
+
+    const robots = fs.readFileSync(path.join(DIST_DIR, 'robots.txt'), 'utf8');
+    assert.match(robots, /Sitemap: https:\/\/sophic\.dev\/sitemap\.xml/);
+
+    const headers = fs.readFileSync(path.join(DIST_DIR, '_headers'), 'utf8');
+    assert.match(headers, /Content-Security-Policy:/);
+    assert.match(headers, /Strict-Transport-Security:/);
+    assert.match(headers, /\/_astro\/\*/);
+
+    const notFound = fs.readFileSync(path.join(DIST_DIR, '404.html'), 'utf8');
+    assert.match(notFound, /<meta name="robots" content="noindex">/);
+    assert.match(notFound, /ʕノ•ᴥ•ʔノ ︵ ┻━┻/);
+
+    const goPost = fs.readFileSync(
+      path.join(DIST_DIR, 'posts/learning-go-optimizations/index.html'),
+      'utf8',
+    );
+    assert.doesNotMatch(goPost, /--shiki-/);
+    assert.match(goPost, /pre\.astro-code\{color:#4c4f69;background-color:#eff1f5;/);
+    assert.match(
+      goPost,
+      /@media \(prefers-color-scheme:dark\)\{pre\.astro-code\{color:#cdd6f4;background-color:#1e1e2e\}/,
+    );
+  });
+});
