@@ -1,0 +1,74 @@
+.markdown-alert {
+  font-style: normal;
+  border-inline-start-width: 3px;
+  border-inline-start-style: solid;
+  padding: 0.75rem 1rem;
+  margin-block: 1.25rem;
+}
+
+.markdown-alert-title {
+  font-weight: 700;
+  margin: 0 0 0.4rem;
+}
+
+.markdown-alert > p:last-child {
+  margin-bottom: 0;
+}
+
+.markdown-alert-note {
+  border-inline-start-color: var(--link-color);
+}
+.markdown-alert-note .markdown-alert-title {
+  color: var(--link-color);
+}
+
+.markdown-alert-tip {
+  border-inline-start-color: #2f855a;
+}
+.markdown-alert-tip .markdown-alert-title {
+  color: #2f855a;
+}
+
+.markdown-alert-important {
+  border-inline-start-color: #8b6fcb;
+}
+.markdown-alert-important .markdown-alert-title {
+  color: #8b6fcb;
+}
+
+.markdown-alert-warning {
+  border-inline-start-color: #b7791f;
+}
+.markdown-alert-warning .markdown-alert-title {
+  color: #b7791f;
+}
+
+.markdown-alert-caution {
+  border-inline-start-color: var(--error-color);
+}
+.markdown-alert-caution .markdown-alert-title {
+  color: var(--error-color);
+}
+
+@media (prefers-color-scheme: dark) {
+  .markdown-alert-tip {
+    border-inline-start-color: #68d391;
+  }
+  .markdown-alert-tip .markdown-alert-title {
+    color: #68d391;
+  }
+
+  .markdown-alert-important {
+    border-inline-start-color: #b794f4;
+  }
+  .markdown-alert-important .markdown-alert-title {
+    color: #b794f4;
+  }
+
+  .markdown-alert-warning {
+    border-inline-start-color: #f6ad55;
+  }
+  .markdown-alert-warning .markdown-alert-title {
+    color: #f6ad55;
+  }
+}

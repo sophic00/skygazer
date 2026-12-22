@@ -1,26 +1,32 @@
 .blogroll-posts li {
   align-items: baseline;
 }
+
 .blogroll-posts .post-details {
   display: inline-block;
 }
+
 .blogroll-posts .post-title {
   font-weight: 700;
 }
+
 .blogroll-posts .post-title:visited {
   color: var(--visited-color);
 }
+
 .blogroll-posts .feed-source {
   font-size: 0.85em;
   color: var(--muted-color);
   margin-left: 6px;
   white-space: nowrap;
 }
+
 .blogroll-posts .feed-link {
   color: inherit;
   text-decoration: underline dotted;
   transition: color 0.15s;
 }
+
 .blogroll-posts .feed-link:hover {
   color: var(--link-color);
 }
@@ -33,6 +39,7 @@
   gap: 10px;
   margin-block: 1.5rem;
 }
+
 .blogroll-feeds-list li {
   background: rgba(128, 128, 128, 0.05);
   border: 1px solid rgba(128, 128, 128, 0.15);
@@ -42,30 +49,38 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
 }
+
 .blogroll-feeds-list li:hover {
   background: rgba(128, 128, 128, 0.09);
   border-color: var(--link-color);
 }
+
 .blogroll-feeds-list .feed-site-link {
   font-weight: 700;
   color: var(--heading-color);
 }
+
 .blogroll-feeds-list .feed-site-link:hover {
   color: var(--link-color);
   text-decoration: none;
 }
+
 .blogroll-feeds-list .feed-meta {
   color: var(--muted-color);
   font-size: 0.9em;
   white-space: nowrap;
 }
+
 .blogroll-feeds-list .feed-status.error {
   color: var(--error-color);
   margin-left: 4px;
   cursor: help;
 }
+
 .blogroll-footer {
   margin-top: 3rem;
   font-size: 0.82em;
