@@ -1,0 +1,41 @@
+---
+import IconForgejo from '../assets/icons/IconForgejo.svg';
+import IconGitHub from '../assets/icons/IconGitHub.svg';
+import IconHuggingFace from '../assets/icons/IconHuggingFace.svg';
+import IconLinkedin from '../assets/icons/IconLinkedin.svg';
+import { SOCIAL_LINKS, type SocialIconKey } from '../site.config';
+
+const ICON_COMPONENTS = {
+  github: IconGitHub,
+  forgejo: IconForgejo,
+  linkedin: IconLinkedin,
+  huggingface: IconHuggingFace,
+} satisfies Record<SocialIconKey, typeof IconGitHub>;
+
+const currentYear = new Date().getUTCFullYear();
+---
+
+<footer>
+  <div class="footer-content">
+    <span class="copyright">
+      Copyright © {currentYear} · <a href="/privacy/" class="privacy-link">Privacy</a>
+    </span>
+    <div class="footer-links">
+      {
+        SOCIAL_LINKS.map((item) => {
+          const Icon = ICON_COMPONENTS[item.icon];
+          return (
+            <a
+              href={item.href}
+              aria-label={item.name}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Icon class="footer-icon" width="24" height="24" aria-hidden="true" />
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</footer>

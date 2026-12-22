@@ -1,0 +1,27 @@
+---
+import { formatDisplayDate, formatIsoDate } from '../lib/format';
+import { getPostPath, type PostEntry } from '../lib/posts';
+
+interface Props {
+  posts: readonly PostEntry[];
+}
+
+const { posts } = Astro.props;
+---
+
+{
+  posts.length > 0 ? (
+    <ul class="blog-posts">
+      {posts.map((post) => (
+        <li>
+          <span>
+            <i><time datetime={formatIsoDate(post.data.date)}>{formatDisplayDate(post.data.date)}</time></i>
+          </span>
+          <a href={getPostPath(post)}>{post.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="empty-state">No posts yet.</p>
+  )
+}

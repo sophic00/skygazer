@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import SidenotesEnhancer from '../../components/SidenotesEnhancer.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDisplayDate, formatIsoDate } from '../../lib/format';
+import { getPublishedPosts, type PostEntry } from '../../lib/posts';
+import alertsCss from '../../styles/alerts.css?inline';
+import diagramsCss from '../../styles/diagrams.css?inline';
+import sidenotesCss from '../../styles/sidenotes.css?inline';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedPosts();
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: PostEntry;
+}
+
+const { post } = Astro.props;
+const { Content, remarkPluginFrontmatter } = await render(post);
+
+const hasFootnotes = Boolean(remarkPluginFrontmatter.hasFootnotes);
+const hasDiagrams = Boolean(remarkPluginFrontmatter.hasDiagrams);
+const hasAlerts = Boolean(remarkPluginFrontmatter.hasAlerts);
+const codeCss =
+  typeof remarkPluginFrontmatter.codeCss === 'string' ? remarkPluginFrontmatter.codeCss : '';
+---
+
+<BaseLayout
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedDate={post.data.date}
+  hasFootnotes={hasFootnotes}
+>
+  <Fragment slot="head">
+    {codeCss && <style set:html={codeCss} />}
+    {hasFootnotes && <style set:html={sidenotesCss} />}
+    {hasDiagrams && <style set:html={diagramsCss} />}
+    {hasAlerts && <style set:html={alertsCss} />}
+  </Fragment>
+
+  <h1>{post.data.title}</h1>
+  <p>
+    <i>
+      <time datetime={formatIsoDate(post.data.date)}>{formatDisplayDate(post.data.date)}</time>
+    </i>
+  </p>
+  <Content />
+  {hasFootnotes && <SidenotesEnhancer />}
+</BaseLayout>

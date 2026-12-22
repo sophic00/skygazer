@@ -1,0 +1,105 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { BlogrollData } from '../lib/blogroll/types';
+import { formatDisplayDate } from '../lib/format';
+import { BLOGROLL_CONFIG } from '../site.config';
+import blogrollCss from '../styles/blogroll.css?inline';
+
+function loadBlogroll(): BlogrollData | null {
+  try {
+    const filePath = path.resolve(process.cwd(), BLOGROLL_CONFIG.dataFile);
+    return JSON.parse(fs.readFileSync(filePath, 'utf8')) as BlogrollData;
+  } catch {
+    return null;
+  }
+}
+
+const blogroll = loadBlogroll();
+---
+
+<BaseLayout
+  title="Blogroll"
+  description="Recent posts from engineering and systems blogs I follow."
+>
+  <Fragment slot="head">
+    <style set:html={blogrollCss} />
+  </Fragment>
+
+  <h1>Blogroll</h1>
+
+  {
+    blogroll ? (
+      <>
+        <h2>Recent Posts</h2>
+        <ul class="blog-posts blogroll-posts">
+          {blogroll.posts.map((post) => (
+            <li>
+              <span>
+                {post.published && (
+                  <time datetime={post.published}>{formatDisplayDate(post.published)}</time>
+                )}
+              </span>
+              <div class="post-details">
+                <a
+                  href={post.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="post-title"
+                >
+                  {post.title}
+                </a>
+                <span class="feed-source">
+                  on{' '}
+                  <a
+                    href={post.site_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="feed-link"
+                  >
+                    {post.feed_title || post.site_url}
+                  </a>
+                </span>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <hr />
+
+        <h2>Subscribed Blogs</h2>
+        <ul class="blogroll-feeds-list">
+          {blogroll.feeds.map((feed) => (
+            <li>
+              <a
+                href={feed.site_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="feed-site-link"
+              >
+                {feed.title || feed.site_url}
+              </a>
+              <span class="feed-meta">
+                (
+                <a href={feed.feed_url} target="_blank" rel="noopener noreferrer">
+                  feed
+                </a>
+                )
+                {feed.status === 'error' && (
+                  <span class="feed-status error" title="Feed temporarily unreachable">
+                    ⚠️ down
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <p class="blogroll-footer">Last changed: {blogroll.updated_at}</p>
+      </>
+    ) : (
+      <p>Feed data is loading. It will appear here once the updater runs.</p>
+    )
+  }
+</BaseLayout>

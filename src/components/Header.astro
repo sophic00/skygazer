@@ -1,0 +1,64 @@
+---
+import { NAV_LINKS, SITE } from '../site.config';
+
+const currentPath = Astro.url.pathname;
+
+function isActiveLink(href: string, exact?: boolean): boolean {
+  return exact ? currentPath === href : currentPath.startsWith(href);
+}
+---
+
+<header>
+  <a href="/" class="title">
+    <p>{SITE.title}</p>
+  </a>
+
+  <input
+    type="checkbox"
+    id="menu-toggle"
+    class="menu-checkbox"
+    aria-label="Toggle navigation menu"
+    aria-controls="site-nav"
+  />
+  <label for="menu-toggle" class="menu-toggle" aria-hidden="true">
+    <svg
+      class="menu-icon"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      width="28"
+      height="28"
+    >
+      <path
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+      />
+    </svg>
+    <svg
+      class="close-icon"
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      stroke-width="1.5"
+      stroke="currentColor"
+      width="28"
+      height="28"
+    >
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+    </svg>
+  </label>
+
+  <nav id="site-nav" aria-label="Navigation">
+    {
+      NAV_LINKS.map((item) => {
+        const active = isActiveLink(item.href, item.exact);
+        return (
+          <a href={item.href} class:list={[{ active }]} aria-current={active ? 'page' : undefined}>{item.name}</a>
+        );
+      })
+    }
+  </nav>
+</header>
