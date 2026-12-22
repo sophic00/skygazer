@@ -2,12 +2,32 @@
   "name": "skygazer",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
-    "diagrams": "node render_diagrams.mjs",
-    "diagrams:check": "node render_diagrams.mjs --check",
-    "test:diagrams": "node --test tests/test_render_diagrams.mjs"
+    "dev": "astro dev",
+    "build": "astro build --force",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "lint": "biome check src scripts tests astro.config.ts",
+    "format": "biome format --write src scripts tests astro.config.ts",
+    "test": "node --test tests/*.test.ts",
+    "blogroll": "node scripts/update-blogroll.ts",
+    "verify": "pnpm check && pnpm lint && pnpm build && pnpm test"
   },
   "dependencies": {
-    "pele": "1.13.0"
+    "@astrojs/markdown-satteri": "^0.5.1",
+    "astro": "^7.5.3",
+    "feedsmith": "^3.1.0",
+    "pele": "^1.13.0",
+    "satteri": "^0.12.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.3"
   }
 }
