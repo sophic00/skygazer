@@ -1,15 +1,15 @@
-+++
-title = "Testing Modern Footnote Styling"
-description = "A sample post demonstrating the clean, aligned footnotes style inspired by kacaii.dev."
-date = 2026-06-19
-draft = true
-+++
+---
+title: "Testing Modern Footnote Styling"
+description: "A sample post demonstrating the clean, aligned footnotes style inspired by kacaii.dev."
+date: 2026-06-19
+draft: true
+---
 
 This post serves as a test page for our newly implemented footnote styling. The goal is to verify that in-text references and bottom footnotes render cleanly and behave exactly like the modern layout seen on **kacaii.dev**.
 
 ## Single-Digit Footnotes
 
-Footnotes are extremely useful for adding side thoughts[^1] or providing definitions without interrupting the primary narrative flow. For example, we might mention Zola[^2], our static site generator of choice.
+Footnotes are extremely useful for adding side thoughts[^1] or providing definitions without interrupting the primary narrative flow. For example, we might mention Astro[^2], our static site generator of choice.
 
 Notice how clicking the superscript number smoothly jumps you down to the footnote. Clicking the footnote number prefix at the bottom should navigate you right back to your exact reading position in this paragraph.
 
@@ -23,7 +23,7 @@ To verify vertical alignment of footnote markers when the count exceeds nine, we
 
 [^1]: This is a simple, single-line footnote to verify the basic layout.
 
-[^2]: Zola is a fast, single-binary static site generator written in Rust.
+[^2]: Astro is a modern content-first static site framework shipping zero unnecessary client JavaScript.
 
 [^3]: This is the first paragraph of a multi-paragraph footnote.
 
