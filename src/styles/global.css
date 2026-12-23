@@ -282,6 +282,7 @@ pre code {
   display: block;
   padding: 0;
   white-space: pre;
+  tab-size: 4;
   font-size: inherit;
   background-color: transparent;
   color: inherit;
