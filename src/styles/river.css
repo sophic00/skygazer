@@ -1,0 +1,186 @@
+/* The home page. Until the scene starts, the page shows the same bands of colour and its real h1. */
+:root {
+  /* Where the water begins, and where the grass does. The same numbers as layout() in river.js. */
+  --line: 55.5%;
+  --front: 92.5%;
+  --name-x: 70%;
+  --name-y: 87.2%;
+  --name-size: 15.05vw;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  color: #fdf4e2;
+  font: 500 19px / 1.45 var(--font-serif, serif);
+  -webkit-font-smoothing: antialiased;
+  background: linear-gradient(
+    #8fc0cc,
+    #c9d9cf calc(var(--line) * 0.45),
+    #f3dcc8 calc(var(--line) - 14%),
+    #7ba48f calc(var(--line) - 14%) calc(var(--line) - 6%),
+    #47775d calc(var(--line) - 6%) var(--line),
+    #3a6660 var(--line),
+    #5f8288 var(--front),
+    #1f3a30 var(--front)
+  );
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Chrome can skip drawing the part of a WebGL canvas that sits behind a solid
+   element, and gets the position upside down: a dark hole appears elsewhere.
+   Elements that are a hair short of opaque are never used for that shortcut. */
+main,
+.controls {
+  opacity: 0.999;
+}
+
+/* Where the river writes the name. With no line height, the baseline sits 0.3355em below the top. */
+h1 {
+  position: fixed;
+  top: var(--name-y);
+  left: var(--name-x);
+  translate: -50% 0;
+  margin: -0.3355em 0 0;
+  font-size: var(--name-size);
+  font-weight: 800;
+  line-height: 0;
+  white-space: nowrap;
+}
+
+/* Once the name is on the water, this one is for screen readers. */
+.live h1 {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.byline {
+  position: fixed;
+  inset-inline: clamp(20px, 6vw, 92px);
+  bottom: clamp(14px, 2.6vh, 26px);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.4rem;
+  font-weight: 700;
+}
+
+.byline .aside {
+  font-weight: 500;
+}
+
+.controls {
+  position: fixed;
+  top: 24px;
+  right: clamp(16px, 3vw, 40px);
+  z-index: 2;
+  display: flex;
+  gap: 1.5rem;
+  visibility: hidden;
+  transition: color 0.4s;
+}
+
+.live .controls {
+  visibility: visible;
+}
+
+/* river.js sets this when the sky behind the buttons is bright. */
+.day .controls {
+  color: #112b30;
+}
+
+.controls button {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.controls button:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+#next {
+  font-weight: 700;
+}
+
+@media (max-width: 699.9px) {
+  :root {
+    --line: 50%;
+    --front: 88.5%;
+    --name-x: 50%;
+    --name-y: 83.5%;
+    --name-size: 25.46vw;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  /* My pages on one line, the rest on the next. */
+  .byline {
+    display: grid;
+    grid-template-columns: repeat(3, max-content);
+  }
+}
+
+/* A phone on its side. Same rule as `low` in layout(). */
+@media (max-height: 499.9px) and (min-aspect-ratio: 6 / 5) {
+  :root {
+    --line: 43%;
+    --front: calc(100% - 46px);
+    --name-x: 70%;
+    --name-y: calc(94.5% - 46px);
+    --name-size: 15.05vw;
+  }
+
+  body {
+    font-size: 17px;
+  }
+
+  .controls {
+    top: 8px;
+  }
+
+  .byline {
+    display: flex;
+    bottom: 10px;
+  }
+}

@@ -23,24 +23,24 @@
 }
 
 .markdown-alert-tip {
-  border-inline-start-color: #2f855a;
+  border-inline-start-color: #2f6330;
 }
 .markdown-alert-tip .markdown-alert-title {
-  color: #2f855a;
+  color: #2f6330;
 }
 
 .markdown-alert-important {
-  border-inline-start-color: #8b6fcb;
+  border-inline-start-color: #74406a;
 }
 .markdown-alert-important .markdown-alert-title {
-  color: #8b6fcb;
+  color: #74406a;
 }
 
 .markdown-alert-warning {
-  border-inline-start-color: #b7791f;
+  border-inline-start-color: #8a5310;
 }
 .markdown-alert-warning .markdown-alert-title {
-  color: #b7791f;
+  color: #8a5310;
 }
 
 .markdown-alert-caution {
@@ -52,23 +52,23 @@
 
 @media (prefers-color-scheme: dark) {
   .markdown-alert-tip {
-    border-inline-start-color: #68d391;
+    border-inline-start-color: #a4cf5a;
   }
   .markdown-alert-tip .markdown-alert-title {
-    color: #68d391;
+    color: #a4cf5a;
   }
 
   .markdown-alert-important {
-    border-inline-start-color: #b794f4;
+    border-inline-start-color: #c3a5d6;
   }
   .markdown-alert-important .markdown-alert-title {
-    color: #b794f4;
+    color: #c3a5d6;
   }
 
   .markdown-alert-warning {
-    border-inline-start-color: #f6ad55;
+    border-inline-start-color: #ffb15a;
   }
   .markdown-alert-warning .markdown-alert-title {
-    color: #f6ad55;
+    color: #ffb15a;
   }
 }

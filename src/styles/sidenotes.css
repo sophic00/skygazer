@@ -116,7 +116,7 @@
       clear: right;
       width: var(--sidenote-width);
       margin-right: calc(-1 * (var(--sidenote-width) + var(--sidenote-gap)));
-      font-size: 0.82rem;
+      font-size: 0.95rem;
       line-height: 1.5;
       color: var(--muted-color);
       background-color: var(--code-background-color, rgba(128, 128, 128, 0.05));

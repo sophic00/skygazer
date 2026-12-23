@@ -3,8 +3,16 @@ export type SocialIconKey = 'github' | 'forgejo' | 'linkedin' | 'huggingface';
 export interface NavLink {
   readonly name: string;
   readonly href: string;
-  readonly exact?: boolean;
 }
+
+export interface HomeLink {
+  readonly name: string;
+  readonly href: string;
+  readonly external?: boolean;
+}
+
+/** Which stretch of the river a page ends at. */
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 
 export interface SocialLink {
   readonly name: string;
@@ -15,6 +23,7 @@ export interface SocialLink {
 export const SITE = {
   url: 'https://sophic.dev',
   title: 'sophic00',
+  name: 'Vaibhav',
   description: 'My small place on the internet.',
   author: 'Vaibhav Sijaria',
   language: 'en',
@@ -22,14 +31,18 @@ export const SITE = {
   ogImage: '/og-image.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
-  recentPostsLimit: 5,
 } as const;
 
 export const NAV_LINKS: readonly NavLink[] = [
-  { name: '/home', href: '/', exact: true },
-  { name: '/posts', href: '/posts/' },
-  { name: '/roll', href: '/roll/' },
-  { name: '/keys', href: '/public.asc', exact: true },
+  { name: 'About', href: '/about/' },
+  { name: 'Posts', href: '/posts/' },
+  { name: 'Roll', href: '/roll/' },
+];
+
+export const HOME_LINKS: readonly HomeLink[] = [
+  { name: 'GitHub', href: 'https://github.com/sophic00', external: true },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/vaibhav-sijaria', external: true },
+  { name: 'Resume', href: '/resume.pdf' },
 ];
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [

@@ -22,6 +22,7 @@ const blogroll = loadBlogroll();
 <BaseLayout
   title="Blogroll"
   description="Recent posts from engineering and systems blogs I follow."
+  season="autumn"
 >
   <Fragment slot="head">
     <style set:html={blogrollCss} />
@@ -46,20 +47,16 @@ const blogroll = loadBlogroll();
                   href={post.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="post-title"
+                  class="post-title">{post.title}</a
                 >
-                  {post.title}
-                </a>
                 <span class="feed-source">
                   on{' '}
                   <a
                     href={post.site_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="feed-link"
+                    class="feed-link">{post.feed_title || post.site_url}</a
                   >
-                    {post.feed_title || post.site_url}
-                  </a>
                 </span>
               </div>
             </li>
@@ -76,16 +73,10 @@ const blogroll = loadBlogroll();
                 href={feed.site_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="feed-site-link"
+                class="feed-site-link">{feed.title || feed.site_url}</a
               >
-                {feed.title || feed.site_url}
-              </a>
               <span class="feed-meta">
-                (
-                <a href={feed.feed_url} target="_blank" rel="noopener noreferrer">
-                  feed
-                </a>
-                )
+                (<a href={feed.feed_url} target="_blank" rel="noopener noreferrer">feed</a>)
                 {feed.status === 'error' && (
                   <span class="feed-status error" title="Feed temporarily unreachable">
                     ⚠️ down

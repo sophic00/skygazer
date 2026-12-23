@@ -36,6 +36,7 @@ describe('Built site output (dist/)', () => {
 
     const expectedFiles = [
       'index.html',
+      'about/index.html',
       'posts/index.html',
       'posts/learning-go-optimizations/index.html',
       'roll/index.html',
@@ -68,7 +69,7 @@ describe('Built site output (dist/)', () => {
     );
   });
 
-  it('ships zero JavaScript on pages without interactive features and zero broken internal links', () => {
+  it('ships JavaScript only on the river and pages with sidenotes, and zero broken internal links', () => {
     const htmlFiles = walkHtmlFiles(DIST_DIR);
     assert.ok(htmlFiles.length >= 6);
 
@@ -77,15 +78,36 @@ describe('Built site output (dist/)', () => {
       const html = fs.readFileSync(file, 'utf8');
       const rel = path.relative(DIST_DIR, file);
 
-      if (!html.includes('has-sidenotes')) {
+      if (rel !== 'index.html' && !html.includes('has-sidenotes')) {
         assert.doesNotMatch(html, /<script\b/i, `Unexpected <script> tag on zero-JS page: ${rel}`);
       }
+
+      // The Content-Security-Policy allows scripts from our own files only.
+      assert.doesNotMatch(
+        html,
+        /<script(?![^>]*\bsrc=)/i,
+        `Inline <script> blocked by CSP: ${rel}`,
+      );
 
       for (const match of html.matchAll(attrRe)) {
         const target = match[1];
         if (!target || target.startsWith('//')) continue;
         assert.ok(resolveDistTarget(target), `Broken internal reference "${target}" in ${rel}`);
       }
+    }
+  });
+
+  it('keeps the name and links of the home page readable without JavaScript', () => {
+    const home = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
+    assert.match(home, /<h1[^>]*>Vaibhav<\/h1>/);
+    for (const href of ['/about/', '/posts/', '/roll/', '/resume.pdf']) {
+      assert.ok(home.includes(`href="${href}"`), `Home page does not link to ${href}`);
+    }
+    const still = /<noscript id="still"><style>(.*?)<\/style><\/noscript>/s.exec(home)?.[1] ?? '';
+    const pictures = [...still.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1] ?? '');
+    assert.equal(pictures.length, 2);
+    for (const picture of pictures) {
+      assert.ok(resolveDistTarget(picture), `Missing still picture: ${picture}`);
     }
   });
 
@@ -96,6 +118,7 @@ describe('Built site output (dist/)', () => {
     assert.ok((feed.entries?.length ?? 0) >= 1);
 
     const sitemapXml = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+    assert.match(sitemapXml, /<loc>https:\/\/sophic\.dev\/about\/<\/loc>/);
     assert.match(
       sitemapXml,
       /<loc>https:\/\/sophic\.dev\/posts\/learning-go-optimizations\/<\/loc>/,
@@ -118,10 +141,10 @@ describe('Built site output (dist/)', () => {
       'utf8',
     );
     assert.doesNotMatch(goPost, /--shiki-/);
-    assert.match(goPost, /pre\.astro-code\{color:#4c4f69;background-color:#eff1f5;/);
+    assert.match(goPost, /pre\.astro-code\{color:#1c2b33;background-color:#ebe4d2;/);
     assert.match(
       goPost,
-      /@media \(prefers-color-scheme:dark\)\{pre\.astro-code\{color:#cdd6f4;background-color:#1e1e2e\}/,
+      /@media \(prefers-color-scheme:dark\)\{pre\.astro-code\{color:#dbe6f5;background-color:#0a1430\}/,
     );
   });
 });

@@ -7,6 +7,7 @@ export const GET: APIRoute = async () => {
   const posts = await getPublishedPosts({ includeDrafts: false });
   const entries: SitemapEntry[] = [
     { url: new URL('/', SITE.url).href },
+    { url: new URL('/about/', SITE.url).href },
     { url: new URL('/posts/', SITE.url).href },
     ...posts.map((post) => ({
       url: new URL(getPostPath(post), SITE.url).href,

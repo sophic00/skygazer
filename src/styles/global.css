@@ -1,44 +1,61 @@
+/* The inner pages: paper by day, a winter night in dark mode. The colours come from the river. */
 :root {
-  --width: 720px;
-  --font-family: var(--font-mono, "JetBrains Mono", monospace);
-  --font-scale: 1.08em;
-  --background-color: #fff;
-  --heading-color: #222;
-  --text-color: #444;
-  --muted-color: #595959;
-  --error-color: #c62828;
-  --link-color: #3273dc;
-  --visited-color: #8b6fcb;
-  --code-background-color: #f2f2f2;
-  --code-color: #222;
-  --border-color: rgba(128, 128, 128, 0.3);
+  color-scheme: light dark;
+  --width: 660px;
+  --font-family: var(--font-serif, "Alegreya", serif);
+  --background-color: #f6f1e4;
+  --heading-color: #112b30;
+  --text-color: #1c2b33;
+  --muted-color: #55656a;
+  --error-color: #b03220;
+  --link-color: #175a6c; /* summer water */
+  --accent-color: #b03220; /* the red coat */
+  --visited-color: #74506a; /* autumn hills */
+  --code-background-color: #ebe4d2;
+  --code-color: #1c2b33;
+  --border-color: #d5cbb4;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background-color: #11131a;
-    --heading-color: #eee;
-    --text-color: #ddd;
-    --muted-color: #a0a8b8;
-    --error-color: #f87171;
-    --link-color: #8cc2dd;
-    --code-background-color: #000;
-    --code-color: #ddd;
+    --background-color: #0f1c38;
+    --heading-color: #f3f6ff;
+    --text-color: #e9f2ff;
+    --muted-color: #8da1c2;
+    --error-color: #ff8a6b;
+    --link-color: #ffb054; /* the lamps in the boats */
+    --accent-color: #ff8a6b;
+    --visited-color: #c3a5d6;
+    --code-background-color: #0a1430;
+    --code-color: #dbe6f5;
+    --border-color: #2c3f63;
   }
 }
 
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
   font-family: var(--font-family);
-  font-size: var(--font-scale);
-  margin-inline: auto;
-  padding: 20px;
-  max-width: var(--width);
+  font-size: 1.25rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
   text-align: start;
-  background-color: var(--background-color);
-  word-wrap: break-word;
   overflow-wrap: break-word;
-  line-height: 1.5;
+  background-color: var(--background-color);
   color: var(--text-color);
+}
+
+header,
+main,
+.footer-content {
+  width: min(100% - 40px, var(--width));
+  margin-inline: auto;
+}
+
+main {
+  flex: 1;
 }
 
 h1,
@@ -47,50 +64,53 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-family);
   color: var(--heading-color);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-block: 2.2em 0.6em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 1.8rem + 1.8vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.08;
+}
+
+h2 {
+  font-size: 1.65rem;
+}
+
+h3 {
+  font-size: 1.35rem;
+}
+
+h4,
+h5,
+h6 {
+  font-size: 1.25rem;
 }
 
 a {
   color: var(--link-color);
-  cursor: pointer;
-  text-decoration: none;
-}
-
-header nav a {
-  text-decoration: none;
-  margin-inline-end: 12px;
-  color: var(--text-color);
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease;
-  border-bottom: 2px solid transparent;
-  padding-bottom: 2px;
-}
-
-.footer-links a {
-  display: inline-flex;
-  align-items: center;
-  color: var(--text-color);
-  transition: opacity 0.2s;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.15s;
 }
 
 a:hover {
-  text-decoration: underline;
+  color: var(--accent-color);
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
 strong,
 b {
   color: var(--heading-color);
-}
-
-button {
-  margin: 0;
-  cursor: pointer;
-}
-
-main {
-  line-height: 1.6;
 }
 
 table {
@@ -100,7 +120,7 @@ table {
 hr {
   border: 0;
   border-block-start: 1px solid var(--border-color);
-  margin-block: 1.5rem;
+  margin-block: 2.5rem;
 }
 
 img {
@@ -109,13 +129,10 @@ img {
 }
 
 blockquote {
-  border-inline-start: 3px solid var(--link-color);
-  background-color: rgba(128, 128, 128, 0.05);
-  color: var(--text-color);
-  padding: 10px 20px;
-  border-radius: 0 6px 6px 0;
-  font-style: italic;
+  border-inline-start: 3px solid var(--border-color);
+  padding-inline-start: 1.1rem;
   margin-inline: 0;
+  font-style: italic;
 }
 
 header + main > *:first-child {
@@ -126,165 +143,135 @@ header + main > *:first-child {
   white-space: nowrap;
 }
 
-.sr-only,
-.menu-checkbox {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Header & zero-JS accessible mobile navigation */
+/* Header */
 header {
-  border-bottom: 1px solid var(--border-color);
-  padding-bottom: 30px;
-  margin-bottom: 1.5rem;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
   flex-wrap: wrap;
-  position: relative;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-block: 1.75rem 3rem;
 }
 
-header .title:hover {
-  text-decoration: none;
-}
-
-header .title p {
-  font-size: 1.5em;
-  font-weight: 700;
-  margin: 0;
-}
-
-.menu-toggle {
-  display: none;
-  color: var(--heading-color);
-  cursor: pointer;
-  padding: 6px;
-  margin: -6px;
-  border-radius: 4px;
-  line-height: 0;
-}
-
-.menu-checkbox:focus-visible + .menu-toggle {
-  outline: 2px solid var(--link-color);
-  outline-offset: 2px;
-}
-
-.menu-toggle .close-icon,
-.menu-checkbox:checked + .menu-toggle .menu-icon {
-  display: none;
-}
-
-.menu-checkbox:checked + .menu-toggle .close-icon {
-  display: block;
-}
-
-header nav a:last-child {
-  margin-inline-end: 0;
-}
-
-header nav a:hover {
-  color: var(--link-color);
-  border-bottom-color: var(--link-color);
-  text-decoration: none;
-}
-
-header nav a.active {
-  font-weight: 700;
-  color: var(--link-color);
-  border-bottom-color: var(--link-color);
-}
-
-@media (max-width: 600px) {
-  .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  header nav {
-    display: none;
-    width: 100%;
-    padding-block: 1.2rem;
-    text-align: center;
-    order: 3;
-  }
-
-  header nav a {
-    display: inline-block;
-    margin: 0.5rem 0.8rem;
-  }
-
-  header nav a:last-child {
-    margin-inline-end: 0.8rem;
-  }
-
-  .menu-checkbox:checked ~ nav {
-    display: block;
-  }
-}
-
-/* Footer */
-footer {
-  border-top: 1px solid var(--border-color);
-  padding-block: 25px;
-  margin-top: 3rem;
-  text-align: left;
-}
-
-.copyright a.privacy-link {
-  color: var(--muted-color);
-}
-
-.copyright a.privacy-link:hover {
+header a {
   color: var(--text-color);
+  text-decoration: none;
+}
+
+header .title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--heading-color);
+}
+
+header nav {
+  display: flex;
+  gap: 1.4rem;
+}
+
+header nav a:hover,
+header nav a[aria-current] {
   text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-decoration-color: var(--accent-color);
+}
+
+header a:hover {
+  color: var(--accent-color);
+}
+
+header nav a[aria-current] {
+  font-weight: 700;
+}
+
+/* Footer: the page ends at the river, and the links sit in the grass, as on the home page. */
+footer {
+  --grass: #1f3a30;
+  clear: both;
+  overflow: hidden;
+  margin-top: 4rem;
+  color: #fdf4e2;
+}
+
+footer.summer {
+  --grass: #17382a;
+}
+
+footer.autumn {
+  --grass: #241722;
+}
+
+footer.winter {
+  --grass: #101a30;
+}
+
+footer picture img {
+  display: block;
+  position: relative;
+  left: 50%;
+  translate: -50%;
+  width: max(100%, 1920px);
+  max-width: none;
+}
+
+@media (max-width: 900px) {
+  footer picture img {
+    width: max(100%, 700px);
+  }
+}
+
+/* In dark mode spring and summer have a moonlit picture. */
+@media (prefers-color-scheme: dark) {
+  footer.spring {
+    --grass: #132030;
+  }
+
+  footer.summer {
+    --grass: #11202f;
+  }
 }
 
 .footer-content {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  margin-top: -1px; /* No seam when the picture's height is rounded. */
+  position: relative;
+  padding-block: 0.25rem 1.5rem;
+  background: var(--grass);
+  box-shadow: 0 0 0 100vmax var(--grass);
+  clip-path: inset(0 -100vmax);
+}
+
+footer a {
+  color: inherit;
+}
+
+footer a:hover {
+  color: #fff;
 }
 
 .footer-links {
   display: flex;
-  justify-content: flex-end;
-  gap: 15px;
+  gap: 1rem;
 }
 
-.footer-links a:hover {
-  opacity: 0.8;
+.footer-links a {
+  display: inline-flex;
 }
 
 .footer-icon {
-  width: 1.5em;
-  height: 1.5em;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-@media (max-width: 600px) {
-  .footer-content {
-    flex-direction: column;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .footer-links {
-    justify-content: center;
-  }
-}
-
-/* Inline code */
+/* Code */
 code {
-  font-family: var(--font-family);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  font-size: 0.8em;
   background-color: var(--code-background-color);
   color: var(--code-color);
   border-radius: 3px;
@@ -301,23 +288,26 @@ pre code {
   border-radius: 0;
 }
 
-/* Post lists (home, /posts/, /roll/) */
+/* Post lists (/posts/, /roll/) */
 ul.blog-posts {
   list-style-type: none;
-  padding: unset;
+  padding: 0;
 
   li {
     display: flex;
-    margin-bottom: 0.9rem;
+    margin-bottom: 0.7rem;
 
     span {
-      flex: 0 0 130px;
+      flex: 0 0 7.2rem;
       color: var(--muted-color);
-      font-size: 0.92em;
     }
 
     a:visited {
       color: var(--visited-color);
+    }
+
+    a:hover {
+      color: var(--accent-color);
     }
 
     @media (max-width: 480px) {
@@ -325,7 +315,6 @@ ul.blog-posts {
 
       span {
         flex: 0 0 auto;
-        margin-block-end: 2px;
       }
     }
   }

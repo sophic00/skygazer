@@ -1,28 +1,49 @@
 ---
-import PostList from '../components/PostList.astro';
-import BaseLayout from '../layouts/BaseLayout.astro';
-import { getPublishedPosts } from '../lib/posts';
-import { SITE } from '../site.config';
+import { Font } from 'astro:assets';
+import stillSmall from '../assets/river/still-small.avif';
+import stillWide from '../assets/river/still-wide.avif';
+import HeadMeta from '../components/HeadMeta.astro';
+import { HOME_LINKS, NAV_LINKS, SITE } from '../site.config';
+import '../styles/river.css';
 
-const recentPosts = (await getPublishedPosts()).slice(0, SITE.recentPostsLimit);
+/** For browsers without JavaScript, and used by river.js when there is no WebGL 2. `html body` outranks river.css, whichever loads last. */
+const stillCss = `html body{background:url("${stillWide.src}") 70% 100%/cover}@media (max-width:699.9px) and (orientation:portrait){html body{background-image:url("${stillSmall.src}")}}`;
 ---
 
-<BaseLayout>
-  <h1 id="hey-i-m-vaibhav">Hey, I'm Vaibhav</h1>
-
-  <p>Welcome to my quiet abode. I use this space to write about things I find meaningful.</p>
-
-  <p>
-    I love spending time in building fast, resilient, and elegant systems that compose beautifully.
-    I like looking into other well engineered systems like databases, compilers and operating
-    systems and learn how they work from first principles.
-  </p>
-
-  <p>
-    In my leisure time, I enjoy exploring abstract ideas in mathematics and philosophy, or simply
-    getting lost in a great book (especially one that combines both).
-  </p>
-
-  <h2>Recent posts</h2>
-  <PostList posts={recentPosts} />
-</BaseLayout>
+<!doctype html>
+<html lang={SITE.language}>
+  <head>
+    <HeadMeta />
+    <Font cssVariable="--font-serif" preload={[{ weight: '400 900', style: 'normal' }]} />
+    <Font cssVariable="--font-glyph" preload />
+    <noscript id="still"><style is:inline set:html={stillCss} /></noscript>
+  </head>
+  <body>
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <main>
+      <h1>{SITE.name}</h1>
+      <nav class="byline" aria-label="Navigation">
+        {NAV_LINKS.map((item) => <a href={item.href}>{item.name}</a>)}
+        {
+          HOME_LINKS.map((item) => (
+            <a
+              class="aside"
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+            >
+              {item.name}
+            </a>
+          ))
+        }
+      </nav>
+    </main>
+    <div class="controls">
+      <button type="button" id="next">Next season</button>
+      <button type="button" data-pause>Pause</button>
+    </div>
+    <script>
+      import '../scripts/river/river.js';
+    </script>
+  </body>
+</html>
