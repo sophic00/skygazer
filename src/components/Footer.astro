@@ -4,49 +4,37 @@ import IconForgejo from '../assets/icons/IconForgejo.svg';
 import IconGitHub from '../assets/icons/IconGitHub.svg';
 import IconHuggingFace from '../assets/icons/IconHuggingFace.svg';
 import IconLinkedin from '../assets/icons/IconLinkedin.svg';
-import autumnSmall from '../assets/river/autumn-small@2x.avif';
-import autumnWide from '../assets/river/autumn-wide.avif';
-import autumnWide2x from '../assets/river/autumn-wide@2x.avif';
-import springNightSmall from '../assets/river/spring-night-small@2x.avif';
-import springNightWide from '../assets/river/spring-night-wide.avif';
-import springNightWide2x from '../assets/river/spring-night-wide@2x.avif';
-import springSmall from '../assets/river/spring-small@2x.avif';
-import springWide from '../assets/river/spring-wide.avif';
-import springWide2x from '../assets/river/spring-wide@2x.avif';
-import summerNightSmall from '../assets/river/summer-night-small@2x.avif';
-import summerNightWide from '../assets/river/summer-night-wide.avif';
-import summerNightWide2x from '../assets/river/summer-night-wide@2x.avif';
-import summerSmall from '../assets/river/summer-small@2x.avif';
-import summerWide from '../assets/river/summer-wide.avif';
-import summerWide2x from '../assets/river/summer-wide@2x.avif';
-import winterSmall from '../assets/river/winter-small@2x.avif';
-import winterWide from '../assets/river/winter-wide.avif';
-import winterWide2x from '../assets/river/winter-wide@2x.avif';
 import { type Season, SOCIAL_LINKS, type SocialIconKey } from '../site.config';
 
 interface Props {
   season: Season;
 }
 
-type Bank = Record<'small' | 'wide' | 'wide2x', ImageMetadata>;
-
 const { season } = Astro.props;
 
-/** Every page ends at the river: stills of the home page, with the page itself as the sky. */
-const BANKS: Record<Season, Bank> = {
-  spring: { small: springSmall, wide: springWide, wide2x: springWide2x },
-  summer: { small: summerSmall, wide: summerWide, wide2x: summerWide2x },
-  autumn: { small: autumnSmall, wide: autumnWide, wide2x: autumnWide2x },
-  winter: { small: winterSmall, wide: winterWide, wide2x: winterWide2x },
+/**
+ * Every page ends at the river: stills of the home page whose sky fades into the page's colour,
+ * so there is one set for the light theme and one (`-night`) for the dark.
+ */
+const PICTURES = import.meta.glob<ImageMetadata>(
+  '../assets/river/{spring,summer,autumn,winter}-*.avif',
+  { eager: true, import: 'default' },
+);
+const picture = (name: string) => {
+  const image = PICTURES[`../assets/river/${name}.avif`];
+  if (!image) throw new Error(`Missing footer picture: ${name}.avif`);
+  return image;
 };
-/** For dark mode. Autumn is already at dusk and winter at night. */
-const NIGHTS: Partial<Record<Season, Bank>> = {
-  spring: { small: springNightSmall, wide: springNightWide, wide2x: springNightWide2x },
-  summer: { small: summerNightSmall, wide: summerNightWide, wide2x: summerNightWide2x },
+const bankOf = (name: string) => {
+  const wide = picture(`${name}-wide`);
+  return {
+    small: picture(`${name}-small@2x`),
+    wide,
+    byDensity: `${wide.src} 1x, ${picture(`${name}-wide@2x`).src} 2x`,
+  };
 };
-const bank = BANKS[season];
-const night = NIGHTS[season];
-const byDensity = ({ wide, wide2x }: Bank) => `${wide.src} 1x, ${wide2x.src} 2x`;
+const day = bankOf(season);
+const night = bankOf(`${season}-night`);
 
 const ICON_COMPONENTS = {
   github: IconGitHub,
@@ -60,23 +48,19 @@ const currentYear = new Date().getUTCFullYear();
 
 <footer class={season}>
   <picture>
-    {
-      night && (
-        <source
-          media="(max-width: 900px) and (prefers-color-scheme: dark)"
-          srcset={night.small.src}
-          width="700"
-          height="330"
-        />
-      )
-    }
-    <source media="(max-width: 900px)" srcset={bank.small.src} width="700" height="330" />
-    {night && <source media="(prefers-color-scheme: dark)" srcset={byDensity(night)} />}
+    <source
+      media="(max-width: 900px) and (prefers-color-scheme: dark)"
+      srcset={night.small.src}
+      width="700"
+      height="430"
+    />
+    <source media="(max-width: 900px)" srcset={day.small.src} width="700" height="430" />
+    <source media="(prefers-color-scheme: dark)" srcset={night.byDensity} />
     <img
-      src={bank.wide.src}
-      srcset={byDensity(bank)}
+      src={day.wide.src}
+      srcset={day.byDensity}
       width="1920"
-      height="400"
+      height="520"
       alt=""
       loading="lazy"
       decoding="async"

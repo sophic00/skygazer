@@ -190,7 +190,7 @@ footer {
   --grass: #1f3a30;
   clear: both;
   overflow: hidden;
-  margin-top: 4rem;
+  margin-top: 1rem; /* The picture's sky already fades in from the page. */
   color: #fdf4e2;
 }
 
@@ -221,7 +221,7 @@ footer picture img {
   }
 }
 
-/* In dark mode spring and summer have a moonlit picture. */
+/* The grass in the dark pictures. Autumn and winter keep the same colour. */
 @media (prefers-color-scheme: dark) {
   footer.spring {
     --grass: #132030;
