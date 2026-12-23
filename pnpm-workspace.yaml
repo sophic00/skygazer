@@ -4,3 +4,7 @@ minimumReleaseAgeExclude:
   - '@astrojs/runtime@0.1.5'
   - '@astrojs/vite-plugin-astro@0.1.8'
   - astro@7.5.3
+# Security fixes for svgo, which Astro uses. Remove these once svgo asks for these versions itself.
+overrides:
+  css-what: ^8.1.0
+  domutils: ^4.1.0
