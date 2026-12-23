@@ -160,7 +160,7 @@ function step(s, dt) {
     vx = A.pace * H * (me.x > shore ? .62 : 1) * smooth(-6, H * .3, left) * fast;
     if (left < 3) { enter("stand"); hurry = through; through = sent = false; }
   } else if (phase === "stand") {
-    if (!sent && wait > 2.1) { sent = true; boats.push((lead = { x: me.x + H * .42, y: ys + 7, to: D.lane, vx: 6, q: Math.random() * 9, a: 0, k: 1 })); ring(lead.x, lead.y, 120, 1); }
+    if (!sent && wait > 2.1) { sent = true; lead = { x: me.x + H * .42, y: ys + 7, to: D.lane, vx: 6, q: Math.random() * 9, a: 0, k: 1 }; boats.push(lead); ring(lead.x, lead.y, 120, 1); }
     if (sent && (wait > A.stay || hurry)) enter("leave");
   } else if (phase === "leave") {
     vx = -A.pace * H * (me.x > shore ? .7 : 1.05) * smooth(0, .8, wait) * fast;
@@ -217,7 +217,8 @@ function step(s, dt) {
   if (fish.y > -90) {
     fish.x += fish.vx * dt; fish.y += fish.vy * dt; fish.vy += 330 * dt;
     if (fish.y > fish.from && fish.vy > 0) { ring(fish.x, fish.from, 170, 1.1); ring(fish.x, fish.from, 90, .8); fish.y = -99; s.cut(fish); }
-  } else if (turn % 4 > .7 && turn % 4 < 1.4 && (fish.next -= dt) < 0) {
+  } else if (turn % 4 > .7 && turn % 4 < 1.4) fish.next -= dt;
+  if (fish.y <= -90 && fish.next < 0) {
     fish.next = 4 + Math.random() * 5; fish.x = w * (D.small ? .4 + .35 * Math.random() : .42 + .3 * Math.random()); fish.from = fish.y = line + (h - line) * (.12 + .16 * Math.random()); fish.vx = 70 + 40 * Math.random(); fish.vy = -150 - 40 * Math.random(); ring(fish.x, fish.y, 120, 1); s.cut(fish);
   }
 
@@ -290,9 +291,9 @@ function draw(s) {
     if (cloud > .6) { pen.set(tint, 14 + cloud * 30); return cloud > .76 ? "=" : cloud > .67 ? "~" : "-"; }
     return " ";
   }, [
-    { top: tops[0], tone: L.bank, mark(x, y, px, py, d) { if (py > line) return " "; const q = hash2(x + bankX, y); if (L.snow > .4 && d < ch * 1.3) { pen.set(mixRgb(L.bank, white, .75 * L.snow)); return q > .5 ? "^" : "~"; } pen.set(L.bank, d < ch * 1.6 ? 40 : 20); return q > .75 ? "%" : q > .5 ? "&" : q > .3 ? "n" : q > .15 ? "|" : " "; } },
+    { top: tops[0], tone: L.bank, mark(x, y, _px, py, d) { if (py > line) return " "; const q = hash2(x + bankX, y); if (L.snow > .4 && d < ch * 1.3) { pen.set(mixRgb(L.bank, white, .75 * L.snow)); return q > .5 ? "^" : "~"; } pen.set(L.bank, d < ch * 1.6 ? 40 : 20); return q > .75 ? "%" : q > .5 ? "&" : q > .3 ? "n" : q > .15 ? "|" : " "; } },
     { top: tops[1], tone: L.mid, mark(x, y) { const q = hash2(x + midX, y); pen.set(L.mid, 20); return q > .66 ? "n" : q > .4 ? "\"" : q > .2 ? "," : " "; } },
-    { top: tops[2], tone: L.far, mark(x, y, px, py, d) { const q = hash2(x + farX, y); pen.set(L.far, d < h * .045 ? 32 : 14); return q > .7 ? "^" : q > .45 ? "/" : q > .25 ? "\\" : " "; } },
+    { top: tops[2], tone: L.far, mark(x, y, _px, _py, d) { const q = hash2(x + farX, y); pen.set(L.far, d < h * .045 ? 32 : 14); return q > .7 ? "^" : q > .45 ? "/" : q > .25 ? "\\" : " "; } },
   ]);
   for (let y = Math.max(0, ((orb.y - orb.r) / ch) | 0); y <= (orb.y + orb.r) / ch; y++) for (let x = ((orb.x - orb.r) / cw) | 0; x <= (orb.x + orb.r) / cw; x++) {
     const px = (x + .5) * cw, py = (y + .5) * ch, k = clamp((orb.r - Math.hypot(px - orb.x, py - orb.y)) / 7 + .5), o = (y * cols + x) * 4;
@@ -309,7 +310,7 @@ function draw(s) {
   for (const b of boats) if (b.y < ys) paper(g, time, b);
   const seen = me.x + ox > -height() && me.x + ox < w + height();
   if (seen) reflection(g, time, ox);
-  ground(g, time);
+  ground();
   if (seen) {
     if (me.x < shore + 20) shade(g, me.x + ox, path(me.x) + 4, height() * .3, height() * .05, .62);
     if (COMPANY[age] && mate.x < shore + 20) shade(g, mate.x + ox, path(mate.x) + 4, D.H * .22, D.H * .04, .66);
@@ -382,7 +383,7 @@ function draw(s) {
   }
 
   /* ----- gravel and near grass ----- */
-  function ground(g, time) {
+  function ground() {
     const wet = mixRgb(L.stone, L.water, .55), grassX = on(D.reed), spitX = -Math.round(D.spitBy / 2);
     for (let y = lr; y < rows; y++) for (let x = 0; x < cols; x++) {
       let a = 0, b = 0, key = 0;
@@ -493,7 +494,7 @@ function person(p, A, flip, time, ox, ids, back) {
 }
 function paintPeople(clear) {
   const tones = (hair) => [hair.map((c) => c * .5), hair, hair.map((c) => Math.min(255, c * 1.3 + 20))], HAIR = [tones(AGES[age].hair), tones((COMPANY[age] || AGES[age]).hair)], COATS = [COAT, COMPANY[age]?.coat], dim = mix(.78, 1.08, L.day);
-  lit.paint((n, u, v, light, out) => {
+  lit.paint((n, _u, _v, light, out) => {
     const id = n & 15, who = n >> 4, far = id === 6 || id === 8 || id === 9;
     skinTone(id === 5 || id === 8 || id === 10 ? COATS[who] : id === 3 || id === 6 ? CLOTH : id === 4 ? HAIR[who] : id === 7 ? WOOD : SKIN, id === 7 ? .7 : id === 10 ? .74 : id === 5 ? .46 : .56, light * dim * (far ? .66 : 1.1), out);
     if (clear < 1) for (let c = 0; c < 3; c++) out[c] = mix(L.water[c], out[c], clear);
@@ -528,7 +529,7 @@ const LAMP = [255, 176, 84], dark = () => clamp(1 - L.day);
 /** A water mill on the far bank. In winter its wheel is frozen. */
 let wheel = 0, wheelAt = 0;
 function mill(g, time, x) {
-  const { h, w, line, small } = D, S = Math.min(h * .2, w * .3), foot = line + 2, cx = x - S * .56, cy = line - S * .2, R = S * .36;
+  const { h, w, line } = D, S = Math.min(h * .2, w * .3), foot = line + 2, cx = x - S * .56, cy = line - S * .2, R = S * .36;
   wheel += clamp(time - wheelAt, 0, .1) * .7 * (1 - smooth(.5, .9, L.snow)); wheelAt = time;
   if (x < -S * 1.2 || x > w + S * 1.2) return;
   lit.begin();
@@ -543,7 +544,7 @@ function mill(g, time, x) {
     if (rim || arm < .055 || d < .13) lit.spot(i, j, 6, 14, q, 0, .4 + .3 * (d > .76) + (d > .88 && arm < .1 ? .2 : 0));
   });
   const day = mix(.5, 1, L.day), night = dark(), body = mixRgb([176, 150, 124], L.mid, .22).map((c) => c * day), roof = mixRgb([120, 62, 50], L.mid, .25).map((c) => c * day), wood = mixRgb([84, 60, 48], L.bank, .2).map((c) => c * day), pane = mixRgb([44, 56, 64], [255, 206, 120], night);
-  lit.paint((id, u, v, light, out) => {
+  lit.paint((id, u, _v, light, out) => {
     const c = id === 11 ? body : id === 12 ? roof : id === 13 ? pane : wood;
     for (let q = 0; q < 3; q++) out[q] = c[q] * (id === 13 ? 1 : .62 + light * .75);
     if (L.snow > .05 && (id === 12 || (id === 14 && u > .55))) for (let q = 0; q < 3; q++) out[q] = mix(out[q], L.leaf2[q] * .92, L.snow * (id === 12 ? .85 : .6));
@@ -578,7 +579,7 @@ function angler(g, time, x) {
       if (!flip) for (let v = tv * S; v > -S * .05; v -= g.ch) { const X = (tip / g.cw) | 0, Yc = ((y - v) / g.ch) | 0; g.cell(X, Yc, ":", ...L.light, .5); }
     }
     const day = mix(.55, 1, L.day), tones = { 20: [92, 62, 48], 21: [150, 110, 82], 22: [58, 84, 104], 23: [196, 140, 104], 24: [222, 190, 118], 25: [120, 92, 70] };
-    lit.paint((id, u, v, light, out) => {
+    lit.paint((id, _u, _v, light, out) => {
       const c = tones[id];
       for (let q = 0; q < 3; q++) { out[q] = c[q] * day * (.55 + light * .8); if (id === 21) out[q] = mix(out[q], L.leaf2[q], L.snow * .9); if (flip) out[q] = mix(L.water[q], out[q], .45); }
       return light;
@@ -602,13 +603,13 @@ function geese(g, time) {
 }
 
 function leap(g) {
-  const { h, line } = D, S = h * .05, a = Math.atan2(fish.vy, fish.vx), c = Math.cos(a), n = Math.sin(a);
+  const { h } = D, S = h * .05, a = Math.atan2(fish.vy, fish.vx), c = Math.cos(a), n = Math.sin(a);
   lit.begin(); lit.light = [-.2, -.34];
   const at = (u, v) => [fish.x + u * S * c - v * S * n, fish.y + u * S * n + v * S * c];
   const L1 = (u0, v0, u1, v1, r0, r1) => { const p = at(u0, v0), q = at(u1, v1); lit.limb(p[0], p[1], q[0], q[1], r0 * S, r1 * S, 5, 1); };
   L1(.5, 0, .1, -.03, .1, .19); L1(.1, -.03, -.5, 0, .19, .05); L1(-.5, 0, -.74, -.2, .05, .07); L1(-.5, 0, -.74, .2, .05, .07);
   for (let j = lit.y0; j <= lit.y1; j++) for (let i = lit.x0; i <= lit.x1; i++) if ((j + .5) * g.sy > fish.from) lit.depth[j * g.W + i] = -1e6;
-  lit.paint((id, u, v, light, out) => { for (let q = 0; q < 3; q++) out[q] = [214, 232, 232][q] * (.35 + light * .8); return light; });
+  lit.paint((_id, _u, _v, light, out) => { for (let q = 0; q < 3; q++) out[q] = [214, 232, 232][q] * (.35 + light * .8); return light; });
   lit.over(L.water, .6);
 }
 
@@ -625,7 +626,7 @@ function paper(g, time, b) {
     lit.spot(i, j, under ? 1 : 3, under ? 31 : hull ? 30 : 29, dx, v, hull ? .72 - (v < -.05 ? .16 : 0) : dx < 0 ? .95 : .7);
   });
   const paperTone = mixRgb([255, 252, 244], L.mean, .2).map((c) => c * mix(.6, 1, L.day)), warm = mixRgb([255, 205, 128], [255, 244, 214], .3), k = b.a;
-  lit.paint((id, u, v, light, out) => {
+  lit.paint((id, _u, _v, light, out) => {
     const lit2 = lamp * (id === 30 ? .55 : id === 31 ? .75 : 1) * flick;
     for (let q = 0; q < 3; q++) { out[q] = mix(paperTone[q] * (.5 + light * .5), warm[q], lit2); if (id === 31) out[q] = mix(L.water[q], out[q], .42); }
     return id === 31 ? light * .6 : light;
@@ -656,7 +657,7 @@ export const scene = runScene({
     // No WebGL 2. The page has a still picture ready for browsers without JavaScript, so use that.
     document.head.insertAdjacentHTML("beforeend", document.getElementById("still").textContent);
   },
-  click(s, x, y) {
+  click(_s, x, y) {
     if (y > D.line) { ring(x, y, 170 + 170 * depth(y), 1.2); ring(x, y, 90 + 90 * depth(y), .9); return; }
     D.gust = 1; // Shake the tree.
     const kind = Math.round(turn) % 4;

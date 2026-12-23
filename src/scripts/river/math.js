@@ -1,4 +1,5 @@
 /** Small helpers for numbers, colours and repeatable randomness. */
+// biome-ignore lint/complexity/useMathMinMax: runs for every cell of every frame, and this measured a little faster.
 export const clamp = (v, lo = 0, hi = 1) => (v < lo ? lo : v > hi ? hi : v);
 export const mix = (a, b, t) => a + (b - a) * t;
 export const smooth = (a, b, v) => {

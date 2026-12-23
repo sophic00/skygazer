@@ -1,7 +1,14 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
   "files": {
-    "includes": ["**/*.ts", "**/*.css", "**/*.json", "!src/data/blogroll.json"]
+    "includes": [
+      "**/*.ts",
+      "**/*.js",
+      "**/*.astro",
+      "**/*.css",
+      "**/*.json",
+      "!src/data/blogroll.json"
+    ]
   },
   "formatter": {
     "indentStyle": "space",
@@ -15,5 +22,16 @@
     "formatter": {
       "quoteStyle": "single"
     }
-  }
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true
+  },
+  "overrides": [
+    {
+      "includes": ["src/scripts/river/**"],
+      "formatter": {
+        "enabled": false
+      }
+    }
+  ]
 }

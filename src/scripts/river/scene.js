@@ -34,7 +34,9 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
   const scene = { grid, pointer, time: 0, paused: false, alpha: 1 };
   let raf = 0, last = 0, acc = 0, lost = false;
   const before = new Map(), after = new Map(), jumped = new Set();
-  scene.cut = (...objects) => objects.forEach((o) => jumped.add(o));
+  scene.cut = (...objects) => {
+    for (const o of objects) jumped.add(o);
+  };
 
   const each = (fn) => {
     for (const t of track?.(scene) || []) Array.isArray(t) && Array.isArray(t[1]) ? fn(t[0], t[1]) : fn(t, null);
@@ -42,7 +44,10 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
   const copy = (store) => each((o, keys) => {
     const n = keys ? keys.length : o.length;
     let p = store.get(o);
-    if (!p || p.length !== n) store.set(o, (p = new Float64Array(n)));
+    if (p?.length !== n) {
+      p = new Float64Array(n);
+      store.set(o, p);
+    }
     if (keys) for (let i = 0; i < n; i++) p[i] = o[keys[i]];
     else for (let i = 0; i < n; i++) p[i] = o[i];
   });
@@ -105,7 +110,10 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
     if (now - pace.last > 3) pace.gap = Math.min(pace.gap, now - pace.last);
     pace.last = now;
     // Go by time, not by counting refreshes: if the browser skipped one, draw now and don't wait for another.
-    if (now - last < pace.beat * (pace.every - 0.5)) return void (raf = requestAnimationFrame(frame));
+    if (now - last < pace.beat * (pace.every - 0.5)) {
+      raf = requestAnimationFrame(frame);
+      return;
+    }
     const started = performance.now();
     const dt = Math.min(0.1, (now - last) / 1000);
     last = now;
@@ -179,7 +187,9 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
   });
 
   const button = document.querySelector("[data-pause]");
-  const label = () => button && (button.textContent = scene.paused ? "Play" : "Pause");
+  const label = () => {
+    if (button) button.textContent = scene.paused ? "Play" : "Pause";
+  };
   button?.addEventListener("click", () => {
     scene.paused = !scene.paused;
     label();

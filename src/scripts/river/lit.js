@@ -126,7 +126,7 @@ export const pen = { c: [0, 0, 0], a: 1, set(c, k = 0, a = 1) { this.c[0] = c[0]
  * `sky` the cells above the land are left as they are.
  */
 export const paintLand = (g, sky, skyMark, layers) => {
-  const { cols, rows, W, cw, ch, sx, sy, glyph, fg, bg, lut, quiet } = g, IX = INDEX, L = layers.length;
+  const { cols, rows, cw, ch, sy, glyph, fg, bg, lut, quiet } = g, IX = INDEX, L = layers.length;
   const toneOf = (k, x) => (layers[k].tones ? layers[k].tones[x] : layers[k].tone);
   for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i++) {
     const y0 = y * ch, y1 = y0 + ch, a = x * 2, px = (x + 0.5) * cw, py = y0 + ch * 0.5, o = i * 4;
