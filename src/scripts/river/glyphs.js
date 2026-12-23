@@ -85,9 +85,12 @@ export class GlyphGrid {
     canvas.height = Math.max(1, Math.round(rect.height * dpr));
     // Characters grow a little on big screens, so the work per frame stays the same.
     // `low` is the height under which a wide screen, like a phone on its side, gets small characters too.
-    const small = rect.width < 640 || (rect.height < (opts.low || 0) && rect.width > rect.height * 1.2) ? 0.8 : Math.min(2, Math.max(1, Math.sqrt((rect.width * rect.height) / 1.3e6))) * (opts.grow || 1);
-    const pw = Math.round(opts.cell[0] * small * dpr);
-    const ph = Math.round(opts.cell[1] * small * dpr);
+    const small = rect.width < 640 || (rect.height < (opts.low || 0) && rect.width > rect.height * 1.2);
+    // On a slow device they `grow`, see keepUp() in scene.js. On a phone only one step, or the name can't be read.
+    this.maxGrow = small ? 1.2 : 1.7;
+    const scale = (small ? 0.8 : Math.min(2, Math.max(1, Math.sqrt((rect.width * rect.height) / 1.3e6)))) * Math.min(opts.grow || 1, this.maxGrow);
+    const pw = Math.round(opts.cell[0] * scale * dpr);
+    const ph = Math.round(opts.cell[1] * scale * dpr);
     this.cw = pw / dpr;
     this.ch = ph / dpr;
     this.cols = Math.ceil(canvas.width / pw);
@@ -109,7 +112,7 @@ export class GlyphGrid {
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2i(this.uCell, pw, ph);
     gl.uniform1i(this.uHeight, canvas.height);
-    if (this.pw !== pw || this.ph !== ph) this.buildAtlas(pw, ph, opts.size * small * dpr);
+    if (this.pw !== pw || this.ph !== ph) this.buildAtlas(pw, ph, opts.size * scale * dpr);
   }
 
   buildAtlas(pw, ph, size) {

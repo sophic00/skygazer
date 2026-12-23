@@ -91,9 +91,9 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
     const room = pace.gap * pace.every;
     if (pace.every === 1 && pace.gap < 10 && pace.work > room * 0.62) pace.every = 2;
     pace.strain = pace.work > room * 0.8 ? pace.strain + 1 : 0;
-    if (pace.strain >= 4 && (opts.grow || 1) < 1.5) { // Slow for a few seconds, not just a hiccup.
+    if (pace.strain >= 4 && (opts.grow || 1) < grid.maxGrow) { // Slow for a few seconds, not just a hiccup.
       pace.strain = 0;
-      opts.grow = grid.opts.grow = (opts.grow || 1) * 1.2;
+      opts.grow = grid.opts.grow = Math.min(grid.maxGrow, (opts.grow || 1) * 1.2);
       grid.resize();
       resize?.(scene);
     }
