@@ -36,7 +36,7 @@ function renderMarkdownForFeed(markdownBody: string): string {
 }
 
 export function buildAtomXml(entries: readonly AtomEntryInput[]): string {
-  const feedUrl = new URL('/atom.xml', SITE.url).href;
+  const feedUrl = new URL(SITE.feed, SITE.url).href;
   const siteUrl = new URL('/', SITE.url).href;
 
   const latestTimestamp = entries.reduce<Date | null>((latest, entry) => {

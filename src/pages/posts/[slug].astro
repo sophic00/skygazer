@@ -1,5 +1,6 @@
 ---
 import { render } from 'astro:content';
+import FeedNote from '../../components/FeedNote.astro';
 import SidenotesEnhancer from '../../components/SidenotesEnhancer.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatDisplayDate, formatIsoDate } from '../../lib/format';
@@ -60,5 +61,7 @@ const codeCss =
     </i>
   </p>
   <Content />
+  <hr />
+  <FeedNote />
   {hasFootnotes && <SidenotesEnhancer />}
 </BaseLayout>

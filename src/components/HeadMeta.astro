@@ -22,7 +22,7 @@ const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const metaTitle = title ?? SITE.title;
 const canonicalUrl = noindex ? undefined : new URL(Astro.url.pathname, SITE.url).href;
 const ogImageUrl = new URL(SITE.ogImage, SITE.url).href;
-const atomFeedUrl = new URL('/atom.xml', SITE.url).href;
+const atomFeedUrl = new URL(SITE.feed, SITE.url).href;
 ---
 
 <meta charset="utf-8" />

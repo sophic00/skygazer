@@ -23,6 +23,7 @@ export const SITE = {
   author: 'Vaibhav Sijaria',
   language: 'en',
   favicon: '/favicon.svg',
+  feed: '/atom.xml',
   ogImage: '/og-image.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
@@ -42,7 +43,11 @@ export const PROFILE_LINKS: readonly NavLink[] = [
 ];
 
 /** Under the text on the About page. */
-export const ABOUT_LINKS: readonly NavLink[] = [{ name: 'Roll', href: '/roll/' }, ...PROFILE_LINKS];
+export const ABOUT_LINKS: readonly NavLink[] = [
+  { name: 'Roll', href: '/roll/' },
+  { name: 'RSS', href: SITE.feed },
+  ...PROFILE_LINKS,
+];
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   { name: 'GitHub', href: 'https://github.com/sophic00', icon: 'github' },

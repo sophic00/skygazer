@@ -111,7 +111,7 @@ describe('Built site output (dist/)', () => {
     }
     const about = fs.readFileSync(path.join(DIST_DIR, 'about/index.html'), 'utf8');
     const more = /<nav class="more".*?<\/nav>/s.exec(about)?.[0] ?? '';
-    for (const href of ['/roll/', ...profiles]) {
+    for (const href of ['/roll/', '/atom.xml', ...profiles]) {
       assert.ok(more.includes(`href="${href}"`), `About page does not link to ${href}`);
     }
     const still = /<noscript id="still"><style>(.*?)<\/style><\/noscript>/s.exec(home)?.[1] ?? '';
@@ -119,6 +119,14 @@ describe('Built site output (dist/)', () => {
     assert.equal(pictures.length, 2);
     for (const picture of pictures) {
       assert.ok(resolveDistTarget(picture), `Missing still picture: ${picture}`);
+    }
+  });
+
+  it('links to the feed from the post list and from every post', () => {
+    const pages = walkHtmlFiles(path.join(DIST_DIR, 'posts'));
+    assert.ok(pages.length >= 2);
+    for (const page of pages) {
+      assert.match(fs.readFileSync(page, 'utf8'), /<a href="\/atom\.xml"/, `No feed link: ${page}`);
     }
   });
 

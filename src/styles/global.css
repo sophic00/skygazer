@@ -321,6 +321,7 @@ ul.blog-posts {
   }
 }
 
-.empty-state {
+.empty-state,
+.feed-note {
   color: var(--muted-color);
 }
