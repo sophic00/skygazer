@@ -21,6 +21,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
+const { date, updated } = post.data;
 const { Content, remarkPluginFrontmatter } = await render(post);
 
 const hasFootnotes = Boolean(remarkPluginFrontmatter.hasFootnotes);
@@ -34,7 +35,7 @@ const codeCss =
   title={post.data.title}
   description={post.data.description}
   type="article"
-  publishedDate={post.data.date}
+  publishedDate={date}
   hasFootnotes={hasFootnotes}
   season="summer"
 >
@@ -48,7 +49,14 @@ const codeCss =
   <h1>{post.data.title}</h1>
   <p>
     <i>
-      <time datetime={formatIsoDate(post.data.date)}>{formatDisplayDate(post.data.date)}</time>
+      <time datetime={formatIsoDate(date)}>{formatDisplayDate(date)}</time>
+      {
+        updated && (
+          <>
+            {' '}· Updated <time datetime={formatIsoDate(updated)}>{formatDisplayDate(updated)}</time>
+          </>
+        )
+      }
     </i>
   </p>
   <Content />

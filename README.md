@@ -41,6 +41,7 @@ Add Markdown files under `src/content/posts/<slug>.md` or folder bundles under `
 title: "Post title"
 description: "One-line summary for SEO and Atom feeds."
 date: 2026-07-14
+updated: 2026-07-20 # Optional; shown next to the date
 draft: false # Optional; drafts render in dev but are excluded from builds
 ---
 ```
