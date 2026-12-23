@@ -3,11 +3,6 @@ export type SocialIconKey = 'github' | 'forgejo' | 'linkedin' | 'huggingface';
 export interface NavLink {
   readonly name: string;
   readonly href: string;
-}
-
-export interface HomeLink {
-  readonly name: string;
-  readonly href: string;
   readonly external?: boolean;
 }
 
@@ -33,13 +28,15 @@ export const SITE = {
   ogImageHeight: 630,
 } as const;
 
+/** In the header, and in the grass on the home page. */
 export const NAV_LINKS: readonly NavLink[] = [
   { name: 'About', href: '/about/' },
   { name: 'Posts', href: '/posts/' },
-  { name: 'Roll', href: '/roll/' },
 ];
 
-export const HOME_LINKS: readonly HomeLink[] = [
+/** Under the text on the About page. */
+export const ABOUT_LINKS: readonly NavLink[] = [
+  { name: 'Roll', href: '/roll/' },
   { name: 'GitHub', href: 'https://github.com/sophic00', external: true },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/vaibhav-sijaria', external: true },
   { name: 'Resume', href: '/resume.pdf' },

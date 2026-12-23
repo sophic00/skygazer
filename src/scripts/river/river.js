@@ -40,15 +40,9 @@ function layout(s) {
   // On a phone on its side the grass is taller, to hold the links. The river moves up and the sky gives the room.
   const line = Math.round((h * (low ? .43 : small ? .5 : .555)) / ch) * ch, ys = h * (low ? .665 : small ? .665 : .765), shore = w * (small ? .33 : .265), was = D;
   D = { w, h, small, low, line, lr: Math.round(line / ch), ys, shore, H: Math.min(h * .285, w * .42), front: low ? h - 46 : h * (small ? .885 : .925), P: w * (small ? 4 : 3), calm: clamp(w / 1000, .45, 1), gust: 0, placed: null };
+  D.lane = line + (h - line) * Math.min(.2, (ys - h * .085 - 22 - line) / (h - line)); // The gravel passes below this, so boats here never run into it.
   D.reed = (4 * (w + 80)) / D.P; // The grass at your feet passes fastest, and is back in place at every bend.
   tops = [0, 1, 2].map(() => new Float32Array(W)); gtop = new Float32Array(W); land = new Uint8Array(W * H);
-  // The gravel, worked out once and then moved along. It holds one page to the left of the bend and half a page to the right.
-  spit = new Uint8Array(((W * 3) >> 1) * H);
-  for (let j = 0; j < H; j++) for (let i = 0; i < (W * 3) >> 1; i++) {
-    const x = (i - W + .5) * sx, y = (j + .5) * sy, back = (y - ys) / (h * (small ? .085 : .16));
-    const tip = shore + w * .012 - (back > 0 ? w * (small ? .34 : .1) * back ** 1.5 : w * .5 * back * back) + (noise2(y * .05, 3) - .5) * w * .02;
-    if (y > path(x) - 9 - 5 * noise2(x * .04 + 90, 9) && x < tip) spit[j * ((W * 3) >> 1) + i] = 1;
-  }
   // The name, as light on the water.
   const c = document.createElement("canvas"); c.width = W; c.height = H;
   const k = c.getContext("2d", { willReadFrequently: true });
@@ -61,6 +55,15 @@ function layout(s) {
   const a = k.getImageData(0, 0, W, H).data;
   mask = new Uint8Array(W * H);
   for (let i = 0; i < mask.length; i++) mask[i] = a[i * 4 + 3] > 120 ? 1 : 0;
+  // The gravel, worked out once and then moved along. It holds one page to the left of the bend and half a page to the right.
+  // On a phone the name is in the way, so the gravel draws in beside it and follows the edge of the page down to the grass.
+  const neck = Math.max(h * .05, D.clear - 6 - ys);
+  spit = new Uint8Array(((W * 3) >> 1) * H);
+  for (let j = 0; j < H; j++) for (let i = 0; i < (W * 3) >> 1; i++) {
+    const x = (i - W + .5) * sx, y = (j + .5) * sy, back = (y - ys) / (small ? (y > ys ? neck : h * .085) : h * .16);
+    const tip = shore + w * .012 - (back < 0 ? w * .5 * back * back : small ? w * (.305 * smooth(0, 1, back) - .055 * smooth(.95, 2.3, back)) : w * .1 * back ** 1.5) + (noise2(y * .05, 3) - .5) * w * .02;
+    if (y > path(x) - 9 - 5 * noise2(x * .04 + 90, 9) && x < tip) spit[j * ((W * 3) >> 1) + i] = 1;
+  }
   disp = new Float32Array(cols * rows); foam = new Float32Array(cols * rows);
   // One big tree on the far side. Its branches are grown once and then only sway.
   tree = []; buds = [];
@@ -157,7 +160,7 @@ function step(s, dt) {
     vx = A.pace * H * (me.x > shore ? .62 : 1) * smooth(-6, H * .3, left) * fast;
     if (left < 3) { enter("stand"); hurry = through; through = sent = false; }
   } else if (phase === "stand") {
-    if (!sent && wait > 2.1) { sent = true; boats.push((lead = { x: me.x + H * .42, y: ys + 7, to: line + (h - line) * .2, vx: 6, q: Math.random() * 9, a: 0, k: 1 })); ring(lead.x, lead.y, 120, 1); }
+    if (!sent && wait > 2.1) { sent = true; boats.push((lead = { x: me.x + H * .42, y: ys + 7, to: D.lane, vx: 6, q: Math.random() * 9, a: 0, k: 1 })); ring(lead.x, lead.y, 120, 1); }
     if (sent && (wait > A.stay || hurry)) enter("leave");
   } else if (phase === "leave") {
     vx = -A.pace * H * (me.x > shore ? .7 : 1.05) * smooth(0, .8, wait) * fast;
@@ -199,13 +202,14 @@ function step(s, dt) {
   for (const b of boats) {
     if (b.wait !== undefined) b.k += ((view.on && view.t < .9 ? 1.25 : age === 3 && phase !== "leave" ? .2 : .9) - b.k) * .02; // In winter they linger.
     const near = b === lead && b.y > D.clear; // A push sends it out past the name first, and then the current takes it.
+    const to = view.on || b.x < shore * 1.4 ? Math.min(b.to, D.lane) : b.to; // Round the gravel, not through it.
     let go = flow(b.y) * b.k * (near ? .1 : 1);
     if (b === lead && view.on) go = clamp((w * .57 - b.x) * .7, -50 * D.calm, 240);
     else if (b === lead && sent && phase !== "come") { // A narrow river has little room, so it gets to the edge only when the view sets off after it.
       const left = (phase === "stand" ? A.stay - wait : -wait) + 1.4;
       go = Math.min(go, Math.max(0, ((w * .86 - b.x) * 1.5) / Math.max(.3, left)));
     }
-    b.vx += (go - b.vx) * .03; b.x += b.vx * dt; b.y += (b.to - b.y) * (near ? .75 : .16) * dt; b.a += ((b.wait > 0 ? 0 : 1) - b.a) * (b.wait === undefined ? .2 : .012);
+    b.vx += (go - b.vx) * .03; b.x += b.vx * dt; b.y += (to - b.y) * (near ? .75 : D.small ? .24 : .16) * dt; b.a += ((b.wait > 0 ? 0 : 1) - b.a) * (b.wait === undefined ? .2 : .012);
     if (b.wait > 0) b.wait -= dt;
   }
   boats = boats.filter((b) => b.x < w + 60);
@@ -237,8 +241,8 @@ function step(s, dt) {
 function lights() {
   const { w, h, line } = D, n = D.small || D.low ? 9 : 13; // Besides the newest one, which is already on its way.
   for (let i = 0; i < n; i++) {
-    const y = line + (h - line) * (.035 + .25 * Math.random()), k = 1.25, x = w * (.04 + .9 * ((i + Math.random()) / n));
-    boats.push({ x: x - flow(y) * k * TRIP, y, to: y, vx: flow(y) * k, q: Math.random() * 9, a: 0, k, wait: 3 + Math.random() * 9 });
+    const to = line + (h - line) * (.035 + .25 * Math.random()), y = Math.min(to, D.lane), k = 1.25, x = w * (.04 + .9 * ((i + Math.random()) / n));
+    boats.push({ x: x - flow(y) * k * TRIP, y, to, vx: flow(y) * k, q: Math.random() * 9, a: 0, k, wait: 3 + Math.random() * 9 });
   }
 }
 /** 0 at the far bank, 1 at your feet. Near water moves faster and has longer waves. On a narrow screen it is all slower. */
@@ -558,7 +562,7 @@ function mill(g, time, x) {
 
 /** Someone fishing from a boat. In winter only the boat is left. */
 function angler(g, time, x) {
-  const { h, w, line } = D, S = Math.min(h * .15, w * .27), y = line + h * .04 + Math.sin(time * .9) * 1.4;
+  const { h, w, line, small } = D, S = Math.min(h * .15, w * .27), y = line + h * (small ? .018 : .04) + Math.sin(time * .9) * 1.4;
   if (x < -S || x > w + S) return;
   for (const flip of [1, 0]) {
     const Y = (v) => (flip ? y + S * .06 + v * .8 : y - v), sway = flip ? Math.sin(time * 2) * 1.6 : 0;

@@ -99,10 +99,6 @@ a:hover {
   font-weight: 700;
 }
 
-.byline .aside {
-  font-weight: 500;
-}
-
 .controls {
   position: fixed;
   top: 24px;
@@ -153,12 +149,6 @@ a:hover {
   body {
     font-size: 17px;
   }
-
-  /* My pages on one line, the rest on the next. */
-  .byline {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-  }
 }
 
 /* A phone on its side. Same rule as `low` in layout(). */
@@ -180,7 +170,6 @@ a:hover {
   }
 
   .byline {
-    display: flex;
     bottom: 10px;
   }
 }

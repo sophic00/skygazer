@@ -97,11 +97,22 @@ describe('Built site output (dist/)', () => {
     }
   });
 
-  it('keeps the name and links of the home page readable without JavaScript', () => {
+  it('has the name and links in the HTML, and a still picture for home without JavaScript', () => {
     const home = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
     assert.match(home, /<h1[^>]*>Vaibhav<\/h1>/);
-    for (const href of ['/about/', '/posts/', '/roll/', '/resume.pdf']) {
+    for (const href of ['/about/', '/posts/']) {
       assert.ok(home.includes(`href="${href}"`), `Home page does not link to ${href}`);
+    }
+    const about = fs.readFileSync(path.join(DIST_DIR, 'about/index.html'), 'utf8');
+    const more = /<nav class="more".*?<\/nav>/s.exec(about)?.[0] ?? '';
+    for (const href of [
+      '/roll/',
+      'https://github.com/sophic00',
+      'https://www.linkedin.com/in/vaibhav-sijaria',
+      '/resume.pdf',
+    ]) {
+      assert.ok(more.includes(`href="${href}"`), `About page does not link to ${href}`);
+      assert.ok(!home.includes(`href="${href}"`), `Home page still links to ${href}`);
     }
     const still = /<noscript id="still"><style>(.*?)<\/style><\/noscript>/s.exec(home)?.[1] ?? '';
     const pictures = [...still.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1] ?? '');

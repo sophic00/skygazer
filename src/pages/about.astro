@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ABOUT_LINKS } from '../site.config';
 ---
 
 <BaseLayout
@@ -20,4 +21,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     In my leisure time, I enjoy exploring abstract ideas in mathematics and philosophy, or simply
     getting lost in a great book (especially one that combines both).
   </p>
+
+  <nav class="more" aria-label="More about me">
+    {
+      ABOUT_LINKS.map((item) => (
+        <a
+          href={item.href}
+          target={item.external ? '_blank' : undefined}
+          rel={item.external ? 'noopener noreferrer' : undefined}
+        >
+          {item.name}
+        </a>
+      ))
+    }
+  </nav>
 </BaseLayout>
+
+<style>
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1.4rem;
+  }
+</style>
