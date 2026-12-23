@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import { createSatteriMarkdownProcessor } from '@astrojs/markdown-satteri';
 import { markdownToHtml } from 'satteri';
@@ -47,11 +48,27 @@ describe('Pele Mermaid renderer', () => {
     });
     assert.match(
       standaloneSvg,
-      /<style>svg\.pele\{--pele-bg:#fff;.*@media \(prefers-color-scheme:dark\)\{svg\.pele\{--pele-bg:#11131a;/,
+      /<style>svg\.pele\{--pele-bg:#.*@media \(prefers-color-scheme:dark\)\{svg\.pele\{--pele-bg:#/,
     );
 
     assert.throws(() => renderMermaidSvg('   \n'), /empty/i);
     assert.throws(() => renderMermaidSvg('not a valid diagram type ???'));
+  });
+
+  it('uses the same diagram colours in the feed as on the page', () => {
+    const colours = (css: string) =>
+      css
+        .split('@media')
+        .map((theme) =>
+          Object.fromEntries(
+            [...theme.matchAll(/(--pele-[\w-]+):\s*(#[0-9a-f]+)/g)].map((m) => [m[1], m[2]]),
+          ),
+        );
+    const page = fs.readFileSync(new URL('../src/styles/diagrams.css', import.meta.url), 'utf8');
+    const feed = renderMermaidSvg('flowchart LR\n  A --> B', { standalone: true });
+    const style = /<style>(svg\.pele\{--pele-bg.*?)<\/style>/s.exec(feed)?.[1] ?? '';
+    assert.equal(Object.keys(colours(page)[0] ?? {}).length, 20);
+    assert.deepEqual(colours(style), colours(page));
   });
 
   it('compiles fenced mermaid blocks at build time and flags frontmatter.hasDiagrams', () => {
