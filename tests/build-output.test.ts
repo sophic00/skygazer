@@ -100,6 +100,7 @@ describe('Built site output (dist/)', () => {
   it('has the name and links in the HTML, and a still picture for home without JavaScript', () => {
     const home = fs.readFileSync(path.join(DIST_DIR, 'index.html'), 'utf8');
     assert.match(home, /<h1[^>]*>Vaibhav<\/h1>/);
+    assert.match(home, /<title>Vaibhav Sijaria \| sophic00<\/title>/);
     const profiles = [
       'https://github.com/sophic00',
       'https://www.linkedin.com/in/vaibhav-sijaria',

@@ -13,7 +13,7 @@ const stillCss = `html body{background:url("${stillWide.src}") 70% 100%/cover}@m
 <!doctype html>
 <html lang={SITE.language}>
   <head>
-    <HeadMeta />
+    <HeadMeta title={SITE.author} />
     <Font cssVariable="--font-serif" preload={[{ weight: '400 900', style: 'normal' }]} />
     <Font cssVariable="--font-glyph" preload />
     <noscript id="still"><style is:inline set:html={stillCss} /></noscript>
