@@ -38,8 +38,8 @@ const slide = (k, stop) => k * (stop - view.at) * D.P;
 function layout(s) {
   const { width: w, height: h, W, H, cols, rows, ch, sx, sy } = s.grid, low = h < LOW && w > h * 1.2, small = w < 700 && !low, r = seeded(5);
   // On a phone on its side the grass is taller, to hold the links. The river moves up and the sky gives the room.
-  const line = Math.round((h * (low ? .43 : small ? .5 : .555)) / ch) * ch, ys = h * (low ? .665 : small ? .665 : .765), shore = w * (small ? .33 : .265), old = D.shore;
-  D = { w, h, small, low, line, lr: Math.round(line / ch), ys, shore, H: Math.min(h * .285, w * .42), front: low ? h - 46 : h * (small ? .885 : .925), P: w * (small ? 4 : 3), gust: 0, placed: null };
+  const line = Math.round((h * (low ? .43 : small ? .5 : .555)) / ch) * ch, ys = h * (low ? .665 : small ? .665 : .765), shore = w * (small ? .33 : .265), was = D;
+  D = { w, h, small, low, line, lr: Math.round(line / ch), ys, shore, H: Math.min(h * .285, w * .42), front: low ? h - 46 : h * (small ? .885 : .925), P: w * (small ? 4 : 3), calm: clamp(w / 1000, .45, 1), gust: 0, placed: null };
   D.reed = (4 * (w + 80)) / D.P; // The grass at your feet passes fastest, and is back in place at every bend.
   tops = [0, 1, 2].map(() => new Float32Array(W)); gtop = new Float32Array(W); land = new Uint8Array(W * H);
   // The gravel, worked out once and then moved along. It holds one page to the left of the bend and half a page to the right.
@@ -76,7 +76,11 @@ function layout(s) {
   grow(root[0], root[1], -1.68, tall * .27, tall * .034, 0);
   D.root = root; D.tall = tall;
   reeds = Array.from({ length: Math.round(w / 15) }, () => { const u = r(), x = (u < .6 ? (r() ** 1.5) * .24 : 1 - (r() ** 1.5) * .2) * w; return { x, n: 3 + Math.floor(r() * 9 * (1 - .6 * Math.min(x, w - x) / (w * .24))), p: r() * 6, head: r() > .6 }; });
-  if (old) for (const p of [me, mate]) { p.x += shore - old; for (const f of p.feet) f.x += shore - old; }
+  if (was.w) {
+    for (const p of [me, mate]) { p.x += shore - was.shore; for (const f of p.feet) f.x += shore - was.shore; }
+    const onto = (y) => line + ((y - was.line) / (was.h - was.line)) * (h - line); // Boats keep their place on the water, also when a phone is turned.
+    for (const b of boats) { b.x *= w / was.w; b.y = onto(b.y); b.to = onto(b.to); }
+  }
   hush(s);
   lit ||= new Lit(s.grid);
   skyFor = null;
@@ -195,7 +199,12 @@ function step(s, dt) {
   for (const b of boats) {
     if (b.wait !== undefined) b.k += ((view.on && view.t < .9 ? 1.25 : age === 3 && phase !== "leave" ? .2 : .9) - b.k) * .02; // In winter they linger.
     const near = b === lead && b.y > D.clear; // A push sends it out past the name first, and then the current takes it.
-    const go = b === lead && view.on ? clamp((w * .57 - b.x) * .7, -50, 240) : flow(b.y) * b.k * (near ? .1 : 1);
+    let go = flow(b.y) * b.k * (near ? .1 : 1);
+    if (b === lead && view.on) go = clamp((w * .57 - b.x) * .7, -50 * D.calm, 240);
+    else if (b === lead && sent && phase !== "come") { // A narrow river has little room, so it gets to the edge only when the view sets off after it.
+      const left = (phase === "stand" ? A.stay - wait : -wait) + 1.4;
+      go = Math.min(go, Math.max(0, ((w * .86 - b.x) * 1.5) / Math.max(.3, left)));
+    }
     b.vx += (go - b.vx) * .03; b.x += b.vx * dt; b.y += (b.to - b.y) * (near ? .75 : .16) * dt; b.a += ((b.wait > 0 ? 0 : 1) - b.a) * (b.wait === undefined ? .2 : .012);
     if (b.wait > 0) b.wait -= dt;
   }
@@ -232,9 +241,9 @@ function lights() {
     boats.push({ x: x - flow(y) * k * TRIP, y, to: y, vx: flow(y) * k, q: Math.random() * 9, a: 0, k, wait: 3 + Math.random() * 9 });
   }
 }
-/** 0 at the far bank, 1 at your feet. Near water moves faster and has longer waves. */
+/** 0 at the far bank, 1 at your feet. Near water moves faster and has longer waves. On a narrow screen it is all slower. */
 function depth(y) { return clamp((y - D.line) / (D.h - D.line)); }
-function flow(y) { return 24 + 96 * depth(y); }
+function flow(y) { return (24 + 96 * depth(y)) * D.calm; }
 
 /* ---------- drawing ---------- */
 /** At dusk and dawn the sky is too dark for dark words and too bright for pale ones. This helps it along, only there and only then. */
