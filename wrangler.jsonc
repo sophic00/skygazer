@@ -3,6 +3,8 @@
   // Pure static output — zero Worker runtime overhead, unlimited free static requests.
   "name": "skygazer",
   "compatibility_date": "2026-12-22",
+  "workers_dev": false,
+  "preview_urls": false,
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page",
