@@ -35,6 +35,26 @@ import { ABOUT_LINKS } from '../site.config';
       ))
     }
   </nav>
+
+  <h2>About this website</h2>
+
+  <p>
+    This website is statically generated with{' '}
+    <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> and served
+    through Cloudflare Workers (it was originally on Zola in May 2026). The layout and colors are
+    built around the <a href="/">home page</a>, which renders an animated river across the four
+    seasons out of text characters in WebGL, while the inner pages finish on stills from the same
+    river.
+  </p>
+
+  <p>
+    Fonts are self-hosted (Alegreya for body text, JetBrains Mono for code, and Overpass Mono for
+    the river), and apart from the river and margin sidenotes on posts, pages ship plain HTML and
+    CSS with no JavaScript. You can check out the source code in the{' '}
+    <a href="https://github.com/sophic00/skygazer" target="_blank" rel="noopener noreferrer"
+      >skygazer</a
+    > repository.
+  </p>
 </BaseLayout>
 
 <style>
