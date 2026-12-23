@@ -34,13 +34,15 @@ export const NAV_LINKS: readonly NavLink[] = [
   { name: 'Posts', href: '/posts/' },
 ];
 
-/** Under the text on the About page. */
-export const ABOUT_LINKS: readonly NavLink[] = [
-  { name: 'Roll', href: '/roll/' },
+/** After the menu on the home page, and on the About page. */
+export const PROFILE_LINKS: readonly NavLink[] = [
   { name: 'GitHub', href: 'https://github.com/sophic00', external: true },
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/vaibhav-sijaria', external: true },
   { name: 'Resume', href: '/resume.pdf' },
 ];
+
+/** Under the text on the About page. */
+export const ABOUT_LINKS: readonly NavLink[] = [{ name: 'Roll', href: '/roll/' }, ...PROFILE_LINKS];
 
 export const SOCIAL_LINKS: readonly SocialLink[] = [
   { name: 'GitHub', href: 'https://github.com/sophic00', icon: 'github' },

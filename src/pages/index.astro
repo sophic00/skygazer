@@ -3,7 +3,7 @@ import { Font } from 'astro:assets';
 import stillSmall from '../assets/river/still-small.avif';
 import stillWide from '../assets/river/still-wide.avif';
 import HeadMeta from '../components/HeadMeta.astro';
-import { NAV_LINKS, SITE } from '../site.config';
+import { NAV_LINKS, PROFILE_LINKS, SITE } from '../site.config';
 import '../styles/river.css';
 
 /** For browsers without JavaScript, and used by river.js when there is no WebGL 2. `html body` outranks river.css, whichever loads last. */
@@ -24,6 +24,18 @@ const stillCss = `html body{background:url("${stillWide.src}") 70% 100%/cover}@m
       <h1>{SITE.name}</h1>
       <nav class="byline" aria-label="Navigation">
         {NAV_LINKS.map((item) => <a href={item.href}>{item.name}</a>)}
+        {
+          PROFILE_LINKS.map((item) => (
+            <a
+              class="aside"
+              href={item.href}
+              target={item.external ? '_blank' : undefined}
+              rel={item.external ? 'noopener noreferrer' : undefined}
+            >
+              {item.name}
+            </a>
+          ))
+        }
       </nav>
     </main>
     <div class="controls">

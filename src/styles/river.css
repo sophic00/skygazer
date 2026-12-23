@@ -99,6 +99,10 @@ a:hover {
   font-weight: 700;
 }
 
+.byline .aside {
+  font-weight: 500;
+}
+
 .controls {
   position: fixed;
   top: 24px;
@@ -148,6 +152,12 @@ a:hover {
 
   body {
     font-size: 17px;
+  }
+
+  /* All five on one line, down to the narrowest phones. */
+  .byline {
+    column-gap: clamp(0.6rem, 3.4vw, 1.4rem);
+    font-size: min(1em, 4.6vw);
   }
 }
 
