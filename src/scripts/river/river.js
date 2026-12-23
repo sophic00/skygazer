@@ -651,6 +651,7 @@ export const scene = runScene({
   },
   resize: layout,
   onLive: () => document.body.classList.add("live"),
+  onLost: () => document.body.classList.remove("live"), // Back to the plain h1 and links from before the scene started.
   onFail() {
     // No WebGL 2. The page has a still picture ready for browsers without JavaScript, so use that.
     document.head.insertAdjacentHTML("beforeend", document.getElementById("still").textContent);

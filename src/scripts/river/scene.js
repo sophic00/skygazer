@@ -11,13 +11,15 @@
  *
  * `fonts` lists the other fonts that `setup` or `resize` draws with.
  * `onLive` runs after the first picture, `onFail` when there is no WebGL 2.
+ * The browser can take the graphics away at any time, for example when the driver
+ * restarts. Then `onLost` runs, and `onLive` again once the picture is back.
  */
 import { GlyphGrid } from './glyphs.js';
 import { mix } from './math.js';
 
 const STEP = 1 / 60;
 
-export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], setup, resize, step, draw, click, track, onLive, onFail }) {
+export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], setup, resize, step, draw, click, track, onLive, onLost, onFail }) {
   await Promise.all([`${opts.weight || 500} 16px ${opts.family}`, ...fonts].map((f) => document.fonts.load(f).catch(() => {})));
   let grid;
   try {
@@ -30,7 +32,7 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
   }
   const pointer = { x: -9999, y: -9999, active: false, speed: 0, moved: 0 };
   const scene = { grid, pointer, time: 0, paused: false, alpha: 1 };
-  let raf = 0, last = 0, acc = 0;
+  let raf = 0, last = 0, acc = 0, lost = false;
   const before = new Map(), after = new Map(), jumped = new Set();
   scene.cut = (...objects) => objects.forEach((o) => jumped.add(o));
 
@@ -123,11 +125,26 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
   };
   const schedule = () => {
     cancelAnimationFrame(raf);
-    if (scene.paused || document.hidden) return;
+    if (scene.paused || lost || document.hidden) return;
     if (scene.time < 1) advance(Math.min(settle, 3));
     last = performance.now();
     raf = requestAnimationFrame(frame);
   };
+
+  canvas.addEventListener("webglcontextlost", (e) => {
+    e.preventDefault(); // Without this the browser never gives it back.
+    lost = true;
+    cancelAnimationFrame(raf);
+    onLost?.(scene);
+  });
+  canvas.addEventListener("webglcontextrestored", () => {
+    grid.start();
+    resize?.(scene);
+    lost = false;
+    paint();
+    schedule();
+    onLive?.(scene);
+  });
 
   setup?.(scene);
   resize?.(scene);

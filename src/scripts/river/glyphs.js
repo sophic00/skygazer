@@ -41,8 +41,14 @@ export class GlyphGrid {
   constructor(canvas, opts) {
     this.canvas = canvas;
     this.opts = Object.assign({ family: "monospace", weight: 500, cell: [8, 12], size: 13, set: null, fade: 16, hold: 0.07 }, opts);
-    const gl = (this.gl = canvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true }));
-    if (!gl) throw new Error("This page needs WebGL 2.");
+    this.gl = canvas.getContext("webgl2", { alpha: true, antialias: false, premultipliedAlpha: true });
+    if (!this.gl) throw new Error("This page needs WebGL 2.");
+    this.start();
+  }
+
+  /** Everything that lives on the graphics card. Called again if the browser took that away and gave it back. */
+  start() {
+    const { gl } = this;
     const prog = gl.createProgram();
     for (const [type, src] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) {
       const s = gl.createShader(type);
@@ -65,6 +71,7 @@ export class GlyphGrid {
       for (const k of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE);
       gl.uniform1i(gl.getUniformLocation(prog, name), i);
     });
+    this.pw = 0; // The characters are gone too, so resize() draws them again.
     this.resize();
   }
 
