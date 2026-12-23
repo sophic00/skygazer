@@ -4,7 +4,7 @@
  * the page's own h1.
  */
 import { INDEX } from './glyphs.js';
-import { inkFor, joint, Lit, paintLand, pen, shade, skinTone } from './lit.js';
+import { brightBehind, joint, Lit, paintLand, pen, shade, skinTone } from './lit.js';
 import { clamp, hash2, hex, mix, mixRgb, noise2, seeded, smooth } from './math.js';
 import { boxesOf, runScene } from './scene.js';
 
@@ -18,10 +18,10 @@ const hush = (s) => s.grid.setQuiet(boxesOf(canvas, ".byline a, .controls > *"),
 /* ---------- four seasons, which are also four hours of one day ---------- */
 const look = (o) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, typeof v === "string" ? hex(v) : v]));
 const YEAR = [
-  look({ top: "#8fc0cc", mean: "#c9d9cf", low: "#f9d5c0", far: "#9db4b8", mid: "#7ba48f", bank: "#47775d", water: "#2a5b66", light: "#fff8ea", leaf: "#f3a5b4", leaf2: "#fde0e0", stone: "#b3a78f", grass: "#1f3a30", blade: "#6f9a5c", orb: "#fff0cf", sunX: .56, sunY: .43, leafy: .8, big: .4, snow: 0, star: 0, day: 1 }),
-  look({ top: "#5fb2d3", mean: "#a7d6d6", low: "#f4efc4", far: "#86aeb0", mid: "#5a9268", bank: "#2a6644", water: "#175a6c", light: "#fffde8", leaf: "#3f8a3f", leaf2: "#a4cf5a", stone: "#cdbb92", grass: "#17382a", blade: "#7fb04c", orb: "#fffbe0", sunX: .5, sunY: .1, leafy: 1, big: 1, snow: 0, star: 0, day: 1 }),
-  look({ top: "#372f59", mean: "#a4585c", low: "#ffb15a", far: "#74506a", mid: "#8a4b36", bank: "#5b2f25", water: "#432839", light: "#ffe9b8", leaf: "#d9641f", leaf2: "#ffc04a", stone: "#97755f", grass: "#241722", blade: "#b0713a", orb: "#ffd98a", sunX: .5, sunY: .47, leafy: .72, big: .7, snow: 0, star: .25, day: 0 }),
-  look({ top: "#0a1430", mean: "#23375c", low: "#7389ab", far: "#8397b3", mid: "#4a5f80", bank: "#22314d", water: "#0f1c38", light: "#e9f2ff", leaf: "#c7d6ea", leaf2: "#f4f8ff", stone: "#b9c6da", grass: "#101a30", blade: "#8da1c2", orb: "#f3f6ff", sunX: .52, sunY: .16, leafy: 0, big: .3, snow: 1, star: 1, day: 0 }),
+  look({ top: "#3557ad", mean: "#d08fbd", low: "#ffbd72", far: "#66609f", mid: "#478a74", bank: "#205049", water: "#30507c", light: "#fff8ea", leaf: "#f77f9f", leaf2: "#ffe0e6", stone: "#b3a78f", grass: "#1f3a30", blade: "#6f9a5c", orb: "#ffe2a0", glow: "#ffe2a0", sunX: .56, sunY: .43, leafy: .8, big: .4, snow: 0, star: 0, day: 1 }),
+  look({ top: "#1560b0", mean: "#3fb0d8", low: "#fff0b8", far: "#3c668f", mid: "#2f8558", bank: "#124a3c", water: "#0e5580", light: "#fffde8", leaf: "#3f8a3f", leaf2: "#a4cf5a", stone: "#cdbb92", grass: "#17382a", blade: "#7fb04c", orb: "#fffbe0", glow: "#78c8ee", sunX: .5, sunY: .1, leafy: 1, big: 1, snow: 0, star: 0, day: 1 }),
+  look({ top: "#372f59", mean: "#a4585c", low: "#ffb15a", far: "#74506a", mid: "#8a4b36", bank: "#5b2f25", water: "#432839", light: "#ffe9b8", leaf: "#d9641f", leaf2: "#ffc04a", stone: "#97755f", grass: "#241722", blade: "#b0713a", orb: "#ffd98a", glow: "#ffd98a", sunX: .5, sunY: .47, leafy: .72, big: .7, snow: 0, star: .25, day: 0 }),
+  look({ top: "#0a1430", mean: "#23375c", low: "#7389ab", far: "#8397b3", mid: "#4a5f80", bank: "#22314d", water: "#0f1c38", light: "#e9f2ff", leaf: "#c7d6ea", leaf2: "#f4f8ff", stone: "#b9c6da", grass: "#101a30", blade: "#8da1c2", orb: "#f3f6ff", glow: "#f3f6ff", sunX: .52, sunY: .16, leafy: 0, big: .3, snow: 1, star: 1, day: 0 }),
 ];
 let age = 0, turn = 0, L = YEAR[0]; // Who is coming, and how far the year has turned (0 to 4, then round again).
 function season() {
@@ -250,11 +250,10 @@ function depth(y) { return clamp((y - D.line) / (D.h - D.line)); }
 function flow(y) { return (24 + 96 * depth(y)) * D.calm; }
 
 /* ---------- drawing ---------- */
-/** At dusk and dawn the sky is too dark for dark words and too bright for pale ones. This helps it along, only there and only then. */
+/** The buttons are pale, so where the sky behind them is bright it is darkened a little, only there. */
 let behind = 1, veiled = 1, veilAt = 0;
 function veil(g, time) {
-  const day = document.body.classList.contains("day"), want = (to) => (to / Math.max(.01, behind)) ** (1 / 2.2);
-  veiled += ((day ? Math.max(1, want(.34)) : Math.min(1, want(.13))) - veiled) * (1 - Math.exp(-Math.abs(time - veilAt) * 9)); veilAt = time;
+  veiled += (Math.min(1, (.11 / Math.max(.01, behind)) ** (1 / 2.2)) - veiled) * (1 - Math.exp(-Math.abs(time - veilAt) * 9)); veilAt = time;
   if (Math.abs(veiled - 1) < .01) return;
   const b = document.querySelector(".controls").getBoundingClientRect();
   shade(g, b.left + b.width / 2, b.top + b.height / 2, b.width * 1.1, b.height * 1.9, veiled);
@@ -268,14 +267,14 @@ function draw(s) {
   place(g);
   g.opts.fade = view.on ? 20 + 26 * Math.sin(Math.PI * view.t) : 20; // Less trailing while everything moves.
   const cam = view.at * D.P, on = (k) => Math.round((cam * k) / cw), farX = on(FAR), midX = on(MID), bankX = on(BANK), ox = slide(NEAR, here);
-  const orb = { x: w * (D.small ? .88 : L.sunX), y: h * (D.small ? Math.max(.13, L.sunY) : D.low ? L.sunY * .78 : L.sunY), r: h * mix(.052, .04, L.snow) };
+  const orb = { x: w * (D.small ? .3 : L.sunX), y: h * (D.small ? Math.max(.13, L.sunY) : D.low ? L.sunY * .78 : L.sunY), r: h * mix(.052, .04, L.snow) };
   if (sky?.length !== n * 3) { sky = new Float32Array(n * 3); skyFor = null; }
   if (skyFor === null || Math.abs(skyFor - turn) > .004) {
     skyFor = turn;
     const across = Float32Array.from({ length: cols }, (_, x) => Math.exp(-((((x + .5) * cw - orb.x) / (w * .24)) ** 2)) * mix(.55, .22, L.snow));
     for (let y = 0; y < lr; y++) {
       const py = (y + .5) * ch, t = clamp(py / (line - h * .08)) ** 1.2, down = Math.exp(-(((py - orb.y) / (h * .26)) ** 2)), row = t < .55 ? mixRgb(L.top, L.mean, t / .55) : mixRgb(L.mean, L.low, (t - .55) / .45);
-      for (let c = 0; c < 3; c++) for (let x = 0, i = y * cols * 3 + c, a = row[c], b = L.orb[c] - a; x < cols; x++, i += 3) sky[i] = a + b * across[x] * down;
+      for (let c = 0; c < 3; c++) for (let x = 0, i = y * cols * 3 + c, a = row[c], b = L.glow[c] - a; x < cols; x++, i += 3) sky[i] = a + b * across[x] * down;
     }
   }
   let c0 = 0, c1 = 0, cy = -1; // Clouds are soft, so every fourth cell is enough.
@@ -318,7 +317,7 @@ function draw(s) {
     lit.over(mixRgb(L.water, [10, 12, 16], .4), .66);
   }
   for (const b of boats) if (b.y >= ys) paper(g, time, b);
-  if (Math.abs(time - inkAt) > .4) { inkAt = time; behind = inkFor(g, ".controls", "day"); }
+  if (Math.abs(time - inkAt) > .4) { inkAt = time; behind = brightBehind(g, ".controls"); }
   veil(g, time);
   floating(g, time);
   grass(g, time);

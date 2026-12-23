@@ -182,8 +182,8 @@ export const joint = (ax, ay, bx, by, l1, l2, side) => {
   const a = Math.atan2(dy, dx) + side * Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1));
   return [ax + Math.cos(a) * l1, ay + Math.sin(a) * l1];
 };
-/** Switch text between light and dark, by how bright the scene behind it is right now. Returns that brightness, 0 to 1. */
-export const inkFor = (g, selector, name) => {
+/** How bright the scene behind some text is right now, 0 to 1. */
+export const brightBehind = (g, selector) => {
   const b = document.querySelector(selector).getBoundingClientRect(), y = clamp(((b.top + b.height * 0.6) / g.ch) | 0, 0, g.rows - 1);
   const seen = [];
   for (let px = b.left; px < b.right; px += 20) {
@@ -191,7 +191,5 @@ export const inkFor = (g, selector, name) => {
     seen.push(0.2126 * (g.bg[o] / 255) ** 2.2 + 0.7152 * (g.bg[o + 1] / 255) ** 2.2 + 0.0722 * (g.bg[o + 2] / 255) ** 2.2);
   }
   // The middle value, so that a moon behind one word doesn't decide for all of them.
-  const on = document.body.classList.contains(name), middle = seen.sort((p, q) => p - q)[seen.length >> 1];
-  document.body.classList.toggle(name, middle > (on ? 0.17 : 0.21));
-  return middle;
+  return seen.sort((p, q) => p - q)[seen.length >> 1];
 };

@@ -26,13 +26,13 @@ body {
   font: 500 19px / 1.45 var(--font-serif, serif);
   -webkit-font-smoothing: antialiased;
   background: linear-gradient(
-    #8fc0cc,
-    #c9d9cf calc(var(--line) * 0.45),
-    #f3dcc8 calc(var(--line) - 14%),
-    #7ba48f calc(var(--line) - 14%) calc(var(--line) - 6%),
-    #47775d calc(var(--line) - 6%) var(--line),
-    #3a6660 var(--line),
-    #5f8288 var(--front),
+    #3557ad,
+    #c78cba calc(var(--line) * 0.45),
+    #f5b080 calc(var(--line) - 14%),
+    #478a74 calc(var(--line) - 14%) calc(var(--line) - 6%),
+    #205049 calc(var(--line) - 6%) var(--line),
+    #1f474d var(--line),
+    #6f6489 var(--front),
     #1f3a30 var(--front)
   );
 }
@@ -111,16 +111,10 @@ a:hover {
   display: flex;
   gap: 1.5rem;
   visibility: hidden;
-  transition: color 0.4s;
 }
 
 .live .controls {
   visibility: visible;
-}
-
-/* river.js sets this when the sky behind the buttons is bright. */
-.day .controls {
-  color: #112b30;
 }
 
 .controls button {
