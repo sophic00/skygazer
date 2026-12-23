@@ -10,7 +10,7 @@ import {
   resolveFeedTitle,
   resolveSiteUrlFromLinks,
 } from '../src/lib/blogroll/parser.ts';
-import type { BlogrollFeed, BlogrollPost } from '../src/lib/blogroll/types.ts';
+import type { BlogrollData, BlogrollFeed, BlogrollPost } from '../src/lib/blogroll/types.ts';
 import {
   type FetchResult,
   fetchFeedWithRetry,
@@ -23,6 +23,7 @@ import {
   cleanUrl,
   hostnameTitle,
 } from '../src/lib/blogroll/url.ts';
+import { BLOGROLL_CONFIG } from '../src/site.config.ts';
 
 const noopLog = () => {};
 
@@ -402,7 +403,6 @@ describe('runBlogrollUpdate', () => {
       const code1 = await runBlogrollUpdate({
         feedsFile,
         dataFile,
-        maxPosts: 10,
         maxPostsPerFeed: 2,
         processFeedFn: fakeProcess,
         now: () => new Date('2026-05-10T12:00:00Z'),
@@ -430,7 +430,6 @@ describe('runBlogrollUpdate', () => {
       const code2 = await runBlogrollUpdate({
         feedsFile,
         dataFile,
-        maxPosts: 10,
         maxPostsPerFeed: 2,
         processFeedFn: fakeProcess,
         now: () => new Date('2026-05-11T12:00:00Z'),
@@ -442,6 +441,68 @@ describe('runBlogrollUpdate', () => {
         (JSON.parse(fs.readFileSync(dataFile, 'utf8')) as { updated_at: string }).updated_at,
         '2026-05-10 12:00 UTC',
       );
+    } finally {
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it('keeps the posts that did not fit on the page, so they can come back later', async () => {
+    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'skygazer-blogroll-keep-'));
+    try {
+      const feedsFile = path.join(tmp, 'feeds.txt');
+      const dataFile = path.join(tmp, 'blogroll.json');
+      const busy = 'https://busy.dev/feed.xml';
+      const quiet = 'https://quiet.dev/feed.xml';
+      const dates: Record<string, string[]> = {
+        [busy]: Array.from({ length: BLOGROLL_CONFIG.maxPosts }, (_, i) => `${2100 - i}-01-01`),
+        [quiet]: ['2025-01-02', '2025-01-01'],
+      };
+      const seen: Array<string | null> = [];
+      const run = (notModified: boolean) =>
+        runBlogrollUpdate({
+          feedsFile,
+          dataFile,
+          maxPostsPerFeed: BLOGROLL_CONFIG.maxPosts,
+          log: noopLog,
+          processFeedFn: async (url, cached) => {
+            seen.push(cached?.etag ?? null);
+            const feed: BlogrollFeed = {
+              title: url,
+              feed_url: url,
+              site_url: url,
+              status: 'ok',
+              error: null,
+              etag: '"1"',
+              last_modified: null,
+            };
+            const posts = (dates[url] ?? []).map((published) => ({
+              title: published,
+              url: `${url}#${published}`,
+              published,
+              feed_url: url,
+              feed_title: url,
+              site_url: url,
+            }));
+            return { feed, posts: notModified ? null : posts };
+          },
+        });
+      const read = () => JSON.parse(fs.readFileSync(dataFile, 'utf8')) as BlogrollData;
+
+      fs.writeFileSync(feedsFile, `${busy}\n${quiet}\n`, 'utf8');
+      await run(false);
+      const onPage = () => read().posts.slice(0, BLOGROLL_CONFIG.maxPosts);
+      assert.ok(onPage().every((post) => post.feed_url === busy));
+
+      // The busy blog is dropped, and the quiet one answers "not modified".
+      fs.writeFileSync(feedsFile, `${quiet}\n`, 'utf8');
+      seen.length = 0;
+      await run(true);
+      assert.deepEqual(
+        onPage().map((post) => post.published),
+        ['2025-01-02', '2025-01-01'],
+      );
+      // Fewer posts are saved than a feed may show, so ask for the whole feed, not only for changes.
+      assert.deepEqual(seen, [null]);
     } finally {
       fs.rmSync(tmp, { recursive: true, force: true });
     }

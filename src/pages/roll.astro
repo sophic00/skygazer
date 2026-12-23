@@ -35,7 +35,7 @@ const blogroll = loadBlogroll();
       <>
         <h2>Recent Posts</h2>
         <ul class="blog-posts blogroll-posts">
-          {blogroll.posts.map((post) => (
+          {blogroll.posts.slice(0, BLOGROLL_CONFIG.maxPosts).map((post) => (
             <li>
               <span>
                 {post.published && (

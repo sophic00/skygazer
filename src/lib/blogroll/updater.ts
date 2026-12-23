@@ -227,7 +227,6 @@ async function mapWithConcurrency<T, R>(
 export interface RunBlogrollOptions {
   readonly feedsFile?: string;
   readonly dataFile?: string;
-  readonly maxPosts?: number;
   readonly maxPostsPerFeed?: number;
   readonly concurrency?: number;
   readonly processFeedFn?: (
@@ -241,7 +240,6 @@ export interface RunBlogrollOptions {
 export async function runBlogrollUpdate(options: RunBlogrollOptions = {}): Promise<number> {
   const feedsFile = options.feedsFile ?? BLOGROLL_CONFIG.feedsFile;
   const dataFile = options.dataFile ?? BLOGROLL_CONFIG.dataFile;
-  const maxPosts = options.maxPosts ?? BLOGROLL_CONFIG.maxPosts;
   const maxPostsPerFeed = options.maxPostsPerFeed ?? BLOGROLL_CONFIG.maxPostsPerFeed;
   const concurrency = options.concurrency ?? DEFAULT_CONCURRENCY;
   const log = options.log ?? console.log;
@@ -275,9 +273,15 @@ export async function runBlogrollUpdate(options: RunBlogrollOptions = {}): Promi
     cachedPostsByFeed.set(post.feed_url, list);
   }
 
-  const outcomes = await mapWithConcurrency(feedUrls, concurrency, (url) =>
-    processFn(url, cachedFeeds.get(url)),
-  );
+  const outcomes = await mapWithConcurrency(feedUrls, concurrency, (url) => {
+    const cached = cachedFeeds.get(url);
+    // "Not modified" answers carry no posts, so only ask for changes when none of ours are missing.
+    const isComplete = (cachedPostsByFeed.get(url)?.length ?? 0) >= maxPostsPerFeed;
+    return processFn(
+      url,
+      cached && !isComplete ? { ...cached, etag: null, last_modified: null } : cached,
+    );
+  });
 
   const newFeeds = outcomes.map((o) => o.feed);
   const postsByFeed = new Map<string, BlogrollPost[] | null>(
@@ -295,14 +299,15 @@ export async function runBlogrollUpdate(options: RunBlogrollOptions = {}): Promi
     postsByUrl.set(post.url, post);
   }
 
-  let filteredPosts = Array.from(postsByUrl.values()).sort((a, b) =>
+  // The page shows only the newest `maxPosts`. All of them are saved, so older ones can move up again.
+  let finalPosts = Array.from(postsByUrl.values()).sort((a, b) =>
     b.published.localeCompare(a.published),
   );
 
   if (maxPostsPerFeed > 0) {
     const counts = new Map<string, number>();
     const capped: BlogrollPost[] = [];
-    for (const post of filteredPosts) {
+    for (const post of finalPosts) {
       const key = post.feed_url || post.feed_title;
       const count = counts.get(key) ?? 0;
       if (count < maxPostsPerFeed) {
@@ -310,10 +315,9 @@ export async function runBlogrollUpdate(options: RunBlogrollOptions = {}): Promi
         counts.set(key, count + 1);
       }
     }
-    filteredPosts = capped;
+    finalPosts = capped;
   }
 
-  const finalPosts = filteredPosts.slice(0, maxPosts);
   const failedFeeds = newFeeds.filter((f) => f.status === 'error');
   if (failedFeeds.length > 0) {
     log(`\n${failedFeeds.length} of ${newFeeds.length} feeds failed:`);
