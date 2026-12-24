@@ -13,7 +13,7 @@ export interface AtomEntryInput {
   readonly updated?: Date;
   readonly markdownBody: string;
   /** Where the body's own images are on the site, by the path the Markdown uses (`./photo.png`). */
-  readonly images?: ReadonlyMap<string, string>;
+  readonly images: ReadonlyMap<string, string>;
 }
 
 export function escapeXml(value: string): string {
@@ -40,7 +40,7 @@ function createBuiltImagesPlugin(images: ReadonlyMap<string, string>) {
 }
 
 // Omit desktop inline sidenotes and inline Pele's theme CSS because feed readers lack page CSS.
-function renderMarkdownForFeed({ markdownBody, images = new Map() }: AtomEntryInput): string {
+function renderMarkdownForFeed({ markdownBody, images }: AtomEntryInput): string {
   return markdownToHtml(markdownBody, {
     features: {
       gfm: { footnotes: { clobberPrefix: '' } },

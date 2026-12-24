@@ -33,7 +33,6 @@ export async function getPostImages(post: PostEntry): Promise<Map<string, string
   const folder = path.posix.dirname(post.filePath ?? '');
   const images = new Map<string, string>();
   for (const src of post.rendered?.metadata?.imagePaths ?? []) {
-    if (URL.canParse(src)) continue;
     const load = IMAGES[`/${path.posix.join(folder, src)}`];
     if (!load) {
       throw new Error(
