@@ -28,6 +28,8 @@ describe('Atom feed builder', () => {
         markdownBody: [
           'Hello[^1].',
           '',
+          '![A river](pictures/spring%20river.png)',
+          '',
           '```mermaid',
           'flowchart LR',
           '  A[In] --> B[Out]',
@@ -35,6 +37,9 @@ describe('Atom feed builder', () => {
           '',
           '[^1]: Standard bottom footnote.',
         ].join('\n'),
+        images: new Map([
+          ['pictures/spring river.png', 'https://sophic.dev/_astro/spring-river.abc.webp'],
+        ]),
       },
     ]);
 
@@ -49,6 +54,10 @@ describe('Atom feed builder', () => {
     assert.match(content, /<svg\b[^>]*class="pele pele-flowchart"/);
     assert.match(content, /<style>svg\.pele\{/);
     assert.match(content, /Standard bottom footnote\./);
+    assert.match(
+      content,
+      /<img src="https:\/\/sophic\.dev\/_astro\/spring-river\.abc\.webp" alt="A river"/,
+    );
     assert.doesNotMatch(content, /class="sidenote"/);
   });
 });

@@ -1,4 +1,4 @@
-import { markdownToHtml } from 'satteri';
+import { defineHastPlugin, markdownToHtml } from 'satteri';
 import { createExternalLinksAndImagesPlugin } from '../markdown/external-links-plugin.ts';
 import { createGithubAlertsPlugin } from '../markdown/github-alerts-plugin.ts';
 import { createMermaidPlugin } from '../markdown/mermaid-plugin.ts';
@@ -12,6 +12,8 @@ export interface AtomEntryInput {
   readonly date: Date;
   readonly updated?: Date;
   readonly markdownBody: string;
+  /** Where the body's own images are on the site, by the path the Markdown uses (`./photo.png`). */
+  readonly images?: ReadonlyMap<string, string>;
 }
 
 export function escapeXml(value: string): string {
@@ -23,15 +25,33 @@ export function escapeXml(value: string): string {
     .replaceAll("'", '&apos;');
 }
 
+function createBuiltImagesPlugin(images: ReadonlyMap<string, string>) {
+  return defineHastPlugin({
+    name: 'built-images',
+    element: {
+      filter: ['img'],
+      visit(node, ctx) {
+        const src = node.properties?.src;
+        const built = typeof src === 'string' ? images.get(decodeURI(src)) : undefined;
+        if (built) ctx.setProperty(node, 'src', built);
+      },
+    },
+  });
+}
+
 // Omit desktop inline sidenotes and inline Pele's theme CSS because feed readers lack page CSS.
-function renderMarkdownForFeed(markdownBody: string): string {
+function renderMarkdownForFeed({ markdownBody, images = new Map() }: AtomEntryInput): string {
   return markdownToHtml(markdownBody, {
     features: {
       gfm: { footnotes: { clobberPrefix: '' } },
       smartPunctuation: true,
     },
     mdastPlugins: [createMermaidPlugin({ standalone: true })],
-    hastPlugins: [createGithubAlertsPlugin(), createExternalLinksAndImagesPlugin()],
+    hastPlugins: [
+      createGithubAlertsPlugin(),
+      createExternalLinksAndImagesPlugin(),
+      createBuiltImagesPlugin(images),
+    ],
   }).html;
 }
 
@@ -51,7 +71,7 @@ export function buildAtomXml(entries: readonly AtomEntryInput[]): string {
     .map((entry) => {
       const published = formatRfc3339(entry.date);
       const updated = formatRfc3339(entry.updated ?? entry.date);
-      const htmlContent = renderMarkdownForFeed(entry.markdownBody);
+      const htmlContent = renderMarkdownForFeed(entry);
       return [
         `  <entry xml:lang="${escapeXml(SITE.language)}">`,
         `    <title>${escapeXml(entry.title)}</title>`,

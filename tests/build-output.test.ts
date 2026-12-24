@@ -19,7 +19,7 @@ function walkHtmlFiles(dir: string, acc: string[] = []): string[] {
 }
 
 function resolveDistTarget(urlPath: string): boolean {
-  const clean = urlPath.split(/[?#]/, 1)[0] ?? '';
+  const clean = decodeURI(urlPath.split(/[?#]/, 1)[0] ?? '');
   if (!clean || clean === '/') {
     return fs.existsSync(path.join(DIST_DIR, 'index.html'));
   }
@@ -127,6 +127,18 @@ describe('Built site output (dist/)', () => {
     assert.ok(pages.length >= 2);
     for (const page of pages) {
       assert.match(fs.readFileSync(page, 'utf8'), /<a href="\/atom\.xml"/, `No feed link: ${page}`);
+    }
+  });
+
+  it('points every image and link in the feed at something that was built', () => {
+    const feed = parseAtomFeed(fs.readFileSync(path.join(DIST_DIR, 'atom.xml'), 'utf8'));
+    const targetRe = /<(?:a|img)\b[^>]*?\s(?:href|src)="([^"]*)"/g;
+    for (const entry of feed.entries ?? []) {
+      for (const [, target = ''] of (entry.content?.value ?? '').matchAll(targetRe)) {
+        const url = new URL(target, entry.id);
+        if (url.origin !== 'https://sophic.dev') continue;
+        assert.ok(resolveDistTarget(url.pathname), `Broken "${target}" in feed entry ${entry.id}`);
+      }
     }
   });
 
