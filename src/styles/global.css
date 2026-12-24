@@ -192,6 +192,8 @@ footer {
   overflow: hidden;
   margin-top: 1rem; /* The picture's sky already fades in from the page. */
   color: #fdf4e2;
+  /* Grass behind the soft clipped edge of .footer-content, so the page can't show through it. */
+  background: linear-gradient(var(--grass), var(--grass)) bottom / 100% 3px no-repeat;
 }
 
 footer.summer {
