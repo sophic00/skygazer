@@ -47,6 +47,7 @@ describe('Built site output (dist/)', () => {
       'robots.txt',
       '_headers',
       'favicon.svg',
+      'favicon.png',
       'og-image.png',
       'public.asc',
       'resume.pdf',

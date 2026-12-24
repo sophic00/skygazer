@@ -27,6 +27,8 @@ const atomFeedUrl = new URL(SITE.feed, SITE.url).href;
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{/* The PNG is for Safari before version 26, which can't show SVG icons. */}
+<link rel="icon" href={SITE.faviconPng} type="image/png" sizes="96x96" />
 <link rel="icon" href={SITE.favicon} type="image/svg+xml" />
 <title>{pageTitle}</title>
 <meta name="title" content={metaTitle} />

@@ -24,6 +24,7 @@ export const SITE = {
   email: 'vaibhav@sophic.dev',
   language: 'en',
   favicon: '/favicon.svg',
+  faviconPng: '/favicon.png',
   feed: '/atom.xml',
   ogImage: '/og-image.png',
   ogImageWidth: 1200,
