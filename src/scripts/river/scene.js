@@ -33,7 +33,8 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
   const pointer = { x: -9999, y: -9999, active: false, speed: 0, moved: 0 };
   const scene = { grid, pointer, time: 0, paused: false, alpha: 1 };
   let raf = 0, last = 0, acc = 0, lost = false;
-  const before = new Map(), after = new Map(), jumped = new Set();
+  // Weak, so that petals, ripples and boats are forgotten once they are gone.
+  const before = new WeakMap(), after = new WeakMap(), jumped = new Set();
   scene.cut = (...objects) => {
     for (const o of objects) jumped.add(o);
   };
