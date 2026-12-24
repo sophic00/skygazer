@@ -1,6 +1,9 @@
 dist/
 .astro/
 node_modules/
+.wrangler/
+.env
+.env.*
 *.tmp
 *.swp
 *.swo
