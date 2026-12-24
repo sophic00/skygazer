@@ -6,6 +6,7 @@ import { createMermaidPlugin } from './src/markdown/mermaid-plugin.ts';
 import { RIVER_DAY, RIVER_NIGHT } from './src/markdown/river-code-themes.ts';
 import { createShikiCompactPlugin } from './src/markdown/shiki-compact-plugin.ts';
 import { createSidenotesPlugin } from './src/markdown/sidenotes-plugin.ts';
+import { createTablesPlugin } from './src/markdown/tables-plugin.ts';
 import { SITE } from './src/site.config.ts';
 
 export default defineConfig({
@@ -120,6 +121,7 @@ export default defineConfig({
         createShikiCompactPlugin(),
         createGithubAlertsPlugin(),
         createExternalLinksAndImagesPlugin(),
+        createTablesPlugin(),
         createSidenotesPlugin(),
       ],
     }),

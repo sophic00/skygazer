@@ -113,8 +113,23 @@ b {
   color: var(--heading-color);
 }
 
+/* A wide table scrolls inside its own box, so the page never moves sideways on a phone. */
 table {
-  width: 100%;
+  display: block;
+  overflow-x: auto;
+  margin-block: 1.5rem;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.35rem 0.9rem;
+  border-block-end: 1px solid var(--border-color);
+  text-align: start;
+}
+
+th {
+  color: var(--heading-color);
 }
 
 hr {

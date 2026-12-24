@@ -10,6 +10,7 @@ import { createGithubAlertsPlugin } from '../src/markdown/github-alerts-plugin.t
 import { createMermaidPlugin } from '../src/markdown/mermaid-plugin.ts';
 import { createShikiCompactPlugin } from '../src/markdown/shiki-compact-plugin.ts';
 import { createSidenotesPlugin } from '../src/markdown/sidenotes-plugin.ts';
+import { createTablesPlugin } from '../src/markdown/tables-plugin.ts';
 
 function compileMarkdown(source: string) {
   const astro = { frontmatter: {} as Record<string, unknown> };
@@ -23,6 +24,7 @@ function compileMarkdown(source: string) {
     hastPlugins: [
       createGithubAlertsPlugin(),
       createExternalLinksAndImagesPlugin(),
+      createTablesPlugin(),
       createSidenotesPlugin(),
     ],
   });
@@ -146,6 +148,12 @@ describe('External links, images, and GitHub alerts plugins', () => {
     assert.match(html, /<a href="https:\/\/sophic\.dev\/posts\/">Same Origin<\/a>/);
     assert.match(html, /<a href="\/privacy\/">Relative<\/a>/);
     assert.match(html, /<img src="\/diagram\.svg" alt="Diagram" loading="lazy" decoding="async"/);
+  });
+
+  it('lets the keyboard scroll a wide table and keeps its column alignment', () => {
+    const { html } = compileMarkdown('| Name | ns/op |\n| --- | ---: |\n| std | 0.94 |');
+    assert.match(html, /<table tabindex="0">/);
+    assert.match(html, /<td style="text-align: right">0\.94<\/td>/);
   });
 
   it('transforms GitHub alerts and leaves normal blockquotes untouched', () => {
