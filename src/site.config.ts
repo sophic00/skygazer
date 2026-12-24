@@ -21,6 +21,7 @@ export const SITE = {
   name: 'Vaibhav',
   description: 'My small place on the internet.',
   author: 'Vaibhav Sijaria',
+  email: 'vaibhav@sophic.dev',
   language: 'en',
   favicon: '/favicon.svg',
   feed: '/atom.xml',

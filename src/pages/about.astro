@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { ABOUT_LINKS } from '../site.config';
+import { ABOUT_LINKS, SITE } from '../site.config';
 ---
 
 <BaseLayout
@@ -20,6 +20,10 @@ import { ABOUT_LINKS } from '../site.config';
   <p>
     In my leisure time, I enjoy exploring abstract ideas in mathematics and philosophy, or simply
     getting lost in a great book (especially one that combines both).
+  </p>
+
+  <p>
+    You can reach me at <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
   </p>
 
   <nav class="more" aria-label="More about me">

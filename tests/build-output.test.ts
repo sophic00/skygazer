@@ -114,6 +114,7 @@ describe('Built site output (dist/)', () => {
     for (const href of ['/roll/', '/atom.xml', ...profiles]) {
       assert.ok(more.includes(`href="${href}"`), `About page does not link to ${href}`);
     }
+    assert.match(about, /<a href="mailto:vaibhav@sophic\.dev"[^>]*>vaibhav@sophic\.dev<\/a>/);
     const still = /<noscript id="still"><style>(.*?)<\/style><\/noscript>/s.exec(home)?.[1] ?? '';
     const pictures = [...still.matchAll(/url\("([^"]+)"\)/g)].map((match) => match[1] ?? '');
     assert.equal(pictures.length, 2);
