@@ -13,6 +13,36 @@ const MONTHS_SHORT = [
   'Dec',
 ] as const;
 
+const MONTHS_LONG = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+export function parseIsoDate(input: string): Date | null {
+  const match = ISO_DATE_RE.exec(input.trim());
+  if (!match) return null;
+  const year = Number(match[1]);
+  const month = Number(match[2]) - 1;
+  const day = Number(match[3]);
+  const date = new Date(Date.UTC(year, month, day));
+  if (date.getUTCFullYear() !== year || date.getUTCMonth() !== month || date.getUTCDate() !== day) {
+    return null;
+  }
+  return date;
+}
+
 function parseUtcDate(input: Date | string): Date | null {
   if (input instanceof Date) {
     return Number.isNaN(input.getTime()) ? null : input;
@@ -20,21 +50,7 @@ function parseUtcDate(input: Date | string): Date | null {
   const trimmed = input.trim();
   if (!trimmed) return null;
 
-  const dateOnly = /^(\d{4})-(\d{2})-(\d{2})$/.exec(trimmed);
-  if (dateOnly) {
-    const year = Number(dateOnly[1]);
-    const month = Number(dateOnly[2]) - 1;
-    const day = Number(dateOnly[3]);
-    const date = new Date(Date.UTC(year, month, day));
-    if (
-      date.getUTCFullYear() !== year ||
-      date.getUTCMonth() !== month ||
-      date.getUTCDate() !== day
-    ) {
-      return null;
-    }
-    return date;
-  }
+  if (ISO_DATE_RE.test(trimmed)) return parseIsoDate(trimmed);
 
   const parsed = new Date(trimmed);
   return Number.isNaN(parsed.getTime()) ? null : parsed;
@@ -58,4 +74,11 @@ export function formatIsoDate(input: Date | string): string {
 export function formatRfc3339(input: Date | string): string {
   const date = parseUtcDate(input);
   return date ? `${date.toISOString().slice(0, 19)}+00:00` : '';
+}
+
+export function formatMonthYear(input: Date | string): string {
+  const date = parseUtcDate(input);
+  if (!date) return '';
+  const month = MONTHS_LONG[date.getUTCMonth()] ?? '';
+  return `${month} ${date.getUTCFullYear()}`;
 }

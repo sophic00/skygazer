@@ -3,7 +3,13 @@ import { describe, it } from 'node:test';
 import { parseAtomFeed } from 'feedsmith';
 
 import { buildAtomXml } from '../src/lib/atom.ts';
-import { formatDisplayDate, formatIsoDate, formatRfc3339 } from '../src/lib/format.ts';
+import {
+  formatDisplayDate,
+  formatIsoDate,
+  formatMonthYear,
+  formatRfc3339,
+  parseIsoDate,
+} from '../src/lib/format.ts';
 import { buildSitemapXml } from '../src/lib/sitemap.ts';
 
 describe('Date formatting helpers', () => {
@@ -14,6 +20,11 @@ describe('Date formatting helpers', () => {
     assert.equal(formatRfc3339('2026-07-14'), '2026-07-14T00:00:00+00:00');
     assert.equal(formatDisplayDate('invalid'), '');
     assert.equal(formatDisplayDate('2026-02-30'), '');
+    assert.equal(parseIsoDate('2026-12-14')?.toISOString(), '2026-12-14T00:00:00.000Z');
+    assert.equal(parseIsoDate('2026-02-30'), null);
+    assert.equal(parseIsoDate('2026-12-14T00:00:00Z'), null);
+    assert.equal(formatMonthYear('2026-12-14'), 'December 2026');
+    assert.equal(formatMonthYear('invalid'), '');
   });
 });
 
