@@ -120,12 +120,15 @@ describe('Built site output (dist/)', () => {
       'https://www.linkedin.com/in/vaibhav-sijaria',
       '/resume.pdf',
     ];
-    for (const href of ['/about/', '/posts/', '/daily/', ...profiles]) {
+    for (const href of ['/about/', '/posts/', '/daily/']) {
       assert.ok(home.includes(`href="${href}"`), `Home page does not link to ${href}`);
+    }
+    for (const href of profiles) {
+      assert.equal(home.includes(`href="${href}"`), false, `Home page still links to ${href}`);
     }
     const about = fs.readFileSync(path.join(DIST_DIR, 'about/index.html'), 'utf8');
     const more = /<nav class="more".*?<\/nav>/s.exec(about)?.[0] ?? '';
-    for (const href of ['/roll/', '/atom.xml', ...profiles]) {
+    for (const href of ['/roll/', '/atom.xml', '/daily/atom.xml', ...profiles]) {
       assert.ok(more.includes(`href="${href}"`), `About page does not link to ${href}`);
     }
     assert.match(about, /<a href="mailto:vaibhav@sophic\.dev"[^>]*>vaibhav@sophic\.dev<\/a>/);
