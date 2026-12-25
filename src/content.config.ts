@@ -18,4 +18,26 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const daily = defineCollection({
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/daily',
+    generateId: ({ entry }) => entry.replace(/\/index\.md$/, '').replace(/\.md$/, ''),
+  }),
+  schema: z.object({
+    title: z.string().min(1),
+    date: z.coerce.date().optional(),
+    description: z.string().min(1).optional(),
+    reading: z
+      .object({
+        title: z.string().min(1),
+        url: z.url().refine((u) => /^https?:\/\//.test(u), {
+          message: 'reading.url must use http:// or https://',
+        }),
+      })
+      .optional(),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { posts, daily };
