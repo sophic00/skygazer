@@ -20,6 +20,9 @@ export default defineConfig({
   },
   // The Content-Security-Policy in public/_headers only allows scripts from files, never inline.
   vite: { build: { assetsInlineLimit: 0 } },
+  server: {
+    allowedHosts: ['bob.shrimp-fujita.ts.net'],
+  },
   fonts: [
     {
       provider: fontProviders.local(),
