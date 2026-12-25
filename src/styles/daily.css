@@ -1,0 +1,94 @@
+.daily-title {
+  margin-bottom: 0.45rem;
+}
+
+.daily-intro {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  color: var(--muted-color);
+}
+
+.daily-month {
+  font-size: 1.35rem;
+  margin-block: 1.75rem 0.65rem;
+}
+
+.daily-intro + section > .daily-month {
+  margin-top: 0;
+}
+
+ul.blog-posts.daily-posts li span {
+  flex: 0 0 2.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 480px) {
+  ul.blog-posts.daily-posts li {
+    flex-direction: row;
+  }
+
+  ul.blog-posts.daily-posts li span {
+    flex: 0 0 2.2rem;
+  }
+}
+
+.daily-reading {
+  margin-block: 1.75rem;
+  padding: 0.25rem 0 0.25rem 1.1rem;
+  border-inline-start: 3px solid var(--border-color);
+}
+
+.daily-reading-label {
+  color: var(--muted-color);
+  font-style: italic;
+}
+
+.daily-nav {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  margin-block: 2rem 1.5rem;
+  padding-block-start: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.daily-nav a {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-decoration: none;
+}
+
+.daily-nav-label {
+  font-size: 0.85em;
+  font-style: italic;
+  color: var(--muted-color);
+}
+
+.daily-nav-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.daily-nav-next {
+  text-align: end;
+}
+
+.daily-nav-next a {
+  align-items: flex-end;
+}
+
+@media (max-width: 480px) {
+  .daily-nav {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .daily-nav-next {
+    text-align: start;
+  }
+
+  .daily-nav-next a {
+    align-items: flex-start;
+  }
+}

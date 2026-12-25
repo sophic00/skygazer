@@ -26,6 +26,7 @@ export const SITE = {
   favicon: '/favicon.svg',
   faviconPng: '/favicon.png',
   feed: '/atom.xml',
+  dailyFeed: '/daily/atom.xml',
   ogImage: '/og-image.png',
   ogImageWidth: 1200,
   ogImageHeight: 630,
@@ -35,6 +36,7 @@ export const SITE = {
 export const NAV_LINKS: readonly NavLink[] = [
   { name: 'About', href: '/about/' },
   { name: 'Posts', href: '/posts/' },
+  { name: 'Daily', href: '/daily/' },
 ];
 
 /** After the menu on the home page, and on the About page. */

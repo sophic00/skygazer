@@ -1,0 +1,59 @@
+---
+import FeedNote from '../../components/FeedNote.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedDailyNotes } from '../../lib/daily';
+import { groupDailyByMonth } from '../../lib/daily-utils';
+import { formatIsoDate } from '../../lib/format';
+import { SITE } from '../../site.config';
+import dailyCss from '../../styles/daily.css?inline';
+
+const notes = await getPublishedDailyNotes();
+const groups = groupDailyByMonth(notes);
+const season = notes[0]?.season ?? 'winter';
+const dailyFeed = { title: `${SITE.title} — Daily`, href: SITE.dailyFeed };
+---
+
+<BaseLayout
+  title="Daily"
+  description="Short daily notes on systems, projects, reading, and ideas."
+  season={season}
+  feed={dailyFeed}
+>
+  <Fragment slot="head">
+    <style set:html={dailyCss} />
+  </Fragment>
+
+  <h1 class="daily-title">Daily</h1>
+  <p class="daily-intro">Short notes on things I’m building, reading, or thinking about.</p>
+
+  {
+    groups.length > 0 ? (
+      groups.map((group) => (
+        <section aria-labelledby={`month-${group.key}`}>
+          <h2 id={`month-${group.key}`} class="daily-month">
+            {group.label}
+          </h2>
+          <ul class="blog-posts daily-posts">
+            {group.entries.map((note) => {
+              const day = String(note.date.getUTCDate()).padStart(2, '0');
+              return (
+                <li>
+                  <span>
+                    <i>
+                      <time datetime={formatIsoDate(note.date)}>{day}</time>
+                    </i>
+                  </span>
+                  <a href={note.path}>{note.entry.data.title}</a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))
+    ) : (
+      <p class="empty-state">No daily notes yet.</p>
+    )
+  }
+
+  <FeedNote href={SITE.dailyFeed} label="daily notes" />
+</BaseLayout>

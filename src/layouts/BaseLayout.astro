@@ -15,6 +15,7 @@ interface Props {
   hasFootnotes?: boolean;
   /** The season of the river at the foot of the page. */
   season?: Season;
+  feed?: { readonly title: string; readonly href: string };
 }
 
 const {
@@ -25,6 +26,7 @@ const {
   noindex,
   hasFootnotes = false,
   season = 'spring',
+  feed,
 } = Astro.props;
 ---
 
@@ -37,6 +39,7 @@ const {
       type={type}
       publishedDate={publishedDate}
       noindex={noindex}
+      feed={feed}
     />
     <Font cssVariable="--font-serif" preload={[{ weight: '400 900', style: 'normal' }]} />
     <Font cssVariable="--font-mono" />

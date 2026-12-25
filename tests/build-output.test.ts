@@ -39,6 +39,8 @@ describe('Built site output (dist/)', () => {
       'about/index.html',
       'posts/index.html',
       'posts/learning-go-optimizations/index.html',
+      'daily/index.html',
+      'daily/atom.xml',
       'roll/index.html',
       'privacy/index.html',
       '404.html',
@@ -68,6 +70,17 @@ describe('Built site output (dist/)', () => {
       fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8'),
       /test-footnotes/,
     );
+
+    assert.equal(fs.existsSync(path.join(DIST_DIR, 'daily/2026-01-01/index.html')), false);
+    assert.doesNotMatch(
+      fs.readFileSync(path.join(DIST_DIR, 'daily/index.html'), 'utf8'),
+      /2026-01-01/,
+    );
+    assert.doesNotMatch(
+      fs.readFileSync(path.join(DIST_DIR, 'daily/atom.xml'), 'utf8'),
+      /2026-01-01/,
+    );
+    assert.doesNotMatch(fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8'), /2026-01-01/);
   });
 
   it('ships JavaScript only on the river and pages with sidenotes, and zero broken internal links', () => {
@@ -107,7 +120,7 @@ describe('Built site output (dist/)', () => {
       'https://www.linkedin.com/in/vaibhav-sijaria',
       '/resume.pdf',
     ];
-    for (const href of ['/about/', '/posts/', ...profiles]) {
+    for (const href of ['/about/', '/posts/', '/daily/', ...profiles]) {
       assert.ok(home.includes(`href="${href}"`), `Home page does not link to ${href}`);
     }
     const about = fs.readFileSync(path.join(DIST_DIR, 'about/index.html'), 'utf8');
@@ -128,18 +141,37 @@ describe('Built site output (dist/)', () => {
     const pages = walkHtmlFiles(path.join(DIST_DIR, 'posts'));
     assert.ok(pages.length >= 2);
     for (const page of pages) {
-      assert.match(fs.readFileSync(page, 'utf8'), /<a href="\/atom\.xml"/, `No feed link: ${page}`);
+      const html = fs.readFileSync(page, 'utf8');
+      assert.match(html, /<a href="\/atom\.xml"/, `No feed link: ${page}`);
+      assert.match(
+        html,
+        /<link rel="alternate" type="application\/atom\+xml"[^>]*href="https:\/\/sophic\.dev\/atom\.xml"/,
+        `Wrong feed autodiscovery: ${page}`,
+      );
     }
+
+    const dailyIndex = fs.readFileSync(path.join(DIST_DIR, 'daily/index.html'), 'utf8');
+    assert.match(dailyIndex, /<a href="\/daily\/atom\.xml"/, 'No daily feed link on /daily/');
+    assert.match(
+      dailyIndex,
+      /<link rel="alternate" type="application\/atom\+xml"[^>]*href="https:\/\/sophic\.dev\/daily\/atom\.xml"/,
+      'Missing daily feed autodiscovery on /daily/',
+    );
   });
 
-  it('points every image and link in the feed at something that was built', () => {
-    const feed = parseAtomFeed(fs.readFileSync(path.join(DIST_DIR, 'atom.xml'), 'utf8'));
+  it('points every image and link in the feeds at something that was built', () => {
     const targetRe = /<(?:a|img)\b[^>]*?\s(?:href|src)="([^"]*)"/g;
-    for (const entry of feed.entries ?? []) {
-      for (const [, target = ''] of (entry.content?.value ?? '').matchAll(targetRe)) {
-        const url = new URL(target, entry.id);
-        if (url.origin !== 'https://sophic.dev') continue;
-        assert.ok(resolveDistTarget(url.pathname), `Broken "${target}" in feed entry ${entry.id}`);
+    for (const feedFile of ['atom.xml', 'daily/atom.xml']) {
+      const feed = parseAtomFeed(fs.readFileSync(path.join(DIST_DIR, feedFile), 'utf8'));
+      for (const entry of feed.entries ?? []) {
+        for (const [, target = ''] of (entry.content?.value ?? '').matchAll(targetRe)) {
+          const url = new URL(target, entry.id);
+          if (url.origin !== 'https://sophic.dev') continue;
+          assert.ok(
+            resolveDistTarget(url.pathname),
+            `Broken "${target}" in ${feedFile} entry ${entry.id}`,
+          );
+        }
       }
     }
   });
@@ -150,8 +182,13 @@ describe('Built site output (dist/)', () => {
     assert.equal(feed.title?.value, 'sophic00');
     assert.ok((feed.entries?.length ?? 0) >= 1);
 
+    const dailyAtomXml = fs.readFileSync(path.join(DIST_DIR, 'daily/atom.xml'), 'utf8');
+    const dailyFeed = parseAtomFeed(dailyAtomXml);
+    assert.equal(dailyFeed.title?.value, 'sophic00 — Daily');
+
     const sitemapXml = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
     assert.match(sitemapXml, /<loc>https:\/\/sophic\.dev\/about\/<\/loc>/);
+    assert.match(sitemapXml, /<loc>https:\/\/sophic\.dev\/daily\/<\/loc>/);
     assert.match(
       sitemapXml,
       /<loc>https:\/\/sophic\.dev\/posts\/learning-go-optimizations\/<\/loc>/,

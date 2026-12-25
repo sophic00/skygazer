@@ -1,0 +1,109 @@
+---
+import { render } from 'astro:content';
+import FeedNote from '../../components/FeedNote.astro';
+import SidenotesEnhancer from '../../components/SidenotesEnhancer.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { type DailyNote, getPublishedDailyNotes } from '../../lib/daily';
+import { formatDisplayDate, formatIsoDate } from '../../lib/format';
+import { SITE } from '../../site.config';
+import alertsCss from '../../styles/alerts.css?inline';
+import dailyCss from '../../styles/daily.css?inline';
+import diagramsCss from '../../styles/diagrams.css?inline';
+import sidenotesCss from '../../styles/sidenotes.css?inline';
+
+export async function getStaticPaths() {
+  const notes = await getPublishedDailyNotes();
+  return notes.map((note, index) => ({
+    params: { slug: note.id },
+    props: {
+      note,
+      newer: notes[index - 1] ?? null,
+      older: notes[index + 1] ?? null,
+    },
+  }));
+}
+
+interface Props {
+  note: DailyNote;
+  older: DailyNote | null;
+  newer: DailyNote | null;
+}
+
+const { note, older, newer } = Astro.props;
+const { title, description, reading } = note.entry.data;
+const { Content, remarkPluginFrontmatter } = await render(note.entry);
+
+const hasFootnotes = Boolean(remarkPluginFrontmatter.hasFootnotes);
+const hasDiagrams = Boolean(remarkPluginFrontmatter.hasDiagrams);
+const hasAlerts = Boolean(remarkPluginFrontmatter.hasAlerts);
+const codeCss =
+  typeof remarkPluginFrontmatter.codeCss === 'string' ? remarkPluginFrontmatter.codeCss : '';
+
+const dailyFeed = { title: `${SITE.title} — Daily`, href: SITE.dailyFeed };
+const pageDescription =
+  description ?? `${title} — daily note from ${formatDisplayDate(note.date)}.`;
+---
+
+<BaseLayout
+  title={title}
+  description={pageDescription}
+  type="article"
+  publishedDate={note.date}
+  hasFootnotes={hasFootnotes}
+  season={note.season}
+  feed={dailyFeed}
+>
+  <Fragment slot="head">
+    <style set:html={dailyCss} />
+    {codeCss && <style set:html={codeCss} />}
+    {hasFootnotes && <style set:html={sidenotesCss} />}
+    {hasDiagrams && <style set:html={diagramsCss} />}
+    {hasAlerts && <style set:html={alertsCss} />}
+  </Fragment>
+
+  <h1>{title}</h1>
+  <p>
+    <i><time datetime={formatIsoDate(note.date)}>{formatDisplayDate(note.date)}</time></i>
+  </p>
+
+  <Content />
+
+  {
+    reading && (
+      <aside class="daily-reading" aria-label="Daily reading">
+        <span class="daily-reading-label">Daily reading:</span>{' '}
+        <a href={reading.url} target="_blank" rel="noopener noreferrer">
+          {reading.title}
+        </a>
+      </aside>
+    )
+  }
+
+  {
+    older || newer ? (
+      <nav class="daily-nav" aria-label="Adjacent daily notes">
+        <div class="daily-nav-prev">
+          {older && (
+            <a href={older.path}>
+              <span class="daily-nav-label">← Previous</span>
+              <span class="daily-nav-title">{older.entry.data.title}</span>
+            </a>
+          )}
+        </div>
+        <div class="daily-nav-next">
+          {newer && (
+            <a href={newer.path}>
+              <span class="daily-nav-label">Next →</span>
+              <span class="daily-nav-title">{newer.entry.data.title}</span>
+            </a>
+          )}
+        </div>
+      </nav>
+    ) : (
+      <hr />
+    )
+  }
+
+  <FeedNote href={SITE.dailyFeed} label="daily notes" />
+  {hasFootnotes && <SidenotesEnhancer />}
+</BaseLayout>

@@ -1,5 +1,12 @@
 ---
 import { SITE } from '../site.config';
+
+interface Props {
+  href?: string;
+  label?: string;
+}
+
+const { href = SITE.feed, label = 'new posts' } = Astro.props;
 ---
 
-<p class="feed-note">Follow new posts by <a href={SITE.feed}>RSS</a>.</p>
+<p class="feed-note">Follow {label} by <a href={href}>RSS</a>.</p>

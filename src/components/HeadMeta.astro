@@ -8,6 +8,7 @@ interface Props {
   type?: 'website' | 'article';
   publishedDate?: Date;
   noindex?: boolean;
+  feed?: { readonly title: string; readonly href: string };
 }
 
 const {
@@ -16,13 +17,14 @@ const {
   type = 'website',
   publishedDate,
   noindex = false,
+  feed = { title: SITE.title, href: SITE.feed },
 } = Astro.props;
 
 const pageTitle = title ? `${title} | ${SITE.title}` : SITE.title;
 const metaTitle = title ?? SITE.title;
 const canonicalUrl = noindex ? undefined : new URL(Astro.url.pathname, SITE.url).href;
 const ogImageUrl = new URL(SITE.ogImage, SITE.url).href;
-const atomFeedUrl = new URL(SITE.feed, SITE.url).href;
+const atomFeedUrl = new URL(feed.href, SITE.url).href;
 ---
 
 <meta charset="utf-8" />
@@ -54,4 +56,4 @@ const atomFeedUrl = new URL(SITE.feed, SITE.url).href;
 <meta name="twitter:image" content={ogImageUrl} />
 {canonicalUrl ? <link rel="canonical" href={canonicalUrl} /> : <meta name="robots" content="noindex" />}
 <meta name="referrer" content="strict-origin-when-cross-origin" />
-<link rel="alternate" type="application/atom+xml" title={SITE.title} href={atomFeedUrl} />
+<link rel="alternate" type="application/atom+xml" title={feed.title} href={atomFeedUrl} />
