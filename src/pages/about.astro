@@ -5,17 +5,28 @@ import { ABOUT_LINKS, SITE } from '../site.config';
 
 <BaseLayout
   title="About"
-  description="About Vaibhav Sijaria — systems engineering, databases, compilers, and operating systems."
+  description="About Vaibhav Sijaria — working on AI and security infra at QNU Labs, and building agentic and distributed systems."
 >
-  <h1>Hey, I'm Vaibhav</h1>
-
-  <p>Welcome to my quiet abode. I use this space to write about things I find meaningful.</p>
+  <h1>About</h1>
 
   <p>
-    I love spending time in building fast, resilient, and elegant systems that compose beautifully.
-    I like looking into other well engineered systems like databases, compilers and operating
-    systems and learn how they work from first principles.
+    Hey, I'm Vaibhav Sijaria. Welcome to my quiet corner on the internet, this place contains a
+    record of my work, projects, and musings, updated as I learn new things.
   </p>
+
+  <p>
+    I currently work at{' '}
+    <a href="https://www.qnulabs.com" target="_blank" rel="noopener noreferrer">QNU Labs</a> on AI
+    and security infra. I enjoy building fast, reliable software and studying how databases,
+    compilers, and operating systems work from first principles.
+  </p>
+
+  <p class="exploring-label">Currently exploring:</p>
+  <ul class="exploring-list">
+    <li>Agentic systems, durable workflows, and distributed systems</li>
+    <li>Multimodal models (training through inference) and RL training loops</li>
+    <li>Agent harnesses, observability, and tracing</li>
+  </ul>
 
   <p>
     In my leisure time, I enjoy reading and going down whatever rabbit hole caught my attention that
@@ -43,25 +54,31 @@ import { ABOUT_LINKS, SITE } from '../site.config';
   <h2>About this website</h2>
 
   <p>
-    This website is statically generated with{' '}
-    <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a> and served
-    through Cloudflare Workers (it was originally on Zola in May 2026). The layout and colors are
-    built around the <a href="/">home page</a>, which renders an animated river across the four
-    seasons out of text characters in WebGL, while the inner pages finish on stills from the same
-    river.
+    All prose on this website is written by me. I care about preserving my own style and voice, and
+    I don't like using AI to write under my name.
   </p>
 
   <p>
-    Fonts are self-hosted (Alegreya for body text, JetBrains Mono for code, and Overpass Mono for
-    the river), and apart from the river and margin sidenotes on posts, pages ship plain HTML and
-    CSS with no JavaScript. You can check out the source code in the{' '}
+    This website is built using{' '}
+    <a href="https://astro.build/" target="_blank" rel="noopener noreferrer">Astro</a>, hosted on
+    Cloudflare Workers, and served as plain HTML and CSS with no JavaScript apart from the{' '}
+    <a href="/">home page</a> river and margin sidenotes. Fonts are self-hosted (Alegreya,
+    JetBrains Mono, and Overpass Mono), and the source is in{' '}
     <a href="https://github.com/sophic00/skygazer" target="_blank" rel="noopener noreferrer"
       >skygazer</a
-    > repository.
+    >.
   </p>
 </BaseLayout>
 
 <style>
+  .exploring-label {
+    margin-bottom: 0.4rem;
+  }
+
+  .exploring-list {
+    margin-top: 0;
+  }
+
   .more {
     display: flex;
     flex-wrap: wrap;
