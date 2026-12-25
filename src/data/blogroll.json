@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24 04:53 UTC",
+  "updated_at": "2026-12-25 04:40 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b2c66ec-1ca44\"",
-      "last_modified": "Thu, 24 Dec 2026 00:27:24 GMT"
+      "etag": "W/\"6b2db876-1ca44\"",
+      "last_modified": "Fri, 25 Dec 2026 00:27:34 GMT"
     },
     {
       "title": "research!rsc",
@@ -61,7 +61,7 @@
       "site_url": "https://www.openmymind.net/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b1378c4-2dd96\"",
+      "etag": "\"6b1378c4-2dd96\"",
       "last_modified": "Sat, 05 Dec 2026 02:36:52 GMT"
     },
     {
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-0t13U06er3QHQFWu4trk6ZJdhNk\"",
+      "etag": "W/\"814f4-F4TFjU8xZ5MPOx1vRCuDNEKdKFw\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"15874-DN2ttzoV6qOduowJY6HCAYRx6R0\"",
+      "etag": "W/\"15874-zx+4fITml/2mcq1JVl3t6zLOfs4\"",
       "last_modified": null
     },
     {
@@ -115,7 +115,7 @@
       "site_url": "http://www.norvig.com/",
       "status": "ok",
       "error": null,
-      "etag": null,
+      "etag": "",
       "last_modified": "Mon, 22 Apr 2019 19:52:03 GMT"
     },
     {
@@ -187,8 +187,8 @@
       "site_url": "https://lisyarus.github.io/blog",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6aff5963-3c3f\"",
-      "last_modified": "Thu, 19 Nov 2026 20:17:39 GMT"
+      "etag": "W/\"6aff5964-3c3f\"",
+      "last_modified": "Thu, 19 Nov 2026 20:17:40 GMT"
     },
     {
       "title": "Sy Brand",
@@ -196,7 +196,7 @@
       "site_url": "https://tartanllama.xyz/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6891dcbb-48c6\"",
+      "etag": "\"6891dcbb-48c6\"",
       "last_modified": "Tue, 05 Aug 2025 10:28:11 GMT"
     },
     {
@@ -205,7 +205,7 @@
       "site_url": "https://seiya.me/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"8d47bcfdbdd3e025e27d0ad85d52e5b4\"",
+      "etag": "\"8d47bcfdbdd3e025e27d0ad85d52e5b4\"",
       "last_modified": "Mon, 21 Dec 2026 03:47:45 GMT"
     },
     {
@@ -259,8 +259,8 @@
       "site_url": "https://dave.cheney.net/",
       "status": "ok",
       "error": null,
-      "etag": "\"6b1f856c-277ce\"",
-      "last_modified": "Mon, 14 Dec 2026 05:58:04 GMT"
+      "etag": "W/\"6b2cb411-28131\"",
+      "last_modified": "Thu, 24 Dec 2026 05:56:33 GMT"
     },
     {
       "title": "danluu.com",
@@ -313,7 +313,7 @@
       "site_url": "https://jakelazaroff.com/",
       "status": "ok",
       "error": null,
-      "etag": "\"diwksbes5wxw575a-gzip\"",
+      "etag": "\"diwksbes5wxw575a\"",
       "last_modified": "Sun, 31 May 2026 04:26:01 GMT"
     }
   ],
@@ -325,6 +325,14 @@
       "feed_url": "https://www.gingerbill.org/article/index.xml",
       "feed_title": "gingerBill - Articles",
       "site_url": "https://www.gingerbill.org/article/"
+    },
+    {
+      "title": "Advent of TinyGo: porting TinyGo to the Raspberry Pi BCM283x",
+      "url": "https://dave.cheney.net/2026/12/24/advent-of-tinygo-porting-tinygo-to-the-raspberry-pi-bcm283x",
+      "published": "2026-12-23",
+      "feed_url": "https://dave.cheney.net/feed/atom",
+      "feed_title": "The acme of foolishness",
+      "site_url": "https://dave.cheney.net/"
     },
     {
       "title": "Why ralfj.de does not have DNSSEC any more (or, a case study in how not to handle configuration changes)",
@@ -417,14 +425,6 @@
     {
       "title": "Avent of TinyGo: //go:inline",
       "url": "https://dave.cheney.net/2026/12/07/avent-of-tinygo-go-inline",
-      "published": "2026-12-06",
-      "feed_url": "https://dave.cheney.net/feed/atom",
-      "feed_title": "The acme of foolishness",
-      "site_url": "https://dave.cheney.net/"
-    },
-    {
-      "title": "Please excuse our mess",
-      "url": "https://dave.cheney.net/2026/12/06/please-excuse-our-mess",
       "published": "2026-12-06",
       "feed_url": "https://dave.cheney.net/feed/atom",
       "feed_title": "The acme of foolishness",
