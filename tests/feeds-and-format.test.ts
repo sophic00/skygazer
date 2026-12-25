@@ -71,6 +71,39 @@ describe('Atom feed builder', () => {
     );
     assert.doesNotMatch(content, /class="sidenote"/);
   });
+
+  it('supports custom feed metadata, omitted descriptions, and footer HTML', () => {
+    const xml = buildAtomXml(
+      [
+        {
+          title: 'Short note',
+          url: 'https://sophic.dev/daily/2026-12-14/',
+          date: new Date('2026-12-14T00:00:00Z'),
+          markdownBody: 'Just a quick thought.',
+          images: new Map(),
+          footerHtml:
+            '<p><strong>Daily reading:</strong> <a href="https://example.com/">Example</a></p>',
+        },
+      ],
+      {
+        title: 'sophic00 — Daily',
+        subtitle: 'Short daily notes.',
+        feedPath: '/daily/atom.xml',
+        alternatePath: '/daily/',
+      },
+    );
+
+    assert.doesNotMatch(xml, /<summary>/);
+    const parsed = parseAtomFeed(xml);
+    assert.equal(parsed.title?.value, 'sophic00 — Daily');
+    assert.equal(parsed.subtitle?.value, 'Short daily notes.');
+    assert.equal(parsed.id, 'https://sophic.dev/daily/atom.xml');
+    assert.equal(parsed.links?.[0]?.href, 'https://sophic.dev/daily/atom.xml');
+    assert.equal(parsed.links?.[1]?.href, 'https://sophic.dev/daily/');
+    const content = parsed.entries?.[0]?.content?.value ?? '';
+    assert.match(content, /Just a quick thought\./);
+    assert.match(content, /Daily reading:/);
+  });
 });
 
 describe('Sitemap builder', () => {

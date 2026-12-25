@@ -5,15 +5,23 @@ import { createMermaidPlugin } from '../markdown/mermaid-plugin.ts';
 import { SITE } from '../site.config.ts';
 import { formatRfc3339 } from './format.ts';
 
+export interface AtomFeedMeta {
+  readonly title?: string;
+  readonly subtitle?: string;
+  readonly feedPath?: string;
+  readonly alternatePath?: string;
+}
+
 export interface AtomEntryInput {
   readonly title: string;
-  readonly description: string;
+  readonly description?: string;
   readonly url: string;
   readonly date: Date;
   readonly updated?: Date;
   readonly markdownBody: string;
   /** Where the body's own images are on the site, by the path the Markdown uses (`./photo.png`). */
   readonly images: ReadonlyMap<string, string>;
+  readonly footerHtml?: string;
 }
 
 export function escapeXml(value: string): string {
@@ -55,9 +63,11 @@ function renderMarkdownForFeed({ markdownBody, images }: AtomEntryInput): string
   }).html;
 }
 
-export function buildAtomXml(entries: readonly AtomEntryInput[]): string {
-  const feedUrl = new URL(SITE.feed, SITE.url).href;
-  const siteUrl = new URL('/', SITE.url).href;
+export function buildAtomXml(entries: readonly AtomEntryInput[], meta?: AtomFeedMeta): string {
+  const feedTitle = meta?.title ?? SITE.title;
+  const feedSubtitle = meta?.subtitle ?? SITE.description;
+  const feedUrl = new URL(meta?.feedPath ?? SITE.feed, SITE.url).href;
+  const siteUrl = new URL(meta?.alternatePath ?? '/', SITE.url).href;
 
   const latestTimestamp = entries.reduce<Date | null>((latest, entry) => {
     const candidate = entry.updated ?? entry.date;
@@ -71,26 +81,32 @@ export function buildAtomXml(entries: readonly AtomEntryInput[]): string {
     .map((entry) => {
       const published = formatRfc3339(entry.date);
       const updated = formatRfc3339(entry.updated ?? entry.date);
-      const htmlContent = renderMarkdownForFeed(entry);
-      return [
+      const bodyHtml = renderMarkdownForFeed(entry);
+      const htmlContent = entry.footerHtml ? `${bodyHtml}\n${entry.footerHtml}` : bodyHtml;
+      const lines = [
         `  <entry xml:lang="${escapeXml(SITE.language)}">`,
         `    <title>${escapeXml(entry.title)}</title>`,
         `    <link href="${escapeXml(entry.url)}" rel="alternate" type="text/html"/>`,
         `    <id>${escapeXml(entry.url)}</id>`,
         `    <published>${published}</published>`,
         `    <updated>${updated}</updated>`,
-        `    <summary>${escapeXml(entry.description)}</summary>`,
+      ];
+      if (entry.description) {
+        lines.push(`    <summary>${escapeXml(entry.description)}</summary>`);
+      }
+      lines.push(
         `    <content type="html" xml:base="${escapeXml(entry.url)}">${escapeXml(htmlContent)}</content>`,
         '  </entry>',
-      ].join('\n');
+      );
+      return lines.join('\n');
     })
     .join('\n');
 
   const lines = [
     '<?xml version="1.0" encoding="utf-8"?>',
     `<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="${escapeXml(SITE.language)}">`,
-    `  <title>${escapeXml(SITE.title)}</title>`,
-    `  <subtitle>${escapeXml(SITE.description)}</subtitle>`,
+    `  <title>${escapeXml(feedTitle)}</title>`,
+    `  <subtitle>${escapeXml(feedSubtitle)}</subtitle>`,
     `  <link href="${escapeXml(feedUrl)}" rel="self" type="application/atom+xml"/>`,
     `  <link href="${escapeXml(siteUrl)}" rel="alternate" type="text/html"/>`,
     '  <generator uri="https://astro.build/">Astro</generator>',
