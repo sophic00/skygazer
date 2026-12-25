@@ -33,3 +33,4 @@ https://writings.stephenwolfram.com/feed
 https://cliffle.com/rss.xml
 https://evanhahn.com/blog/index.xml
 https://jakelazaroff.com/rss.xml
+https://jepsen.io/blog.atom

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25 04:40 UTC",
+  "updated_at": "2026-12-25 17:44 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b2db876-1ca44\"",
-      "last_modified": "Fri, 25 Dec 2026 00:27:34 GMT"
+      "etag": "W/\"6b2db874-1ca44\"",
+      "last_modified": "Fri, 25 Dec 2026 00:27:32 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-F4TFjU8xZ5MPOx1vRCuDNEKdKFw\"",
+      "etag": "W/\"814f4-eDMrEs8VmW3eUbggVRZCOdKQ/Eo\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"15874-zx+4fITml/2mcq1JVl3t6zLOfs4\"",
+      "etag": "W/\"15874-HGin6wWPbx9XGG28mKlSNZh9VyU\"",
       "last_modified": null
     },
     {
@@ -124,8 +124,8 @@
       "site_url": "https://www.gingerbill.org/article/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b2b2b18-a103\"",
-      "last_modified": "Wed, 23 Dec 2026 01:59:52 GMT"
+      "etag": "W/\"6b2b2b1c-a103\"",
+      "last_modified": "Wed, 23 Dec 2026 01:59:56 GMT"
     },
     {
       "title": "Isaac Clayton",
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b129376-1899\"",
-      "last_modified": "Fri, 04 Dec 2026 10:18:30 GMT"
+      "etag": "W/\"6b129375-1899\"",
+      "last_modified": "Fri, 04 Dec 2026 10:18:29 GMT"
     },
     {
       "title": "lisyarus blog",
@@ -196,7 +196,7 @@
       "site_url": "https://tartanllama.xyz/",
       "status": "ok",
       "error": null,
-      "etag": "\"6891dcbb-48c6\"",
+      "etag": "W/\"6891dcbb-48c6\"",
       "last_modified": "Tue, 05 Aug 2025 10:28:11 GMT"
     },
     {
@@ -205,8 +205,8 @@
       "site_url": "https://seiya.me/",
       "status": "ok",
       "error": null,
-      "etag": "\"8d47bcfdbdd3e025e27d0ad85d52e5b4\"",
-      "last_modified": "Mon, 21 Dec 2026 03:47:45 GMT"
+      "etag": "W/\"a9e3e2b462663e008be76cdab38c4d86\"",
+      "last_modified": "Fri, 25 Dec 2026 16:23:13 GMT"
     },
     {
       "title": "Brendan Gregg's Blog",
@@ -259,7 +259,7 @@
       "site_url": "https://dave.cheney.net/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b2cb411-28131\"",
+      "etag": "\"6b2cb411-28131\"",
       "last_modified": "Thu, 24 Dec 2026 05:56:33 GMT"
     },
     {
@@ -315,9 +315,26 @@
       "error": null,
       "etag": "\"diwksbes5wxw575a\"",
       "last_modified": "Sun, 31 May 2026 04:26:01 GMT"
+    },
+    {
+      "title": "Jepsen",
+      "feed_url": "https://jepsen.io/blog.atom",
+      "site_url": "https://jepsen.io/blog",
+      "status": "ok",
+      "error": null,
+      "etag": "4c4ecc882f954d5b16926b798e1d16eddc53e93b",
+      "last_modified": null
     }
   ],
   "posts": [
+    {
+      "title": "FTL v0.4.0: Linux container images, disk I/O, SMP, and 64-bit Arm",
+      "url": "https://seiya.me/blog/ftl-v0.4.0",
+      "published": "2026-12-26",
+      "feed_url": "https://seiya.me/atom.xml",
+      "feed_title": "seiya.me",
+      "site_url": "https://seiya.me/"
+    },
     {
       "title": "What Makes Something a Quantity?",
       "url": "https://www.gingerbill.org/article/2026/12/23/what-makes-something-a-quantity/",
@@ -511,6 +528,14 @@
       "site_url": "https://www.daemonology.net/blog/"
     },
     {
+      "title": "ParticleDB 1.1.4",
+      "url": "https://jepsen.io/blog/2026-10-31-particledb-1.1.4",
+      "published": "2026-10-31",
+      "feed_url": "https://jepsen.io/blog.atom",
+      "feed_title": "Jepsen",
+      "site_url": "https://jepsen.io/blog"
+    },
+    {
       "title": "Avoid Public Functions Calling Other Public Functions",
       "url": "https://matklad.github.io/2026/10/29/pub-calls-pub.html",
       "published": "2026-10-29",
@@ -541,6 +566,22 @@
       "feed_url": "https://writings.stephenwolfram.com/feed",
       "feed_title": "Stephen Wolfram Writings",
       "site_url": "https://writings.stephenwolfram.com/"
+    },
+    {
+      "title": "Orkes Conductor 5.3.2",
+      "url": "https://jepsen.io/blog/2026-10-20-orkes-conductor-5.3.2",
+      "published": "2026-10-20",
+      "feed_url": "https://jepsen.io/blog.atom",
+      "feed_title": "Jepsen",
+      "site_url": "https://jepsen.io/blog"
+    },
+    {
+      "title": "Jepsen 0.3.15",
+      "url": "https://jepsen.io/blog/2026-10-16-jepsen-0.3.15",
+      "published": "2026-10-16",
+      "feed_url": "https://jepsen.io/blog.atom",
+      "feed_title": "Jepsen",
+      "site_url": "https://jepsen.io/blog"
     },
     {
       "title": "On Git Refs",
@@ -669,14 +710,6 @@
       "feed_url": "https://www.rfleury.com/feed",
       "feed_title": "Digital Grove",
       "site_url": "https://www.rfleury.com"
-    },
-    {
-      "title": "Introducing FTL: A new operating system for clouds",
-      "url": "https://seiya.me/blog/introducing-ftl",
-      "published": "2026-09-14",
-      "feed_url": "https://seiya.me/atom.xml",
-      "feed_title": "seiya.me",
-      "site_url": "https://seiya.me/"
     },
     {
       "title": "The contagion of fear",
