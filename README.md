@@ -27,6 +27,7 @@ pnpm lint           # Run Biome lint & format checks
 pnpm test           # Run unit and dist/ integrity tests
 pnpm verify         # Run check, lint, build, and test
 pnpm blogroll       # Fetch feeds in feeds.txt and update src/data/blogroll.json
+pnpm daily "Title"  # Scaffold a new daily note for today (or --date YYYY-MM-DD)
 make resume         # Copy resume PDF into public/resume.pdf
 ```
 
@@ -45,6 +46,22 @@ updated: 2026-07-20 # Optional; shown next to the date
 draft: false # Optional; drafts render in dev but are excluded from builds
 ---
 ```
+
+### Daily notes
+
+Add short Markdown notes under `src/content/daily/YYYY-MM-DD.md` (or folder bundles under `src/content/daily/YYYY-MM-DD/index.md` for local images). The date and URL (`/daily/YYYY-MM-DD/`) come from the filename, and the river footer switches season based on the note's month.
+
+```yaml
+---
+title: "Short note title"
+reading: # Optional daily reading link box
+  title: "Article title"
+  url: "https://example.com/article"
+draft: false # Optional; drafts render in dev but are excluded from builds
+---
+```
+
+You can also scaffold a note with `pnpm daily "Short note title"` (optionally passing `--date YYYY-MM-DD`). Daily notes have their own Atom feed at `/daily/atom.xml`.
 
 ### Diagrams
 
