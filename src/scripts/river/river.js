@@ -296,8 +296,12 @@ function draw(s) {
     { top: tops[2], tone: L.far, mark(x, y, _px, _py, d) { const q = hash2(x + farX, y); pen.set(L.far, d < h * .045 ? 32 : 14); return q > .7 ? "^" : q > .45 ? "/" : q > .25 ? "\\" : " "; } },
   ]);
   for (let y = Math.max(0, ((orb.y - orb.r) / ch) | 0); y <= (orb.y + orb.r) / ch; y++) for (let x = ((orb.x - orb.r) / cw) | 0; x <= (orb.x + orb.r) / cw; x++) {
-    const px = (x + .5) * cw, py = (y + .5) * ch, k = clamp((orb.r - Math.hypot(px - orb.x, py - orb.y)) / 7 + .5), o = (y * cols + x) * 4;
-    if (k && py + ch * .5 < Math.min(tops[0][x * 2], tops[1][x * 2], tops[2][x * 2])) for (let c = 0; c < 3; c++) bg[o + c] = mix(bg[o + c], L.orb[c], k);
+    const px = (x + .5) * cw, py = (y + .5) * ch, i = y * cols + x, o = i * 4;
+    let part = 0, k = 0;
+    for (let q = 0; q < 6; q++) if (Math.hypot(px + ((q & 1) - .5) * sx - orb.x, py + ((q >> 1) - 1) * sy - orb.y) < orb.r) { part |= 1 << q; k += 1 / 6; }
+    if (!part || py + ch * .5 >= Math.min(tops[0][x * 2], tops[1][x * 2], tops[2][x * 2])) continue;
+    g.split(i, part, L.orb[0] - bg[o], L.orb[1] - bg[o + 1], L.orb[2] - bg[o + 2]);
+    for (let c = 0; c < 3; c++) bg[o + c] = mix(bg[o + c], L.orb[c], k);
   }
   geese(g, time);
   const bend = Math.floor(view.at);
@@ -348,21 +352,26 @@ function draw(s) {
         const slow = x % 2 ? (s0 + s1) / 2 : s0, push = slow * (5 + 34 * d) + disp[i];
         const X = clamp(((px + push) / cw) | 0, 0, cols - 1), Y = clamp(Math.round(lr - 1 - from + slow * 5 * d), 0, lr - 1), f = (Y * cols + X) * 4;
         for (let c = 0; c < 3; c++) base[c] = mix(bg[f + c] * dark, L.water[c], deep);
+        // An edge up there is an edge down here, with its three rows of samples the other way up.
+        const m = g.part[f >> 2], e = (f >> 2) * 3, kept = dark * (1 - deep);
+        if (m) g.split(i, (m >> 4) | (m & 12) | ((m & 3) << 4), g.step[e] * kept, g.step[e + 1] * kept, g.step[e + 2] * kept); else g.part[i] = 0;
         const v = noise2((px - run) * .021 / p, y * 1.31 + 5) * .62 + noise2((px - run * 1.25) * .06 / p, y * 2.17 + 60) * .38;
-        let mark = " ", k = 0, fill = 0, key = 0;
+        let mark = " ", k = 0, fill = 0, key = 0, part = 0;
         if (v > .57) { mark = v > .7 ? "=" : v > .63 ? "~" : "-"; k = 16 + (v - .57) * 190; }
         else if (v < .3) { mark = "_"; k = -16; }
         // The name lies on the surface and moves with it.
         if (py > D.name.y - D.name.size && py < D.name.y + D.name.size * .3) for (let q = 0, mul = 1; q < 6; q++, mul *= 5) {
           const yy = y * 3 + (q >> 1), at = (yy + .5) * sy, xx = ((px + ((q & 1) - .5) * sx + slow * 13 + disp[i] * 1.5 + Math.sin(at * .1 - time * 1.7) * 2.4) / sx) | 0;
-          if (xx >= 0 && xx < W && mask[clamp(yy + (disp[i] * .16 | 0), 0, g.H - 1) * W + xx]) { fill++; key += 4 * mul; }
+          if (xx >= 0 && xx < W && mask[clamp(yy + (disp[i] * .16 | 0), 0, g.H - 1) * W + xx]) { fill++; part |= 1 << q; key += 4 * mul; }
         }
         if (fill) {
           if (fill > 1) named[i] = 1;
-          const a = (fill / 6) * (v < .3 ? .52 : 1) * (1 - .5 * foam[i]);
+          const full = (v < .3 ? .52 : 1) * (1 - .5 * foam[i]), a = (fill / 6) * full;
+          g.split(i, part, (L.light[0] - base[0]) * full * .56, (L.light[1] - base[1]) * full * .56, (L.light[2] - base[2]) * full * .56);
           for (let c = 0; c < 3; c++) base[c] = mix(base[c], L.light[c], a * .56);
           fg[o] = L.light[0]; fg[o + 1] = L.light[1]; fg[o + 2] = L.light[2]; fg[o + 3] = 255 * (.55 + .45 * a);
-          glyph[i] = fill < 6 ? lut[key * 3 + ((x * 7 + y) % 3)] : IX[v > .57 ? "=" : v > .4 ? "~" : "-"];
+          // A sliver of a letter is clear from its colour alone. A character there would stick out of it.
+          glyph[i] = fill < 3 ? 0 : fill < 6 ? lut[key * 3 + ((x * 7 + y) % 3)] : IX[v > .57 ? "=" : v > .4 ? "~" : "-"];
         } else {
           let light = 0;
           if (wake && px > meX) { const dx = px - meX, dy = Math.abs(py - ys - 3), arm = dx * .1 + 3; light = Math.exp(-(((dy - arm) / (3 + dx * .03)) ** 2)) * Math.max(0, 1 - dx / (height() * 1.9)) * wake * (.5 + v); }
@@ -386,18 +395,25 @@ function draw(s) {
   function ground() {
     const wet = mixRgb(L.stone, L.water, .55), grassX = on(D.reed), spitX = -Math.round(D.spitBy / 2);
     for (let y = lr; y < rows; y++) for (let x = 0; x < cols; x++) {
-      let a = 0, b = 0, key = 0;
-      for (let q = 0, mul = 1; q < 6; q++, mul *= 5) { const t = land[(y * 3 + (q >> 1)) * W + x * 2 + (q & 1)]; if (t === 1) a++; else if (t === 2) b++; if (t) key += 4 * mul; }
+      let a = 0, b = 0, key = 0, part = 0, blades = 0;
+      for (let q = 0, mul = 1; q < 6; q++, mul *= 5) { const t = land[(y * 3 + (q >> 1)) * W + x * 2 + (q & 1)]; if (t === 1) a++; else if (t === 2) { b++; blades |= 1 << q; } if (t) { part |= 1 << q; key += 4 * mul; } }
       if (!(a + b)) continue;
       const i = y * cols + x, o = i * 4, wx = x + (b ? grassX : spitX), px = (wx + .5) * cw, py = (y + .5) * ch, q = hash2(wx, y), k = (a + b) / 6;
-      const right = Math.min(cols - 1, x + 5), shoreNear = b ? 0 : land[(y * 3 + 1) * W + right * 2] ? 0 : 1, light = .78 + .22 * noise2(px * .02, py * .05);
-      let tone = b ? L.grass : (shoreNear ? wet : L.stone).map((c) => c * light);
+      const light = .78 + .22 * noise2(px * .02, py * .05), stony = (c) => [c[0] * light, c[1] * light, c[2] * light];
+      // Gravel is wet for a few cells from the water. Edge cells go by their middle, whole ones by each sample.
+      let dry = 0;
+      if (!b) for (let q = 0; q < 6; q++) if (land[(y * 3 + (k < 1 ? 1 : q >> 1)) * W + Math.min(cols - 1, x + 5) * 2 + (k < 1 ? 0 : q & 1)]) dry |= 1 << q;
+      let tone = b ? L.grass : stony(dry ? L.stone : wet), back = null, cover = k;
+      if (k === 1 && a && b) { back = stony(L.stone); part = blades; cover = b / 6; } // Grass in front of gravel.
+      else if (k === 1 && dry && dry < 63) { back = stony(wet); part = dry; cover = 0; for (let q = 0; q < 6; q++) cover += ((dry >> q) & 1) / 6; } // Dry gravel in front of wet.
       // Where the gravel slides under the name, the letters stay as wet stones.
       if (!b && view.on && py > D.name.y - D.name.size && py < D.name.y + D.name.size * .3) {
         let fill = 0; for (let q = 0; q < 6; q++) fill += mask[(y * 3 + (q >> 1)) * W + x * 2 + (q & 1)] ? 1 : 0;
-        if (fill) tone = mixRgb(tone, L.water, .62 * fill / 6);
+        if (fill) { tone = mixRgb(tone, L.water, .62 * fill / 6); back &&= mixRgb(back, L.water, .62 * fill / 6); }
       }
-      for (let c = 0; c < 3; c++) bg[o + c] = mix(bg[o + c], tone[c], k);
+      if (back) { bg[o] = back[0]; bg[o + 1] = back[1]; bg[o + 2] = back[2]; }
+      g.split(i, part, tone[0] - bg[o], tone[1] - bg[o + 1], tone[2] - bg[o + 2]);
+      for (let c = 0; c < 3; c++) bg[o + c] = mix(bg[o + c], tone[c], cover);
       if (k < 1) { glyph[i] = lut[key * 3 + ((x * 7 + y) % 3)]; const e = b ? L.blade : mixRgb(L.light, L.stone, .5); fg[o] = e[0]; fg[o + 1] = e[1]; fg[o + 2] = e[2]; fg[o + 3] = 255 * quiet[i]; continue; }
       if (b) { glyph[i] = IX[q > .86 ? "\"" : q > .74 ? "," : q > .64 ? "." : q > .6 ? "/" : " "]; const e = mixRgb(L.grass, L.blade, .5); fg[o] = e[0]; fg[o + 1] = e[1]; fg[o + 2] = e[2]; }
       else { glyph[i] = IX[q > .86 ? "O" : q > .66 ? "o" : q > .48 ? "." : q > .4 ? "c" : " "]; const e = up(tone, q > .75 ? 44 : L.snow > .5 ? -26 : -30); fg[o] = e[0]; fg[o + 1] = e[1]; fg[o + 2] = e[2]; }

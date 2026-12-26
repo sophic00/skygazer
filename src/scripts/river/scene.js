@@ -87,19 +87,23 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
     if (scene.paused) advance(seconds);
   };
   // Even pacing matters more than raw speed. If a frame takes too long for this
-  // screen, draw every second one; if that is still too much, use bigger cells.
-  const pace = { every: 1, beat: 0, work: 0, gap: 99, seen: 0, last: 0, strain: 0 };
+  // screen, draw every second one, or every third, down to 30 a second. Bigger
+  // cells are the last resort, because the whole picture jumps when they change.
+  const SLOWEST = 34;
+  const pace = { every: 1, beat: 0, idle: 0, work: 0, gap: 99, seen: 0, last: 0, strain: 0 };
   const keepUp = (work) => {
     pace.work += (work - pace.work) * 0.06;
     if (++pace.seen < 50) return;
-    if (pace.gap < 50) pace.beat = pace.gap; // How often this screen refreshes.
-    if (pace.every === 2 && pace.beat > 12) pace.every = 1; // Moved to a slower screen.
-    const room = pace.gap * pace.every;
-    if (pace.every === 1 && pace.gap < 10 && pace.work > room * 0.62) pace.every = 2;
-    pace.strain = pace.work > room * 0.8 ? pace.strain + 1 : 0;
+    // `beat` is measured in frame(), before anything is drawn. A gap here can hold several refreshes, so it can only correct it downwards.
+    if (pace.gap < 50 && (!pace.beat || pace.gap < pace.beat)) pace.beat = pace.gap;
+    const room = pace.beat * pace.every, last = pace.beat * (pace.every + 1) > SLOWEST;
+    if (pace.work > room * 0.8 && !last) pace.every++;
+    else if (pace.every > 1 && pace.work < (room - pace.beat) * 0.6) pace.every--;
+    pace.strain = last && pace.work > room ? pace.strain + 1 : 0;
     if (pace.strain >= 4 && (opts.grow || 1) < grid.maxGrow) { // Slow for a few seconds, not just a hiccup.
       pace.strain = 0;
-      opts.grow = grid.opts.grow = Math.min(grid.maxGrow, (opts.grow || 1) * 1.2);
+      // As far as it takes in one go, so that it happens once.
+      opts.grow = grid.opts.grow = Math.min(grid.maxGrow, (opts.grow || 1) * Math.max(1.2, Math.sqrt(pace.work / (room * 0.7))));
       grid.resize();
       resize?.(scene);
     }
@@ -110,6 +114,14 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
   const frame = (now) => {
     if (now - pace.last > 3) pace.gap = Math.min(pace.gap, now - pace.last);
     pace.last = now;
+    // The first few refreshes draw nothing, so the time between them is the screen's own.
+    if (pace.idle > 0) {
+      if (--pace.idle === 5) pace.gap = 99; // The first gap still has other work in it.
+      if (!pace.idle && pace.gap < 50) pace.beat = pace.gap;
+      last = now;
+      raf = requestAnimationFrame(frame);
+      return;
+    }
     // Go by time, not by counting refreshes: if the browser skipped one, draw now and don't wait for another.
     if (now - last < pace.beat * (pace.every - 0.5)) {
       raf = requestAnimationFrame(frame);
@@ -137,6 +149,7 @@ export async function runScene({ canvas, grid: opts, settle = 4, fonts = [], set
     if (scene.paused || lost || document.hidden) return;
     if (scene.time < 1) advance(Math.min(settle, 3));
     last = performance.now();
+    pace.idle = 7;
     raf = requestAnimationFrame(frame);
   };
 

@@ -5,6 +5,10 @@
  * worked out on 2 x 3 samples per cell, and `lut` gives the character whose own
  * ink is laid out most like those six samples, so an edge becomes "/" or "_"
  * and a solid area becomes "#" or "@". One WebGL draw call puts it on screen.
+ *
+ * Where an edge runs through a cell, the colour behind is split along the same
+ * six samples, see split(). `bg` stays the average of the two sides, so whatever
+ * reads or tints it doesn't have to know.
  */
 const CHARS = [
   ...new Set(
@@ -18,12 +22,14 @@ for (let c = 33; c < 127; c++) {
 }
 export const INDEX = Object.fromEntries(CHARS.map((c, i) => [c, i]));
 const LEVELS = 5;
+/** How much of a cell a set of samples covers, 0 to 1. Bit k is sample k: left to right, then down. */
+const COVER = Float32Array.from({ length: 64 }, (_, m) => [0, 1, 2, 3, 4, 5].filter((k) => (m >> k) & 1).length / 6);
 
 const VERT = `#version 300 es
   void main(){ vec2 p = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }`;
 const FRAG = `#version 300 es
   precision highp float; precision highp int;
-  uniform sampler2D uGlyph, uFg, uBg, uAtlas;
+  uniform sampler2D uGlyph, uFg, uBg, uAtlas, uBack;
   uniform ivec2 uCell; uniform int uHeight;
   out vec4 o;
   void main(){
@@ -32,7 +38,10 @@ const FRAG = `#version 300 es
     ivec2 l = p - c * uCell;
     int g = int(texelFetch(uGlyph, c, 0).r * 255.0 + 0.5);
     float ink = texelFetch(uAtlas, ivec2(g * uCell.x + l.x, l.y), 0).a;
-    vec4 f = texelFetch(uFg, c, 0), b = texelFetch(uBg, c, 0);
+    vec4 f = texelFetch(uFg, c, 0), b = texelFetch(uBg, c, 0), k = texelFetch(uBack, c, 0);
+    ivec2 q = l * ivec2(2, 3) / uCell;
+    int part = int(k.a * 255.0 + 0.5);
+    if (part != 0 && ((part >> (q.y * 2 + q.x)) & 1) == 0) b.rgb = k.rgb;
     float a = ink * f.a;
     o = vec4(f.rgb * a + b.rgb * b.a * (1.0 - a), a + b.a * (1.0 - a));
   }`;
@@ -63,7 +72,7 @@ export class GlyphGrid {
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
     this.uCell = gl.getUniformLocation(prog, "uCell");
     this.uHeight = gl.getUniformLocation(prog, "uHeight");
-    ["uGlyph", "uFg", "uBg", "uAtlas"].forEach((name, i) => {
+    ["uGlyph", "uFg", "uBg", "uAtlas", "uBack"].forEach((name, i) => {
       const t = gl.createTexture();
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, t);
@@ -78,7 +87,7 @@ export class GlyphGrid {
   resize() {
     const { gl, canvas, opts } = this;
     const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 3); // Phones have 3. Only the graphics card notices, the number of cells is the same.
     this.width = rect.width;
     this.height = rect.height;
     canvas.width = Math.max(1, Math.round(rect.width * dpr));
@@ -104,10 +113,12 @@ export class GlyphGrid {
     this.glyph = new Uint8Array(n);
     this.fg = new Uint8ClampedArray(n * 4);
     this.bg = new Uint8ClampedArray(n * 4);
+    this.part = new Uint8Array(n); // Which samples are in front, one bit each. 0 is a cell without an edge.
+    this.step = new Float32Array(n * 3); // The colour in front minus the colour behind.
     this.quiet = new Float32Array(n).fill(1);
     // What is on screen now. It eases towards the arrays above, see flush().
-    this.seen = { glyph: new Uint8Array(n), fg: new Uint8ClampedArray(n * 4), bg: new Uint8ClampedArray(n * 4) };
-    this.now = new Float32Array(n * 8);
+    this.seen = { glyph: new Uint8Array(n), fg: new Uint8ClampedArray(n * 4), bg: new Uint8ClampedArray(n * 4), back: new Uint8ClampedArray(n * 4) };
+    this.now = new Float32Array(n * 11);
     this.age = new Float32Array(n);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.uniform2i(this.uCell, pw, ph);
@@ -196,6 +207,14 @@ export class GlyphGrid {
       }
   }
 
+  /** An edge runs through cell i: the samples in `part` differ from the rest by this much. All or none of them is no edge. */
+  split(i, part, r, g, b) {
+    this.part[i] = part === 63 ? 0 : part;
+    this.step[i * 3] = r;
+    this.step[i * 3 + 1] = g;
+    this.step[i * 3 + 2] = b;
+  }
+
   /** Set one character directly. */
   cell(x, y, s, r, g, b, a = 1) {
     if (x < 0 || y < 0 || x >= this.cols || y >= this.rows) return;
@@ -213,10 +232,10 @@ export class GlyphGrid {
    * glides over the grid without flickering.
    */
   ease(dt) {
-    const { glyph, fg, bg, seen, now, age, opts } = this;
+    const { glyph, fg, bg, part, step, seen, now, age, opts } = this;
     const k = 1 - Math.exp(-dt * opts.fade), n = glyph.length;
     for (let i = 0; i < n; i++) {
-      const o = i * 4, p = i * 8, a = fg[o + 3], b = bg[o + 3];
+      const o = i * 4, p = i * 11, a = fg[o + 3], b = bg[o + 3], m = part[i];
       // Nothing here, and nothing coming.
       if (!a && !b && !now[p + 3] && !now[p + 7]) continue;
       age[i] += dt;
@@ -227,7 +246,22 @@ export class GlyphGrid {
       // A cell that was empty takes its colour at once and only fades in.
       const kf = now[p + 3] < 6 ? 1 : k, kb = now[p + 7] < 6 ? 1 : k;
       if (a > 0) for (let c = 0; c < 3; c++) now[p + c] += (fg[o + c] - now[p + c]) * kf;
-      if (b > 0) for (let c = 0; c < 3; c++) now[p + 4 + c] += (bg[o + c] - now[p + 4 + c]) * kb;
+      if (b > 0) {
+        if (m || seen.back[o + 3]) {
+          const cover = COVER[m];
+          let apart = 0;
+          for (let c = 0; c < 3; c++) {
+            if (!seen.back[o + 3]) now[p + 8 + c] = now[p + 4 + c]; // A new edge opens in what was one colour.
+            const d = m ? step[i * 3 + c] : 0;
+            now[p + 4 + c] += (bg[o + c] + d * (1 - cover) - now[p + 4 + c]) * kb;
+            now[p + 8 + c] += (bg[o + c] - d * cover - now[p + 8 + c]) * kb;
+            seen.back[o + c] = now[p + 8 + c];
+            apart += Math.abs(now[p + 4 + c] - now[p + 8 + c]);
+          }
+          // An edge that has gone keeps its place until both sides have faded into one.
+          if (m) seen.back[o + 3] = m; else if (apart < 3) seen.back[o + 3] = 0;
+        } else for (let c = 0; c < 3; c++) now[p + 4 + c] += (bg[o + c] - now[p + 4 + c]) * kb;
+      }
       now[p + 3] += (a - now[p + 3]) * k;
       now[p + 7] += (b - now[p + 7]) * k;
       if (!a && now[p + 3] < 1) now[p + 3] = 0;
@@ -249,6 +283,7 @@ export class GlyphGrid {
     up(0, gl.R8, gl.RED, seen.glyph);
     up(1, gl.RGBA, gl.RGBA, seen.fg);
     up(2, gl.RGBA, gl.RGBA, seen.bg);
+    up(4, gl.RGBA, gl.RGBA, seen.back);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

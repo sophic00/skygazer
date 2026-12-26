@@ -87,20 +87,21 @@ export class Lit {
   }
   /** Lay the bodies over the cells that are already painted. `under` shows between the letters. */
   over(under, fill = 0.6) {
-    const { cols, rows, W, glyph, fg, bg, lut, quiet } = this.grid, { depth, lum, rgb } = this;
+    const { grid } = this, { cols, rows, W, glyph, fg, bg, lut, quiet } = grid, { depth, lum, rgb } = this;
     if (this.x1 < 0) return;
     for (let y = (this.y0 / 3) | 0; y <= Math.min(rows - 1, (this.y1 / 3) | 0); y++) for (let x = this.x0 >> 1; x <= Math.min(cols - 1, this.x1 >> 1); x++) {
-      let r = 0, g = 0, b = 0, n = 0, key = 0, mul = 1;
+      let r = 0, g = 0, b = 0, n = 0, key = 0, mul = 1, part = 0;
       for (let k = 0; k < 6; k++, mul *= 5) {
         const q = (y * 3 + (k >> 1)) * W + x * 2 + (k & 1);
         if (depth[q] < -1e5) continue;
-        n++; r += rgb[q * 3]; g += rgb[q * 3 + 1]; b += rgb[q * 3 + 2];
+        n++; part |= 1 << k; r += rgb[q * 3]; g += rgb[q * 3 + 1]; b += rgb[q * 3 + 2];
         key += ((lum[q] * 4 + 0.5) | 0) * mul;
       }
       if (!n) continue;
       const i = y * cols + x, o = i * 4, h = Math.imul((x * 73856093) ^ (y * 19349663), 1274126177) >>> 28, back = bg[o + 3] / 255;
       r /= n; g /= n; b /= n;
       const a = (n / 6) * quiet[i], all = a + back * (1 - a), w = a / all;
+      grid.split(i, part, (mix(under[0], r, fill) - bg[o]) * quiet[i], (mix(under[1], g, fill) - bg[o + 1]) * quiet[i], (mix(under[2], b, fill) - bg[o + 2]) * quiet[i]);
       bg[o] = mix(bg[o], mix(under[0], r, fill), w); bg[o + 1] = mix(bg[o + 1], mix(under[1], g, fill), w); bg[o + 2] = mix(bg[o + 2], mix(under[2], b, fill), w);
       bg[o + 3] = 255 * all;
       glyph[i] = lut[key * 3 + (h % 3)];
@@ -127,6 +128,7 @@ export const pen = { c: [0, 0, 0], a: 1, set(c, k = 0, a = 1) { this.c[0] = c[0]
  */
 export const paintLand = (g, sky, skyMark, layers) => {
   const { cols, rows, cw, ch, sy, glyph, fg, bg, lut, quiet } = g, IX = INDEX, L = layers.length;
+  g.part.fill(0);
   const toneOf = (k, x) => (layers[k].tones ? layers[k].tones[x] : layers[k].tone);
   for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i++) {
     const y0 = y * ch, y1 = y0 + ch, a = x * 2, px = (x + 0.5) * cw, py = y0 + ch * 0.5, o = i * 4;
@@ -143,11 +145,12 @@ export const paintLand = (g, sky, skyMark, layers) => {
       if (!edge) { r = c[0]; gg = c[1]; b = c[2]; }
       else {
         // The front layer covers part of this cell. Whatever is behind shows in the rest.
-        let n = 0, key = 0, mul = 1, br = r, bg2 = gg, bb = b;
+        let n = 0, key = 0, mul = 1, part = 0, br = r, bg2 = gg, bb = b;
         for (let k = full + 1; k < L; k++) if (py > layers[k].top[a]) { [br, bg2, bb] = toneOf(k, x); break; }
-        for (let k = 0; k < 6; k++, mul *= 5) if (y0 + ((k >> 1) + 0.5) * sy > layers[full].top[a + (k & 1)]) { n++; key += 4 * mul; }
+        for (let k = 0; k < 6; k++, mul *= 5) if (y0 + ((k >> 1) + 0.5) * sy > layers[full].top[a + (k & 1)]) { n++; part |= 1 << k; key += 4 * mul; }
         n /= 6;
         if (br === undefined) { [br, bg2, bb] = c; solid = n; }
+        g.split(i, part, c[0] - br, c[1] - bg2, c[2] - bb);
         r = mix(br, c[0], n); gg = mix(bg2, c[1], n); b = mix(bb, c[2], n);
         const rim = layers[full].rim;
         if (rim && n > 0.1) {
@@ -168,12 +171,12 @@ export const paintLand = (g, sky, skyMark, layers) => {
 };
 /** Darken (k below 1) or brighten what is painted, inside a soft oval and only below `top`. */
 export const shade = (g, x, y, rx, ry, k, top) => {
-  const { cols, rows, cw, ch, fg, bg } = g;
+  const { cols, rows, cw, ch, fg, bg, step } = g;
   for (let j = Math.max(0, ((y - ry) / ch) | 0); j < Math.min(rows, (y + ry) / ch); j++) for (let i = Math.max(0, ((x - rx) / cw) | 0); i < Math.min(cols, (x + rx) / cw); i++) {
     const d = (((i + 0.5) * cw - x) / rx) ** 2 + (((j + 0.5) * ch - y) / ry) ** 2;
     if (d >= 1 || (top && (j + 0.5) * ch < top[i * 2])) continue;
     const m = mix(k, 1, d), o = (j * cols + i) * 4;
-    for (let c = 0; c < 3; c++) { fg[o + c] *= m; bg[o + c] *= m; }
+    for (let c = 0; c < 3; c++) { fg[o + c] *= m; bg[o + c] *= m; step[(o >> 2) * 3 + c] *= m; }
   }
 };
 /** Knee or elbow between two points, for a limb in two parts. */
