@@ -11,6 +11,7 @@ interface Props {
   description?: string;
   type?: 'website' | 'article';
   publishedDate?: Date;
+  updatedDate?: Date;
   noindex?: boolean;
   hasFootnotes?: boolean;
   /** The season of the river at the foot of the page. */
@@ -23,6 +24,7 @@ const {
   description,
   type,
   publishedDate,
+  updatedDate,
   noindex,
   hasFootnotes = false,
   season = 'spring',
@@ -38,6 +40,7 @@ const {
       description={description}
       type={type}
       publishedDate={publishedDate}
+      updatedDate={updatedDate}
       noindex={noindex}
       feed={feed}
     />

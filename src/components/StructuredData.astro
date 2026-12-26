@@ -1,0 +1,12 @@
+---
+import { type JsonLd, serializeJsonLd } from '../lib/structured-data';
+
+interface Props {
+  data: JsonLd;
+}
+
+const { data } = Astro.props;
+---
+
+{/* Data and not code, so browsers never run it and the Content-Security-Policy does not apply. */}
+<script is:inline type="application/ld+json" set:html={serializeJsonLd(data)} />

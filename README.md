@@ -54,6 +54,7 @@ Add short Markdown notes under `src/content/daily/YYYY-MM-DD.md` (or folder bund
 ```yaml
 ---
 title: "Short note title"
+description: "One-line summary for SEO." # Optional; also the summary in the daily feed
 reading: # Optional daily reading link box
   title: "Article title"
   url: "https://example.com/article"

@@ -3,6 +3,8 @@ import { Font } from 'astro:assets';
 import stillSmall from '../assets/river/still-small.avif';
 import stillWide from '../assets/river/still-wide.avif';
 import HeadMeta from '../components/HeadMeta.astro';
+import StructuredData from '../components/StructuredData.astro';
+import { websiteJsonLd } from '../lib/structured-data';
 import { NAV_LINKS, SITE } from '../site.config';
 import '../styles/river.css';
 
@@ -13,7 +15,11 @@ const stillCss = `html body{background:url("${stillWide.src}") 70% 100%/cover}@m
 <!doctype html>
 <html lang={SITE.language}>
   <head>
-    <HeadMeta title={SITE.author} />
+    <HeadMeta
+      title={SITE.author}
+      description="I'm Vaibhav Sijaria. Welcome to my quiet corner on the internet, a record of my work, projects, and musings, updated as I learn new things."
+    />
+    <StructuredData data={websiteJsonLd()} />
     <Font cssVariable="--font-serif" preload={[{ weight: '400 900', style: 'normal' }]} />
     <Font cssVariable="--font-glyph" preload />
     <noscript id="still"><style is:inline set:html={stillCss} /></noscript>

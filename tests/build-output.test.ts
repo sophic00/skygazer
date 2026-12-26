@@ -91,14 +91,20 @@ describe('Built site output (dist/)', () => {
     for (const file of htmlFiles) {
       const html = fs.readFileSync(file, 'utf8');
       const rel = path.relative(DIST_DIR, file);
+      // JSON-LD is data for search engines. Browsers never run it, so CSP does not apply to it.
+      const scripts = html.replace(/<script type="application\/ld\+json">.*?<\/script>/gs, '');
 
       if (rel !== 'index.html' && !html.includes('has-sidenotes')) {
-        assert.doesNotMatch(html, /<script\b/i, `Unexpected <script> tag on zero-JS page: ${rel}`);
+        assert.doesNotMatch(
+          scripts,
+          /<script\b/i,
+          `Unexpected <script> tag on zero-JS page: ${rel}`,
+        );
       }
 
       // The Content-Security-Policy allows scripts from our own files only.
       assert.doesNotMatch(
-        html,
+        scripts,
         /<script(?![^>]*\bsrc=)/i,
         `Inline <script> blocked by CSP: ${rel}`,
       );
@@ -138,6 +144,46 @@ describe('Built site output (dist/)', () => {
     for (const picture of pictures) {
       assert.ok(resolveDistTarget(picture), `Missing still picture: ${picture}`);
     }
+  });
+
+  it('gives every indexable page a title, a description, a canonical URL, and a sitemap entry', () => {
+    const sitemap = fs.readFileSync(path.join(DIST_DIR, 'sitemap.xml'), 'utf8');
+    const pages = walkHtmlFiles(DIST_DIR).filter((file) => !file.endsWith('404.html'));
+    for (const file of pages) {
+      const html = fs.readFileSync(file, 'utf8');
+      const urlPath = path.relative(DIST_DIR, file).replace(/index\.html$/, '');
+      const url = `https://sophic.dev/${urlPath}`;
+      assert.ok(html.includes(`<link rel="canonical" href="${url}">`), `Wrong canonical: ${url}`);
+      assert.ok(sitemap.includes(`<loc>${url}</loc>`), `Not in the sitemap: ${url}`);
+      assert.match(html, /<meta name="robots" content="max-image-preview:large">/);
+      assert.match(html, /<title>[^<]+<\/title>/, `No title: ${url}`);
+      assert.match(html, /<meta name="description" content="[^"]+">/, `No description: ${url}`);
+    }
+  });
+
+  it('describes the site, its author, and every article as JSON-LD', () => {
+    const jsonLd = (rel: string) => {
+      const html = fs.readFileSync(path.join(DIST_DIR, rel), 'utf8');
+      const json = /<script type="application\/ld\+json">(.*?)<\/script>/s.exec(html)?.[1];
+      assert.ok(json, `No JSON-LD: ${rel}`);
+      return JSON.parse(json);
+    };
+
+    const site = jsonLd('index.html');
+    assert.equal(site['@type'], 'WebSite');
+    assert.equal(site.name, 'sophic00');
+
+    const profile = jsonLd('about/index.html');
+    assert.equal(profile['@type'], 'ProfilePage');
+    assert.equal(profile.mainEntity.name, 'Vaibhav Sijaria');
+    assert.ok(profile.mainEntity.sameAs.includes('https://github.com/sophic00'));
+
+    const post = jsonLd('posts/learning-go-optimizations/index.html');
+    assert.equal(post['@type'], 'BlogPosting');
+    assert.equal(post.url, 'https://sophic.dev/posts/learning-go-optimizations/');
+    assert.equal(post.datePublished, '2026-07-14T00:00:00+00:00');
+    assert.equal(post.author['@id'], profile.mainEntity['@id']);
+    assert.equal(jsonLd('daily/2026-12-25/index.html')['@type'], 'BlogPosting');
   });
 
   it('links to the feed from the post list and from every post', () => {

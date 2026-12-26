@@ -1,12 +1,16 @@
 ---
+import StructuredData from '../components/StructuredData.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { profileJsonLd } from '../lib/structured-data';
 import { ABOUT_LINKS, SITE } from '../site.config';
 ---
 
 <BaseLayout
-  title="About"
+  title={`About ${SITE.author}`}
   description="About Vaibhav Sijaria — interning at QNU Labs on AI and security infra, and building agentic and distributed systems."
 >
+  <StructuredData slot="head" data={profileJsonLd()} />
+
   <h1>About</h1>
 
   <p>
