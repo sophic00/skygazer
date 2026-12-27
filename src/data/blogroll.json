@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26 04:37 UTC",
+  "updated_at": "2026-12-27 04:21 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b2f0a02-1ca44\"",
-      "last_modified": "Sat, 26 Dec 2026 00:27:46 GMT"
+      "etag": "W/\"6b305c1f-1ca44\"",
+      "last_modified": "Sun, 27 Dec 2026 00:30:23 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-RkXBT20O73B+Yawk6LHM8RUPOBo\"",
+      "etag": "W/\"814f4-DkR4aGsL+ECggEauW4Ay1sFwpjs\"",
       "last_modified": null
     },
     {
@@ -106,15 +106,15 @@
       "site_url": "https://www.computerenhance.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"15874-Mt5S2dbyhkhCyrYXAqzZwvYzOlU\"",
+      "etag": "W/\"15874-RQK/iksSz5/vj+1tIfCHORrlX3Y\"",
       "last_modified": null
     },
     {
       "title": "Peter Norvig",
       "feed_url": "https://norvig.com/rss-feed.xml",
       "site_url": "http://www.norvig.com/",
-      "status": "ok",
-      "error": null,
+      "status": "error",
+      "error": "HTTP 403 Forbidden",
       "etag": "",
       "last_modified": "Mon, 22 Apr 2019 19:52:03 GMT"
     },
@@ -133,15 +133,15 @@
       "site_url": "https://slightknack.dev/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b20d3f7-9d7fc\"",
-      "last_modified": "Tue, 15 Dec 2026 05:45:27 GMT"
+      "etag": "W/\"6b308967-9fc8a\"",
+      "last_modified": "Sun, 27 Dec 2026 03:43:35 GMT"
     },
     {
       "title": "journal.stuffwithstuff.com",
       "feed_url": "https://www.journal.stuffwithstuff.com/rss.xml",
       "site_url": "http://journal.stuffwithstuff.com/",
-      "status": "ok",
-      "error": null,
+      "status": "error",
+      "error": "fetch failed",
       "etag": null,
       "last_modified": "Sat, 14 Feb 2026 20:03:19 GMT"
     },
@@ -151,7 +151,7 @@
       "site_url": "https://eieio.games/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"8615af17c10bfef58c5dff53cc35a3b7\"",
+      "etag": "W/\"25b7b54940f3cdeae986aff8016b9296\"",
       "last_modified": null
     },
     {
@@ -196,7 +196,7 @@
       "site_url": "https://tartanllama.xyz/",
       "status": "ok",
       "error": null,
-      "etag": "\"6891dcbb-48c6\"",
+      "etag": "W/\"6891dcbb-48c6\"",
       "last_modified": "Tue, 05 Aug 2025 10:28:11 GMT"
     },
     {
@@ -299,13 +299,13 @@
       "last_modified": "Sat, 10 May 2025 16:07:08 GMT"
     },
     {
-      "title": "Evan Hahn (dot com)",
+      "title": "Evan Hahn",
       "feed_url": "https://evanhahn.com/blog/index.xml",
       "site_url": "https://evanhahn.com/blog/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b20a714-c45d\"",
-      "last_modified": "Tue, 15 Dec 2026 02:33:56 GMT"
+      "etag": "W/\"6b2f504e-c679\"",
+      "last_modified": "Sat, 26 Dec 2026 05:27:42 GMT"
     },
     {
       "title": "jakelazaroff.com",
@@ -327,6 +327,14 @@
     }
   ],
   "posts": [
+    {
+      "title": "Freenet can probably support global consensus",
+      "url": "https://slightknack.dev/daily/2026-12-26/",
+      "published": "2026-12-26",
+      "feed_url": "https://slightknack.dev/atom.xml",
+      "feed_title": "Isaac Clayton",
+      "site_url": "https://slightknack.dev/"
+    },
     {
       "title": "FTL v0.4.0: Linux container images, disk I/O, SMP, and 64-bit Arm",
       "url": "https://seiya.me/blog/ftl-v0.4.0",
@@ -428,7 +436,7 @@
       "url": "https://evanhahn.com/helmet-9/",
       "published": "2026-12-08",
       "feed_url": "https://evanhahn.com/blog/index.xml",
-      "feed_title": "Evan Hahn (dot com)",
+      "feed_title": "Evan Hahn",
       "site_url": "https://evanhahn.com/blog/"
     },
     {
@@ -460,7 +468,7 @@
       "url": "https://evanhahn.com/java-and-javascript-are-similar-actually/",
       "published": "2026-12-02",
       "feed_url": "https://evanhahn.com/blog/index.xml",
-      "feed_title": "Evan Hahn (dot com)",
+      "feed_title": "Evan Hahn",
       "site_url": "https://evanhahn.com/blog/"
     },
     {
@@ -468,7 +476,7 @@
       "url": "https://evanhahn.com/notes-from-november-2026/",
       "published": "2026-11-30",
       "feed_url": "https://evanhahn.com/blog/index.xml",
-      "feed_title": "Evan Hahn (dot com)",
+      "feed_title": "Evan Hahn",
       "site_url": "https://evanhahn.com/blog/"
     },
     {
@@ -654,14 +662,6 @@
       "feed_url": "https://www.rfleury.com/feed",
       "feed_title": "Digital Grove",
       "site_url": "https://www.rfleury.com"
-    },
-    {
-      "title": "As nuvens sobre Sapucaia",
-      "url": "https://slightknack.dev/gallery/as-nuvens/",
-      "published": "2026-09-22",
-      "feed_url": "https://slightknack.dev/atom.xml",
-      "feed_title": "Isaac Clayton",
-      "site_url": "https://slightknack.dev/"
     },
     {
       "title": "Solitaire Alone Together",
