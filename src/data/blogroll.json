@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27 04:21 UTC",
+  "updated_at": "2026-12-28 04:49 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b305c1f-1ca44\"",
-      "last_modified": "Sun, 27 Dec 2026 00:30:23 GMT"
+      "etag": "W/\"6b31adb9-1ca44\"",
+      "last_modified": "Mon, 28 Dec 2026 00:30:49 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-DkR4aGsL+ECggEauW4Ay1sFwpjs\"",
+      "etag": "W/\"814f4-i0vHl9Y9uQZtJDc6mP+YtkRvo84\"",
       "last_modified": null
     },
     {
@@ -106,15 +106,15 @@
       "site_url": "https://www.computerenhance.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"15874-RQK/iksSz5/vj+1tIfCHORrlX3Y\"",
+      "etag": "W/\"15874-UMksKfMQ4ghPvCS2WQgDfUUWRi0\"",
       "last_modified": null
     },
     {
       "title": "Peter Norvig",
       "feed_url": "https://norvig.com/rss-feed.xml",
       "site_url": "http://www.norvig.com/",
-      "status": "error",
-      "error": "HTTP 403 Forbidden",
+      "status": "ok",
+      "error": null,
       "etag": "",
       "last_modified": "Mon, 22 Apr 2019 19:52:03 GMT"
     },
@@ -133,15 +133,15 @@
       "site_url": "https://slightknack.dev/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b308967-9fc8a\"",
-      "last_modified": "Sun, 27 Dec 2026 03:43:35 GMT"
+      "etag": "W/\"6b312c34-9fc6a\"",
+      "last_modified": "Sun, 27 Dec 2026 15:18:12 GMT"
     },
     {
       "title": "journal.stuffwithstuff.com",
       "feed_url": "https://www.journal.stuffwithstuff.com/rss.xml",
       "site_url": "http://journal.stuffwithstuff.com/",
-      "status": "error",
-      "error": "fetch failed",
+      "status": "ok",
+      "error": null,
       "etag": null,
       "last_modified": "Sat, 14 Feb 2026 20:03:19 GMT"
     },
@@ -151,7 +151,7 @@
       "site_url": "https://eieio.games/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"25b7b54940f3cdeae986aff8016b9296\"",
+      "etag": "W/\"2e3e9e2a1df63606d273ec7b735c8afa\"",
       "last_modified": null
     },
     {
@@ -187,8 +187,8 @@
       "site_url": "https://lisyarus.github.io/blog",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6aff5963-3c3f\"",
-      "last_modified": "Thu, 19 Nov 2026 20:17:39 GMT"
+      "etag": "W/\"6aff5964-3c3f\"",
+      "last_modified": "Thu, 19 Nov 2026 20:17:40 GMT"
     },
     {
       "title": "Sy Brand",
@@ -196,7 +196,7 @@
       "site_url": "https://tartanllama.xyz/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6891dcbb-48c6\"",
+      "etag": "\"6891dcbb-48c6\"",
       "last_modified": "Tue, 05 Aug 2025 10:28:11 GMT"
     },
     {
