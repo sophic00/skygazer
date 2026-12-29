@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28 04:49 UTC",
+  "updated_at": "2026-12-29 05:56 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b31adb9-1ca44\"",
-      "last_modified": "Mon, 28 Dec 2026 00:30:49 GMT"
+      "etag": "W/\"6b32ff99-1ca44\"",
+      "last_modified": "Tue, 29 Dec 2026 00:32:25 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-i0vHl9Y9uQZtJDc6mP+YtkRvo84\"",
+      "etag": "W/\"814f4-iIJPGIY1MDIY/Lfs9AcHY1V3ZGY\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"15874-UMksKfMQ4ghPvCS2WQgDfUUWRi0\"",
+      "etag": "W/\"15874-Rk3ae1ffLnRaQMb08uknvr11l0w\"",
       "last_modified": null
     },
     {
@@ -133,8 +133,8 @@
       "site_url": "https://slightknack.dev/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b312c34-9fc6a\"",
-      "last_modified": "Sun, 27 Dec 2026 15:18:12 GMT"
+      "etag": "W/\"6b312c38-9fc6a\"",
+      "last_modified": "Sun, 27 Dec 2026 15:18:16 GMT"
     },
     {
       "title": "journal.stuffwithstuff.com",
@@ -151,7 +151,7 @@
       "site_url": "https://eieio.games/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"2e3e9e2a1df63606d273ec7b735c8afa\"",
+      "etag": "W/\"e4c9b8381df1771c373cec96cfcaf106\"",
       "last_modified": null
     },
     {
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b129376-1899\"",
-      "last_modified": "Fri, 04 Dec 2026 10:18:30 GMT"
+      "etag": "W/\"6b129375-1899\"",
+      "last_modified": "Fri, 04 Dec 2026 10:18:29 GMT"
     },
     {
       "title": "lisyarus blog",
@@ -187,8 +187,8 @@
       "site_url": "https://lisyarus.github.io/blog",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6aff5964-3c3f\"",
-      "last_modified": "Thu, 19 Nov 2026 20:17:40 GMT"
+      "etag": "W/\"6aff5963-3c3f\"",
+      "last_modified": "Thu, 19 Nov 2026 20:17:39 GMT"
     },
     {
       "title": "Sy Brand",
