@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01 05:23 UTC",
+  "updated_at": "2027-01-02 04:52 UTC",
   "feeds": [
     {
       "title": "matklad",
@@ -7,8 +7,8 @@
       "site_url": "https://matklad.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b36f3e8-2f34b\"",
-      "last_modified": "Fri, 01 Jan 2027 00:31:36 GMT"
+      "etag": "W/\"6b384416-2f34b\"",
+      "last_modified": "Sat, 02 Jan 2027 00:25:58 GMT"
     },
     {
       "title": "research!rsc",
@@ -97,7 +97,7 @@
       "site_url": "https://www.rfleury.com",
       "status": "ok",
       "error": null,
-      "etag": "W/\"814f4-Wbub5fIVlc1yjw85HNzMSMMDYrA\"",
+      "etag": "W/\"814f4-YtiL0lHyETL92lqEsTV/UaOSttw\"",
       "last_modified": null
     },
     {
@@ -106,7 +106,7 @@
       "site_url": "https://www.computerenhance.com/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"154c8-eAikKlNBc0b93gTQoTmQlUefkoU\"",
+      "etag": "W/\"154c8-ZKDZk83T6tk4oka69QPdpRYYC/A\"",
       "last_modified": null
     },
     {
@@ -133,8 +133,8 @@
       "site_url": "https://slightknack.dev/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b312c38-9fc6a\"",
-      "last_modified": "Sun, 27 Dec 2026 15:18:16 GMT"
+      "etag": "W/\"6b387fc8-a2daf\"",
+      "last_modified": "Sat, 02 Jan 2027 04:40:40 GMT"
     },
     {
       "title": "journal.stuffwithstuff.com",
@@ -178,8 +178,8 @@
       "site_url": "https://hirrolot.github.io/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6b129375-1899\"",
-      "last_modified": "Fri, 04 Dec 2026 10:18:29 GMT"
+      "etag": "W/\"6b129376-1899\"",
+      "last_modified": "Fri, 04 Dec 2026 10:18:30 GMT"
     },
     {
       "title": "lisyarus blog",
@@ -187,8 +187,8 @@
       "site_url": "https://lisyarus.github.io/blog",
       "status": "ok",
       "error": null,
-      "etag": "W/\"6aff5964-3c3f\"",
-      "last_modified": "Thu, 19 Nov 2026 20:17:40 GMT"
+      "etag": "W/\"6aff5963-3c3f\"",
+      "last_modified": "Thu, 19 Nov 2026 20:17:39 GMT"
     },
     {
       "title": "Sy Brand",
@@ -205,7 +205,7 @@
       "site_url": "https://seiya.me/",
       "status": "ok",
       "error": null,
-      "etag": "W/\"013a333ba35a16f3823eca2ed2177c8d\"",
+      "etag": "\"013a333ba35a16f3823eca2ed2177c8d\"",
       "last_modified": "Thu, 31 Dec 2026 07:33:20 GMT"
     },
     {
@@ -327,6 +327,14 @@
     }
   ],
   "posts": [
+    {
+      "title": "Predicting the technology of 2027, five years later",
+      "url": "https://slightknack.dev/blog/2027-results/",
+      "published": "2027-01-04",
+      "feed_url": "https://slightknack.dev/atom.xml",
+      "feed_title": "Isaac Clayton",
+      "site_url": "https://slightknack.dev/"
+    },
     {
       "title": "Tea Time - December 2026",
       "url": "https://www.computerenhance.com/p/tea-time-december-2026",
@@ -654,14 +662,6 @@
       "feed_url": "https://writings.stephenwolfram.com/feed",
       "feed_title": "Stephen Wolfram Writings",
       "site_url": "https://writings.stephenwolfram.com/"
-    },
-    {
-      "title": "Half an Umbrella",
-      "url": "https://slightknack.dev/daily/2026-09-27/",
-      "published": "2026-09-27",
-      "feed_url": "https://slightknack.dev/atom.xml",
-      "feed_title": "Isaac Clayton",
-      "site_url": "https://slightknack.dev/"
     },
     {
       "title": "Fool's Expertise",
